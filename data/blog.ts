@@ -1,4 +1,4 @@
-﻿export type BlogCategory = 'Comparisons' | 'Operations' | 'Engineering'
+export type BlogCategory = 'Comparisons' | 'Operations' | 'Engineering'
 
 export interface ComparisonRow {
   dimension: string
@@ -72,7 +72,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         dimension: 'Time to Production',
-        eledra: '2â€“3 weeks from technical blueprint to live cutover',
+        eledra: '2–3 weeks from technical blueprint to live cutover',
         competitor: 'Months of enterprise discovery and rollout',
       },
       {
@@ -180,8 +180,8 @@ export const blogPosts: BlogPost[] = [
       },
       {
         dimension: 'Time to Production',
-        eledra: '2â€“3 weeks to live cutover',
-        competitor: '4â€“8+ weeks team onboarding',
+        eledra: '2–3 weeks to live cutover',
+        competitor: '4–8+ weeks team onboarding',
       },
       {
         dimension: 'Voice & RAG Stack',
@@ -240,12 +240,12 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'When should I choose Eledra Labs over Devsinc?',
         answer:
-          'Choose Eledra Labs when your priority is deploying production AI voice agents, RAG chatbots, or workflow automation with clear latency and resolution targetsâ€”without hiring or managing an outsourced dev squad.',
+          'Choose Eledra Labs when your priority is deploying production AI voice agents, RAG chatbots, or workflow automation with clear latency and resolution targets—without hiring or managing an outsourced dev squad.',
       },
       {
         question: 'Does Eledra Labs bill per developer seat like staff augmentation agencies?',
         answer:
-          'No. Eledra Labs scopes engagements around deliverables and production footprintâ€”Starter, Growth, and Enterprise tiersâ€”backed by technical blueprints.',
+          'No. Eledra Labs scopes engagements around deliverables and production footprint—Starter, Growth, and Enterprise tiers—backed by technical blueprints.',
       },
       {
         question: 'Can Eledra Labs work alongside our existing engineering team?',
@@ -255,7 +255,174 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'What happens after deployment if something breaks in production?',
         answer:
-          'Deployments include real-time telemetry, OpenTelemetry tracing, automatic retry logic, kill switches, and graceful fallback to human operatorsâ€”plus a 90-day engineering warranty.',
+          'Deployments include real-time telemetry, OpenTelemetry tracing, automatic retry logic, kill switches, and graceful fallback to human operators—plus a 90-day engineering warranty.',
+      },
+    ],
+  },
+  {
+    slug: 'how-eledra-labs-operates',
+    title: 'How Eledra Labs Operates: From 30-Minute Audit to Production',
+    shortTitle: 'How Eledra Labs Operates: From 30-Minute Audit to Production',
+    category: 'Operations',
+    description:
+      'Inside Eledra Labs’ four-phase delivery model—Consult, Design, Deploy, and Scale—and how we eliminate operational drag in weeks.',
+    tldr: 'Eledra Labs runs every engagement through four deterministic phases—Consult, Design, Deploy, and Scale—moving clients from a 30-minute operational audit to monitored production AI systems in 2 to 3 weeks.',
+    publishedAt: '2026-12-05',
+    updatedAt: '2026-12-13',
+    displayDate: 'DEC 2026',
+    readTime: '6 MIN READ',
+    tags: ['OPERATIONS', 'PROCESS', 'DELIVERY'],
+    ctaLabel: 'READ ARTICLE',
+    sections: [
+      {
+        id: 'phase-1-consult',
+        heading: '01 / Consult: The 30-Minute Operations Map',
+        paragraphs: [
+          'We never open with a 40-slide sales deck. Every engagement begins with a focused 30-minute diagnostic call where we trace how leads, support tickets, phone calls, and internal handoffs currently move through your business.',
+          'You leave the call with a clear map of where time and revenue leak—typically identifying 5 to 7 concrete bottlenecks and quantifying recoverable weekly hours.',
+        ],
+        bullets: [
+          'Measure inbound call drop-off and after-hours blind spots',
+          'Identify manual CRM, EHR, or spreadsheet copy-paste loops',
+          'Prioritize high-ROI workflows by speed to production',
+        ],
+      },
+      {
+        id: 'phase-2-design',
+        heading: '02 / Design: Typed System Blueprint',
+        paragraphs: [
+          'Before writing integration glue, we lock a concrete operating blueprint: conversation trees, tool permissions, latency budgets, escalation triggers, and fallback rules.',
+          'Nothing is left ambiguous. Every API contract, webhook event, and human-handoff boundary is specified against your exact stack.',
+        ],
+        codeBlock: {
+          title: 'BLUEPRINT // CLINIC-FRONT-DESK',
+          lines: [
+            'agent: clinic-front-desk',
+            'voice: lumen / en-US',
+            'latency_budget: 1.2s',
+            'tools: [calendar_api, ehr_sync, sms_fallback]',
+            'escalation: live_transfer -> front_desk_queue',
+          ],
+        },
+      },
+      {
+        id: 'phase-3-deploy',
+        heading: '03 / Deploy: Zero-Downtime Cutover & Kill Switches',
+        paragraphs: [
+          'AI systems in production require engineering discipline, not hope. We ship behind staged cutovers with live request tracing, automated retries, and instant kill-switch controls.',
+          'If an upstream CRM or telephony carrier degrades, the workflow fails gracefully and routes directly to a human operator with full context preserved.',
+        ],
+      },
+      {
+        id: 'phase-4-scale',
+        heading: '04 / Scale: Leverage Without Linear Headcount',
+        paragraphs: [
+          'Once core pipelines hit target resolution and latency benchmarks, we expand capacity across channels—adding multi-language voice, web chat deflection, and cross-platform data sync while keeping on-call overhead near zero.',
+        ],
+        bullets: [
+          '1,200+ parallel conversation capacity without adding seats',
+          '91.2% automated resolution rate on tuned customer workflows',
+          'Real-time ROI and latency telemetry visible in one pane',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What do I get from the initial 30-minute consultation?',
+        answer:
+          'You receive a concrete breakdown of your highest-leverage automation bottlenecks, estimated weekly hours recoverable, and a scoped implementation plan—with no commitment required.',
+      },
+      {
+        question: 'How long does a full Eledra Labs deployment take?',
+        answer:
+          'Targeted workflow hooks take 2 to 5 business days. Full custom AI voice agents, RAG pipelines, and multi-system integrations typically launch in 2 to 3 weeks.',
+      },
+      {
+        question: 'Who owns the integrations and data pipelines you build?',
+        answer:
+          'Your organization retains ownership of its business data, knowledge bases, and custom integration configurations.',
+      },
+      {
+        question: 'What happens if an AI agent cannot answer a customer question?',
+        answer:
+          'Every agent has deterministic escalation rules. When confidence drops or a customer requests a person, the system triggers a live warm transfer or creates an urgent ticket with the full transcript.',
+      },
+    ],
+  },
+  {
+    slug: 'how-we-build-sub-second-ai-voice-agents',
+    title: 'How We Build Sub-1.2s AI Voice Agents for Live Telephony',
+    shortTitle: 'How We Build Sub-1.2s AI Voice Agents for Live Telephony',
+    category: 'Engineering',
+    description:
+      'Architectural deep dive into Eledra Labs’ sub-second voice AI pipeline: WebRTC transport, streaming STT/TTS, tool execution, and observability.',
+    tldr: 'Eledra Labs hits sub-1.2s voice turn latency by eliminating sequential buffering: pairing LiveKit WebRTC and Twilio SIP with streaming Deepgram transcription, token-streamed LLM tool calls, and chunked ElevenLabs synthesis.',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-13',
+    displayDate: 'DEC 2026',
+    readTime: '9 MIN READ',
+    tags: ['VOICE AI', 'ARCHITECTURE', 'LATENCY'],
+    ctaLabel: 'READ ARTICLE',
+    sections: [
+      {
+        id: 'why-latency-breaks-voice',
+        heading: 'Why Latency Determines Voice AI Conversion',
+        paragraphs: [
+          'In text chat, a two-second wait feels normal. On a live phone call, two seconds of silence feels broken—callers talk over the agent, repeat themselves, or hang up.',
+          'To keep conversations natural, end-to-end turn latency (caller stops speaking to agent audio reaching their ear) must stay under 1.2 seconds.',
+        ],
+      },
+      {
+        id: 'streaming-pipeline',
+        heading: 'The Streaming End-to-End Architecture',
+        paragraphs: [
+          'Instead of waiting for full audio files at each stage, our telephony pipeline streams every frame concurrently across four stages.',
+        ],
+        codeBlock: {
+          title: 'VOICE_PIPELINE // STREAMING_TOPOLOGY',
+          lines: [
+            'PSTN / SIP (Twilio) -> WebRTC Edge (LiveKit)',
+            '  -> Streaming STT (Deepgram Nova-2, ~180ms)',
+            '  -> LLM Router + Tool Calls (~420ms TTFT)',
+            '  -> Streaming TTS (ElevenLabs Flash, ~260ms)',
+            '  -> Caller Audio Out (Total p95 < 1.2s)',
+          ],
+        },
+        bullets: [
+          'Voice Activity Detection (VAD) tuned to support natural mid-sentence barge-in',
+          'Speculative tool execution: calendar availability checks start before TTS finishes',
+          'Deterministic JSON schema validation on every booking or CRM write',
+        ],
+      },
+      {
+        id: 'reliability-and-telemetry',
+        heading: 'Observability, Guardrails, and Escalation',
+        paragraphs: [
+          'Every call emits structured OpenTelemetry spans capturing STT latency, LLM time-to-first-token, tool execution duration, and sentiment/resolution outcomes.',
+          'For regulated sectors like Healthcare, call handling runs with HIPAA-compliant configurations, zero external PHI retention, and instant SIP transfer to on-duty clinical staff.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What telephony providers does Eledra Labs support?',
+        answer:
+          'Eledra Labs agents work natively with Twilio SIP, LiveKit WebRTC, VAPI, and Retell, and connect to existing clinic or business phone numbers without replacing your carrier.',
+      },
+      {
+        question: 'How many languages do Eledra Labs voice agents support?',
+        answer:
+          'Our voice stack supports 40+ languages with automatic language detection and custom brand-matched voice profiles.',
+      },
+      {
+        question: 'Can callers interrupt the AI voice agent mid-sentence?',
+        answer:
+          'Yes. Streaming WebRTC transport plus real-time Voice Activity Detection cancels queued TTS playback immediately when the caller speaks, matching natural human turn-taking.',
+      },
+      {
+        question: 'How do you prevent hallucinations during appointment booking?',
+        answer:
+          'Tool calls execute against strict typed schemas and live availability APIs. The agent can only confirm slots returned by your calendar or EHR backend.',
       },
     ],
   },
