@@ -21,11 +21,14 @@ export default function MarqueeStrip({
   className = '',
 }: MarqueeStripProps) {
 
+  const containerRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const posRef = useRef(0)
-  const rafRef = useRef<number>(undefined)
-  const lastTimeRef = useRef<number>(undefined)
+  const halfWidthRef = useRef(0)
+  const rafRef = useRef<number | undefined>(undefined)
+  const lastTimeRef = useRef<number | undefined>(undefined)
   const initializedRef = useRef(false)
+  const isVisibleRef = useRef(true)
 
   const logoAccent: Record<string, string> = {
     TensorFlow: '#ff6f00',
@@ -54,15 +57,40 @@ export default function MarqueeStrip({
     CSS3: '#1572b6',
   }
 
-  useEffect(() => {
+  const measureTrack = () => {
     const track = trackRef.current
     if (!track) return
+    const half = track.scrollWidth / 2
+    if (half > 0) halfWidthRef.current = half
+  }
+
+  useEffect(() => {
+    const container = containerRef.current
+    const track = trackRef.current
+    if (!container || !track) return
+
+    measureTrack()
+
+    const ro = new ResizeObserver(() => measureTrack())
+    ro.observe(track)
+
+    const stopLoop = () => {
+      if (rafRef.current !== undefined) {
+        cancelAnimationFrame(rafRef.current)
+        rafRef.current = undefined
+      }
+      lastTimeRef.current = undefined
+    }
 
     const step = (timestamp: number) => {
-      const track = trackRef.current
-      if (!track) return
+      const el = trackRef.current
+      if (!el || !isVisibleRef.current || document.hidden) {
+        rafRef.current = undefined
+        return
+      }
 
-      const half = track.scrollWidth / 2
+      if (halfWidthRef.current === 0) measureTrack()
+      const half = halfWidthRef.current
       if (half === 0) {
         rafRef.current = requestAnimationFrame(step)
         return
@@ -85,13 +113,45 @@ export default function MarqueeStrip({
       if (!reverse && posRef.current <= -half) posRef.current += half
       if (reverse  && posRef.current >= 0)     posRef.current -= half
 
-      track.style.transform = `translate3d(${posRef.current}px, 0, 0)`
+      el.style.transform = `translate3d(${posRef.current}px, 0, 0)`
       rafRef.current = requestAnimationFrame(step)
     }
 
-    rafRef.current = requestAnimationFrame(step)
+    const startLoop = () => {
+      if (rafRef.current === undefined && isVisibleRef.current && !document.hidden) {
+        lastTimeRef.current = undefined
+        rafRef.current = requestAnimationFrame(step)
+      }
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        isVisibleRef.current = Boolean(entry?.isIntersecting)
+        if (isVisibleRef.current) {
+          startLoop()
+        } else {
+          stopLoop()
+        }
+      },
+      { rootMargin: '100px 0px' },
+    )
+    io.observe(container)
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop()
+      } else if (isVisibleRef.current) {
+        startLoop()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      stopLoop()
+      io.disconnect()
+      ro.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [speed, reverse])
 
@@ -104,12 +164,18 @@ export default function MarqueeStrip({
         aria-label={`${logo.alt} logo`}
       >
         <span className="logo-brackets" aria-hidden="true" />
-        <img src={logo.src} alt={logo.alt} />
+        <img
+          src={logo.src}
+          alt={logo.alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={measureTrack}
+        />
       </div>
     ))
 
   return (
-    <div className={`marquee-container ${className}`}>
+    <div ref={containerRef} className={`marquee-container ${className}`}>
       <div
         ref={trackRef}
         className="marquee-track"
