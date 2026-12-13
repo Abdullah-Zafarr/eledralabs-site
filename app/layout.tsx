@@ -48,8 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Critical image preloads */}
         <link rel="preload" as="image" href="/icons/eledralabs-logo.svg" />
-        <link rel="preload" as="image" href="/backgrounds/lab.png" />
-        <link rel="preload" as="image" href="/backgrounds/landing.png" />
         <link rel="preload" as="image" href="/backgrounds/pi-glass-loop-poster.webp" />
 
         {/* Font preloads — eliminates FOUT for ABC Favorit Mono */}
