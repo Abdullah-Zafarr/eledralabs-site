@@ -6,7 +6,7 @@ interface ServicesProps {
 
 const services = [
   {
-    img: '/backgrounds/solutions-1.png',
+    img: '/backgrounds/solutions-1.webp',
     alt: 'Custom Website Development',
     tags: ['Web Dev', 'Frontend', 'SEO'],
     title: 'Custom Website Development',
@@ -20,7 +20,7 @@ const services = [
     cta: 'Explore',
   },
   {
-    img: '/backgrounds/solutions-2.png',
+    img: '/backgrounds/solutions-2.webp',
     alt: 'AI Voice Agents',
     tags: ['AI Voice', 'Telephony', 'Automation'],
     title: 'AI Voice Agents',
@@ -34,7 +34,7 @@ const services = [
     cta: 'Learn More',
   },
   {
-    img: '/backgrounds/solutions-3.png',
+    img: '/backgrounds/solutions-3.webp',
     alt: 'Custom LLM Chatbots',
     tags: ['LLM', 'Chatbot', 'NLP'],
     title: 'Custom LLM Chatbots',
@@ -48,7 +48,7 @@ const services = [
     cta: 'Configure',
   },
   {
-    img: '/backgrounds/solutions-4.png',
+    img: '/backgrounds/solutions-4.webp',
     alt: 'IT Service Automations',
     tags: ['IT Ops', 'Workflow', 'DevOps'],
     title: 'IT Service Automations',
@@ -90,7 +90,7 @@ export default function Services({ showTestimonials = false }: ServicesProps) {
                 bottom: 0,
                 color: 'transparent',
               }}
-              src={showTestimonials ? '/backgrounds/sprinkle-solutions.svg' : '/backgrounds/lab.png'}
+              src={showTestimonials ? '/backgrounds/sprinkle-solutions.webp' : '/backgrounds/lab.png'}
             />
           </div>
           <div className="pointer-events-none absolute inset-x-0 top-0 h-87.5 bg-linear-to-b from-surface to-transparent" />
