@@ -32,53 +32,6 @@ const pillars = [
   },
 ]
 
-const steps = [
-  {
-    title: 'Consult',
-    body:
-      'A 30-minute operations map. We mark the workflows where you bleed time — missed calls, manual data entry, after-hours blind spots.',
-    console: [
-      '> session: scoping_call',
-      '> mapping: workflows[]',
-      '> bottlenecks: 7 identified',
-      '> est. recoverable: 18 hrs / wk',
-    ],
-  },
-  {
-    title: 'Design',
-    body:
-      'Custom voice agents, chatbots, or workflow pipelines — designed against your exact process, not a template.',
-    console: [
-      '> agent: clinic-front-desk',
-      '> voice: lumen · en-US',
-      '> tools: [calendar, ehr, sms]',
-      '> latency_budget: 1.2s',
-    ],
-  },
-  {
-    title: 'Deploy',
-    body:
-      'Ship to production with full monitoring, graceful fallbacks, and a kill switch. Zero-downtime cutovers.',
-    console: [
-      '> deploy: prod / us-east-1',
-      '> health: 200 OK',
-      '> traces: streaming',
-      '> rollback: armed',
-    ],
-  },
-  {
-    title: 'Scale',
-    body:
-      'Grow capacity without adding headcount. The system handles volume; your team handles strategy.',
-    console: [
-      '> calls_today: 1,204',
-      '> resolution: 91.2%',
-      '> p99_latency: 1.4s',
-      '> on_call: 0 paged',
-    ],
-  },
-]
-
 const techLogos = [
   { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg', alt: 'TensorFlow' },
   { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg', alt: 'Node.js' },
@@ -93,54 +46,6 @@ const techLogos = [
   { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg', alt: 'Linux' },
   { src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/graphql/graphql-plain.svg', alt: 'GraphQL' },
 ]
-
-/* ------------------------------------------------------------------ */
-/* Hook: which scroll-story step is active                             */
-/* ------------------------------------------------------------------ */
-
-function useActiveStep(ref: React.RefObject<HTMLDivElement | null>, count: number) {
-  const [active, setActive] = useState(0)
-
-  useEffect(() => {
-    let raf = 0
-    let pending = false
-
-    const compute = () => {
-      pending = false
-      const el = ref.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const total = rect.height - vh
-      if (total <= 0) {
-        setActive(0)
-        return
-      }
-      // progress: 0 at start of pin, 1 at end of pin
-      const progress = Math.min(1, Math.max(0, -rect.top / total))
-      // bias so the last step holds longer near the end
-      const idx = Math.min(count - 1, Math.floor(progress * count + 0.001))
-      setActive(idx)
-    }
-
-    const onScroll = () => {
-      if (pending) return
-      pending = true
-      raf = requestAnimationFrame(compute)
-    }
-
-    compute()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      cancelAnimationFrame(raf)
-    }
-  }, [ref, count])
-
-  return active
-}
 
 /* ------------------------------------------------------------------ */
 /* Hook: reveal-on-view                                                */
@@ -499,84 +404,117 @@ function PillarCard({
 }
 
 /* ------------------------------------------------------------------ */
-/* Component: Story Switcher                                           */
+/* Component: 3D Operations Engine                                     */
 /* ------------------------------------------------------------------ */
 
-const stepMeta = {
-  Consult: {
-    eyebrow: 'Operational Audit',
-    note: 'We leave with a map, not a vague summary.',
-    summary:
-      'A sharp diagnostic session that exposes where response time, follow-up, and handoffs are quietly draining revenue.',
-    points: ['Intake bottlenecks', 'Response lag', 'Ownership gaps'],
-    metrics: ['30 min session', '7 friction points', '18 hrs/week recoverable'],
-  },
-  Design: {
-    eyebrow: 'System Blueprint',
-    note: 'Every decision is tied to your actual workflow.',
-    summary:
-      'We turn the mess into a precise operating model: channels, logic, fallbacks, permissions, and escalation paths.',
-    points: ['Conversation flows', 'Integration map', 'Fallback logic'],
-    metrics: ['1 source of truth', 'Typed workflows', 'Zero template bloat'],
-  },
-  Deploy: {
-    eyebrow: 'Production Cutover',
-    note: 'Shipping is controlled, reversible, and monitored.',
-    summary:
-      'Launch with restraint and control. We wire in observability, rollback paths, and quiet failover before volume ever touches it.',
-    points: ['Live monitoring', 'Kill switch', 'Graceful fallback'],
-    metrics: ['Zero-downtime cutover', '24/7 telemetry', 'Rollback armed'],
-  },
-  Scale: {
-    eyebrow: 'Capacity Expansion',
-    note: 'Growth comes from leverage, not headcount.',
-    summary:
-      'Once the system is stable, we widen the aperture: more volume, more channels, more automations, less manual drag.',
-    points: ['Higher throughput', 'New channels', 'Operational leverage'],
-    metrics: ['1,204 calls/day', '91.2% resolution', '0 paged on-call'],
-  },
-} as const
-
 function ScrollStory() {
-  const [rotateY, setRotateY] = useState(18)
-  const [rotateX, setRotateX] = useState(-12)
   const [isDragging, setIsDragging] = useState(false)
 
+  const sectionRef = useRef<HTMLElement>(null)
+  const cuboidBoxRef = useRef<HTMLDivElement>(null)
+  const rotateRef = useRef({ x: -12, y: 18 })
+  const isVisibleRef = useRef(true)
   const dragStartRef = useRef({ x: 0, y: 0 })
   const rotateStartRef = useRef({ x: 0, y: 0 })
 
+  const applyTransform = () => {
+    const box = cuboidBoxRef.current
+    if (!box) return
+    const { x, y } = rotateRef.current
+    box.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`
+  }
+
+  useEffect(() => {
+    applyTransform()
+  }, [])
+
   useEffect(() => {
     if (isDragging) return
+    const section = sectionRef.current
+    if (!section) return
 
-    let animationFrameId: number
+    let animationFrameId = 0
     let lastTime = performance.now()
 
     const updateIdleMotion = (time: number) => {
+      if (!isVisibleRef.current || document.hidden) {
+        animationFrameId = 0
+        return
+      }
       const delta = Math.min(2, (time - lastTime) / 16.67)
       lastTime = time
 
-      setRotateY((prev) => prev + 0.045 * delta)
-      setRotateX((prev) => {
-        const targetX = -10 + Math.sin(time / 3600) * 4.5 + Math.sin(time / 8200) * 1.4
-        return prev + (targetX - prev) * 0.018 * delta
-      })
+      const nextY = rotateRef.current.y + 0.045 * delta
+      const targetX = -10 + Math.sin(time / 3600) * 4.5 + Math.sin(time / 8200) * 1.4
+      const nextX = rotateRef.current.x + (targetX - rotateRef.current.x) * 0.018 * delta
+
+      rotateRef.current = { x: nextX, y: nextY }
+      applyTransform()
 
       animationFrameId = requestAnimationFrame(updateIdleMotion)
     }
 
-    animationFrameId = requestAnimationFrame(updateIdleMotion)
-    return () => cancelAnimationFrame(animationFrameId)
+    const startLoop = () => {
+      if (!animationFrameId && isVisibleRef.current && !document.hidden) {
+        lastTime = performance.now()
+        animationFrameId = requestAnimationFrame(updateIdleMotion)
+      }
+    }
+
+    const stopLoop = () => {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId)
+        animationFrameId = 0
+      }
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisibleRef.current = Boolean(entries[0]?.isIntersecting)
+        if (isVisibleRef.current) {
+          startLoop()
+        } else {
+          stopLoop()
+        }
+      },
+      { rootMargin: '150px 0px' },
+    )
+    io.observe(section)
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop()
+      } else if (isVisibleRef.current) {
+        startLoop()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    startLoop()
+    return () => {
+      stopLoop()
+      io.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [isDragging])
 
   useEffect(() => {
     if (!isDragging) return
 
     const handlePointerMove = (event: PointerEvent) => {
-      handleMove(event.clientX, event.clientY)
+      const deltaX = event.clientX - dragStartRef.current.x
+      const deltaY = event.clientY - dragStartRef.current.y
+      const sensitivity = 0.28
+
+      rotateRef.current = {
+        x: rotateStartRef.current.x - deltaY * sensitivity,
+        y: rotateStartRef.current.y + deltaX * sensitivity,
+      }
+      applyTransform()
     }
 
     const handlePointerUp = () => {
-      handleEnd()
+      setIsDragging(false)
     }
 
     window.addEventListener('pointermove', handlePointerMove)
@@ -590,36 +528,14 @@ function ScrollStory() {
     }
   }, [isDragging])
 
-  // Mouse / Touch Event Handlers
   const handleStart = (clientX: number, clientY: number) => {
     setIsDragging(true)
-
     dragStartRef.current = { x: clientX, y: clientY }
-    rotateStartRef.current = { x: rotateX, y: rotateY }
-  }
-
-  const handleMove = (clientX: number, clientY: number) => {
-    if (!isDragging) return
-
-    const deltaX = clientX - dragStartRef.current.x
-    const deltaY = clientY - dragStartRef.current.y
-
-    // Sensitivity factor mapping screen pixels to rotation degrees
-    const sensitivity = 0.28
-
-    const newY = rotateStartRef.current.y + deltaX * sensitivity
-    const newX = rotateStartRef.current.x - deltaY * sensitivity
-
-    setRotateY(newY)
-    setRotateX(newX)
-  }
-
-  const handleEnd = () => {
-    setIsDragging(false)
+    rotateStartRef.current = { ...rotateRef.current }
   }
 
   return (
-    <section id="home-story" className="showcase-section showcase-story">
+    <section ref={sectionRef} id="home-story" className="showcase-section showcase-story">
       <div className="showcase-section-head showcase-section-head-rich">
         <div className="flex flex-col gap-2">
           <p className="section-kicker">
@@ -661,9 +577,10 @@ function ScrollStory() {
         >
           <div className="cuboid-scene">
             <div
+              ref={cuboidBoxRef}
               className="cuboid-box"
               style={{
-                transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
+                transform: 'rotateX(-12deg) rotateY(18deg)',
               }}
             >
               {/* FACE 0: FRONT (Consult) */}
