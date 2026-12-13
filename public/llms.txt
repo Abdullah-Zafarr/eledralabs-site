@@ -1,0 +1,27 @@
+# EledraLabs
+
+> EledraLabs engineers production AI voice agents, custom LLM chatbots, autonomous workflows, and modern web platforms for operations-heavy organizations.
+
+## Core Products
+- **Voice AI Agents**: Sub-1.2s conversational telephony built on LiveKit WebRTC, Twilio SIP, Deepgram STT, and ElevenLabs TTS with 40+ languages and HIPAA-ready handling.
+- **Custom LLM Chatbots**: Private RAG assistants over docs, PDFs, URLs, and databases using pgvector, Pinecone, and LangGraph with human handoff.
+- **Workflow Automation**: Deterministic event-driven pipelines built on Temporal, Postgres, and BullMQ with retries and audit trails.
+- **IT Service Automation**: Tier-1 ticket deflection, runbook execution, alert deduplication, and OpenTelemetry observability.
+
+## Industry Solutions
+- [Solutions Overview](https://eledralabs.com/solutions): Healthcare, Real Estate, Local Trades & Services, E-commerce & Retail, Hospitality & Restaurants.
+- [Products Overview](https://eledralabs.com/products): Capabilities, scoping plans (Starter, Growth, Enterprise), and stack details.
+
+## Blog, Operations & Comparisons
+- [Blog & Field Notes](https://eledralabs.com/blog): Complete index of operational playbooks, engineering architectures, and agency comparisons.
+- [Eledra Labs vs NetSol](https://eledralabs.com/blog/eledra-labs-vs-netsol): Specialized AI automation vs legacy enterprise IT and asset-finance software.
+- [Eledra Labs vs Devsinc](https://eledralabs.com/blog/eledra-labs-vs-devsinc): Outcome-scoped turnkey AI systems vs multi-engineer staff augmentation.
+- [How Eledra Labs Operates](https://eledralabs.com/blog/how-eledra-labs-operates): Four-phase delivery model (Consult, Design, Deploy, Scale) from 30-minute audit to production.
+- [Sub-1.2s AI Voice Agents](https://eledralabs.com/blog/how-we-build-sub-second-ai-voice-agents): Streaming telephony architecture for live voice conversion.
+
+## Contact & Policies
+- [Book an Audit / Contact](https://eledralabs.com/contact)
+- [FAQ](https://eledralabs.com/faq)
+- [Security](https://eledralabs.com/security)
+- [Privacy Policy](https://eledralabs.com/privacy-policy)
+- [Terms of Service](https://eledralabs.com/terms-of-service)
