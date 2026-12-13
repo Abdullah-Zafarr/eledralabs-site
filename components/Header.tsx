@@ -2,10 +2,23 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+const navItems = [
+  { label: 'Solutions', href: '/solutions', index: '01' },
+  { label: 'Products', href: '/products', index: '02' },
+  { label: 'Blog', href: '/blog', index: '03' },
+  { label: 'Contact', href: '/contact', index: '04' },
+  { label: 'FAQ', href: '/faq', index: '05' },
+]
 
 export default function Header() {
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const isActive = (href: string) =>
+    pathname === href || (pathname?.startsWith(`${href}/`) ?? false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,30 +80,45 @@ export default function Header() {
         <div className="hidden xl:flex items-center gap-1">
           {/* Block nav ≥ 1400px */}
           <div className="hidden min-[1400px]:flex items-center gap-1">
-            <Link className="group flex h-9 w-48 items-center justify-between bg-white-soft px-2.5 font-favorit text-xs text-white transition-colors duration-150 hover:bg-white/20" href="/solutions">
-              <span className="uppercase">Solutions</span>
-              <span className="text-white/30 transition-colors group-hover:text-white/50">01</span>
-            </Link>
-            <Link className="group flex h-9 w-48 items-center justify-between bg-white-soft px-2.5 font-favorit text-xs text-white transition-colors duration-150 hover:bg-white/20" href="/products">
-              <span className="uppercase">Products</span>
-              <span className="text-white/30 transition-colors group-hover:text-white/50">02</span>
-            </Link>
-            <Link className="group flex h-9 w-48 items-center justify-between bg-white-soft px-2.5 font-favorit text-xs text-white transition-colors duration-150 hover:bg-white/20" href="/contact">
-              <span className="uppercase">Contact</span>
-              <span className="text-white/30 transition-colors group-hover:text-white/50">03</span>
-            </Link>
-            <Link className="group flex h-9 w-48 items-center justify-between bg-white-soft px-2.5 font-favorit text-xs text-white transition-colors duration-150 hover:bg-white/20" href="/faq">
-              <span className="uppercase">FAQ</span>
-              <span className="text-white/30 transition-colors group-hover:text-white/50">04</span>
-            </Link>
+            {navItems.map((item) => {
+              const active = isActive(item.href)
+              return (
+                <Link
+                  key={item.href}
+                  className={`group flex h-9 w-40 items-center justify-between px-2.5 font-favorit text-xs text-white transition-colors duration-150 ${
+                    active
+                      ? 'bg-white/15 border-b-2 border-[#3d6e4e]'
+                      : 'bg-white-soft hover:bg-white/20'
+                  }`}
+                  href={item.href}
+                >
+                  <span className="uppercase">{item.label}</span>
+                  <span className="text-white/30 transition-colors group-hover:text-white/50">
+                    {item.index}
+                  </span>
+                </Link>
+              )
+            })}
           </div>
 
           {/* Pill nav 1280–1400px */}
           <div className="flex min-[1400px]:hidden items-center gap-1">
-            <Link className="bg-black/60 px-3 py-2 font-favorit text-xs leading-none text-white uppercase backdrop-blur-md transition-colors hover:bg-black/80" href="/solutions">Solutions</Link>
-            <Link className="bg-black/60 px-3 py-2 font-favorit text-xs leading-none text-white uppercase backdrop-blur-md transition-colors hover:bg-black/80" href="/products">Products</Link>
-            <Link className="bg-black/60 px-3 py-2 font-favorit text-xs leading-none text-white uppercase backdrop-blur-md transition-colors hover:bg-black/80" href="/contact">Contact</Link>
-            <Link className="bg-black/60 px-3 py-2 font-favorit text-xs leading-none text-white uppercase backdrop-blur-md transition-colors hover:bg-black/80" href="/faq">FAQ</Link>
+            {navItems.map((item) => {
+              const active = isActive(item.href)
+              return (
+                <Link
+                  key={item.href}
+                  className={`px-3 py-2 font-favorit text-xs leading-none text-white uppercase backdrop-blur-md transition-colors ${
+                    active
+                      ? 'bg-black/80 border-b-2 border-[#3d6e4e]'
+                      : 'bg-black/60 hover:bg-black/80'
+                  }`}
+                  href={item.href}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
           </div>
         </div>
 
@@ -148,20 +176,15 @@ export default function Header() {
         aria-label="Mobile navigation"
       >
         <div className="header-mobile-menu-inner">
-          {[
-            ['Solutions', '/solutions', '01'],
-            ['Products', '/products', '02'],
-            ['Contact', '/contact', '03'],
-            ['FAQ', '/faq', '04'],
-          ].map(([label, href, index]) => (
+          {navItems.map((item) => (
             <Link
-              key={href}
+              key={item.href}
               className="header-mobile-link"
-              href={href}
+              href={item.href}
               onClick={() => setMenuOpen(false)}
             >
-              <span>{label}</span>
-              <span>{index}</span>
+              <span>{item.label}</span>
+              <span>{item.index}</span>
             </Link>
           ))}
           <Link
