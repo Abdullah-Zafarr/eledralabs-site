@@ -39,7 +39,7 @@ const industries: Industry[] = [
       { value: '4.8/5', label: 'Patient satisfaction avg' },
     ],
     compliance: ['HIPAA compliant', 'End-to-end encrypted', 'No PHI stored externally', 'EHR integration ready', 'BAA available'],
-    img: '/backgrounds/solutions-2.png',
+    img: '/backgrounds/solutions-2.webp',
   },
   {
     id: 'real-estate',
@@ -67,7 +67,7 @@ const industries: Industry[] = [
       { value: '2hrs', label: 'Saved per agent per day' },
     ],
     compliance: ['CRM-integrated', 'GDPR ready', 'Custom voice & persona', 'Multi-language support', 'MLS-compatible'],
-    img: '/backgrounds/solutions-1.png',
+    img: '/backgrounds/solutions-1.webp',
   },
   {
     id: 'local-business',
@@ -96,7 +96,7 @@ const industries: Industry[] = [
     ],
     trades: ['Plumbing', 'HVAC', 'Electrical', 'Landscaping', 'Pest Control', 'Roofing', 'Garage Doors', 'Locksmith'],
     compliance: ['After-hours capable', 'Emergency routing', 'SMS + voice coverage', 'Multi-location ready'],
-    img: '/backgrounds/solutions-3.png',
+    img: '/backgrounds/solutions-3.webp',
   },
   {
     id: 'ecommerce',
@@ -124,7 +124,7 @@ const industries: Industry[] = [
       { value: '24/7', label: 'Multi-channel coverage' },
     ],
     compliance: ['PCI-aware flows', 'Shopify & WooCommerce ready', 'OMS / ERP webhook sync', 'Multi-channel (web, SMS, WA)'],
-    img: '/backgrounds/solutions-4.png',
+    img: '/backgrounds/solutions-4.webp',
   },
   {
     id: 'hospitality',
@@ -152,7 +152,7 @@ const industries: Industry[] = [
       { value: '+22%', label: 'Off-peak bookings' },
     ],
     compliance: ['POS / PMS integrations', 'OpenTable & Resy ready', 'OTA review polling', 'Multi-location dashboards'],
-    img: '/backgrounds/bookings-and-hotels.png',
+    img: '/backgrounds/bookings-and-hotels.webp',
   },
 ]
 
@@ -182,8 +182,9 @@ export default function Solutions() {
           <div className="pointer-events-none absolute inset-0 bg-surface mix-blend-screen" aria-hidden="true">
             <img
               alt=""
+              decoding="async"
               className="object-cover object-center absolute inset-0 w-full h-full"
-              src="/backgrounds/sprinkle-solutions.svg"
+              src="/backgrounds/sprinkle-solutions.webp"
             />
           </div>
           <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-linear-to-b from-surface to-transparent" />
@@ -220,7 +221,7 @@ export default function Solutions() {
       </div>
 
       {/* Industry Sections */}
-      {industries.map((ind) => (
+      {industries.map((ind, idx) => (
         <div key={ind.id} id={`solutions-${ind.id}`} className="border border-border mb-5 md:mb-8 scroll-mt-24">
           {/* Industry Header — 2 col split */}
           <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-border">
@@ -245,6 +246,8 @@ export default function Solutions() {
                 <img
                   src={ind.img}
                   alt={ind.sector}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
                   className="sol-industry-image block w-full h-auto object-contain"
                   style={{ display: 'block' }}
                 />
