@@ -6,28 +6,168 @@ import Link from 'next/link'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
+export type CardGraphicVariant = 'wave' | 'sweep' | 'arc' | 'layers' | 'bars' | 'orb'
+
 export interface StackCard {
   id: string
   category: string
   title: string
   body: string
   metric?: { value: string; label: string }
-  tag?: string
-  accent: string        // CSS color string
-  accentSoft: string    // rgba with low alpha
-  accentBorder: string  // rgba with medium alpha
+  accent: string
+  surfaceGradient: string
+  borderColor: string
+  iconBg: string
+  graphicVariant?: CardGraphicVariant
   href?: string
   icon?: React.ReactNode
 }
 
 interface CardStackProps {
   cards: StackCard[]
-  /** px spread from center for outermost cards. Default 340 */
+  /** px spread from center for outermost cards. Default 495 */
   spreadX?: number
-  /** slight vertical stagger at full fan. Default 14 */
+  /** slight vertical arc drop at outer edges. Default 20 */
   spreadY?: number
   /** rotation multiplier. Default 1 */
   rotationScale?: number
+}
+
+// ─── Subtle corner graphics ──────────────────────────────────────────────────
+
+function CardCornerGraphic({
+  variant,
+  accent,
+}: {
+  variant?: CardGraphicVariant
+  accent: string
+}) {
+  if (!variant) return null
+
+  if (variant === 'bars') {
+    const heights = [26, 40, 56, 76, 98]
+    return (
+      <svg
+        viewBox="0 0 120 110"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2 bottom-0 w-28 h-24 opacity-[0.18]"
+      >
+        {heights.map((h, idx) => (
+          <rect
+            key={idx}
+            x={16 + idx * 20}
+            y={110 - h}
+            width="12"
+            height={h}
+            rx="3"
+            fill={accent}
+          />
+        ))}
+      </svg>
+    )
+  }
+
+  if (variant === 'orb') {
+    return (
+      <svg
+        viewBox="0 0 150 130"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-0 w-36 h-32 opacity-[0.26]"
+      >
+        <circle cx="130" cy="118" r="78" fill={accent} fillOpacity="0.45" />
+        <circle cx="130" cy="118" r="56" stroke={accent} strokeOpacity="0.55" strokeWidth="1.25" />
+      </svg>
+    )
+  }
+
+  if (variant === 'layers') {
+    return (
+      <svg
+        viewBox="0 0 180 120"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-28 opacity-[0.22]"
+        preserveAspectRatio="none"
+      >
+        <path d="M55 120C95 92 135 64 180 42V120H55Z" fill={accent} fillOpacity="0.35" />
+        <path d="M90 120C125 98 152 78 180 62V120H90Z" fill={accent} fillOpacity="0.45" />
+        <path d="M55 120C95 92 135 64 180 42" stroke={accent} strokeOpacity="0.6" strokeWidth="1.25" />
+      </svg>
+    )
+  }
+
+  if (variant === 'arc') {
+    return (
+      <svg
+        viewBox="0 0 220 110"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-28 opacity-[0.25]"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M80 110C108 66 154 44 220 40V110H80Z"
+          fill={accent}
+          fillOpacity="0.38"
+        />
+        <path
+          d="M80 110C108 66 154 44 220 40"
+          stroke={accent}
+          strokeOpacity="0.65"
+          strokeWidth="1.25"
+        />
+      </svg>
+    )
+  }
+
+  if (variant === 'sweep') {
+    return (
+      <svg
+        viewBox="0 0 220 110"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-28 opacity-[0.22]"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0 102C68 100 124 88 156 56C178 34 196 22 220 18V110H0V102Z"
+          fill={accent}
+          fillOpacity="0.34"
+        />
+        <path
+          d="M0 102C68 100 124 88 156 56C178 34 196 22 220 18"
+          stroke={accent}
+          strokeOpacity="0.6"
+          strokeWidth="1.25"
+        />
+      </svg>
+    )
+  }
+
+  // 'wave' default
+  return (
+    <svg
+      viewBox="0 0 220 110"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-28 opacity-[0.24]"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0 98C62 94 106 86 136 52C160 24 186 16 220 18V110H0V98Z"
+        fill={accent}
+        fillOpacity="0.36"
+      />
+      <path
+        d="M0 98C62 94 106 86 136 52C160 24 186 16 220 18"
+        stroke={accent}
+        strokeOpacity="0.65"
+        strokeWidth="1.25"
+      />
+    </svg>
+  )
 }
 
 // ─── Layout math ─────────────────────────────────────────────────────────────
@@ -41,29 +181,27 @@ function getCardTransform(
   rotScale: number,
 ) {
   const mid = (total - 1) / 2
-  const offset = index - mid               // -2..+2 for 5 cards
+  const offset = index - mid // -2.5..+2.5 for 6 cards
   const norm = total > 1 ? offset / mid : 0 // -1..+1
-
-  const stackRotations   = [-8, -4, 0, 4, 8, -6, 6]
-  const stackTranslateX  = [-6, -3, 0, 3, 6, -4, 4]
-  const stackTranslateY  = [4,  2,  0, 2, 4,  3, 3]
 
   if (!fanned) {
     return {
-      x: stackTranslateX[index % stackTranslateX.length],
-      y: stackTranslateY[index % stackTranslateY.length],
-      rotate: stackRotations[index % stackRotations.length] * rotScale,
-      scale: 1 - Math.abs(offset) * 0.015,
-      zIndex: index,
+      x: norm * 16,
+      y: Math.abs(norm) * 6,
+      rotate: offset * 2.5 * rotScale,
+      scale: 1 - Math.abs(norm) * 0.02,
+      zIndex: index + 1,
     }
   }
 
+  // Clean gentle fan matching a readable 6-card spread
+  const arcY = norm * norm * spreadY
   return {
-    x: Math.sign(norm) * Math.pow(Math.abs(norm), 0.8) * spreadX,
-    y: Math.abs(norm) * spreadY,
-    rotate: offset * 8 * rotScale,
-    scale: 1 - Math.abs(offset) * 0.018,
-    zIndex: index,
+    x: norm * spreadX,
+    y: arcY,
+    rotate: norm * 9.5 * rotScale,
+    scale: 1,
+    zIndex: index + 1,
   }
 }
 
@@ -77,11 +215,10 @@ interface SingleCardProps {
   spreadX: number
   spreadY: number
   rotationScale: number
-  isTop: boolean
   onTap: () => void
   isActive: boolean
   cardWidth: number
-  windowWidth: number
+  cardHeight: number
 }
 
 function SingleCard({
@@ -92,30 +229,28 @@ function SingleCard({
   spreadX,
   spreadY,
   rotationScale,
-  isTop,
   onTap,
   isActive,
   cardWidth,
-  windowWidth,
+  cardHeight,
 }: SingleCardProps) {
   const [localHover, setLocalHover] = useState(false)
   const tf = getCardTransform(index, total, fanned, spreadX, spreadY, rotationScale)
 
   return (
     <motion.div
-      layout
       animate={{
         x: tf.x,
-        y: isActive ? tf.y : (localHover ? tf.y - 12 : tf.y),
-        rotate: tf.rotate,
-        scale: isActive ? 1.02 : (localHover ? 1.01 : tf.scale),
-        zIndex: isActive ? 50 : tf.zIndex,
+        y: isActive ? tf.y - 20 : localHover ? tf.y - 12 : tf.y,
+        rotate: isActive ? 0 : tf.rotate,
+        scale: isActive ? 1.05 : localHover ? 1.025 : tf.scale,
+        zIndex: isActive ? 60 : localHover ? 40 : tf.zIndex,
       }}
       transition={{
         type: 'spring',
-        stiffness: 260,
-        damping: 30,
-        mass: 0.8,
+        stiffness: 280,
+        damping: 28,
+        mass: 0.75,
       }}
       onMouseEnter={() => setLocalHover(true)}
       onMouseLeave={() => {
@@ -128,104 +263,112 @@ function SingleCard({
       className="stack-card absolute"
       style={{
         width: `${cardWidth}px`,
+        height: `${cardHeight}px`,
         left: '50%',
+        top: '50%',
         marginLeft: `-${cardWidth / 2}px`,
+        marginTop: `-${cardHeight / 2}px`,
         cursor: 'pointer',
-        transformOrigin: `center ${windowWidth <= 768 ? '260px' : '360px'}`,
+        transformOrigin: 'center center',
       }}
     >
       <div
-        className="stack-card-inner border border-border bg-surface relative overflow-hidden"
+        className="stack-card-inner relative overflow-hidden h-full w-full flex flex-col"
         style={{
-          borderLeftColor: card.accentBorder,
-          borderLeftWidth: '2px',
+          background: card.surfaceGradient,
+          border: `1px solid ${isActive || localHover ? card.accent : card.borderColor}`,
+          borderRadius: '16px',
           boxShadow: isActive
-            ? `0 12px 48px rgba(0,0,0,0.6), 0 0 0 1px ${card.accentBorder}`
-            : (localHover ? `0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px ${card.accentBorder}` : '0 4px 24px rgba(0,0,0,0.45)'),
-          transition: 'box-shadow 0.35s ease',
+            ? `0 24px 48px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.22)`
+            : localHover
+              ? `0 18px 36px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.2)`
+              : `0 14px 32px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,255,255,0.14)`,
+          transition: 'border-color 220ms ease, box-shadow 220ms ease',
         }}
       >
-        {/* Ambient glow */}
-        {fanned && (
-          <div
-            className="absolute top-0 right-0 w-40 h-40 rounded-full pointer-events-none blur-3xl"
-            style={{ 
-              background: `radial-gradient(circle, ${card.accentSoft} 0%, transparent 70%)`,
-              opacity: isActive ? 1.0 : (localHover ? 0.75 : 0.3),
-              transition: 'opacity 0.3s ease',
-            }}
-          />
-        )}
+        {/* Subtle top gloss highlight along card rim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-20 opacity-30"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 100%)',
+          }}
+        />
 
-        {/* Header row */}
-        <div className="flex items-center justify-between mb-4">
-          <span
-            className="font-favorit text-2xs uppercase tracking-widest px-2 py-0.5 border"
-            style={{
-              color: card.accent,
-              borderColor: card.accentBorder,
-              background: card.accentSoft,
-            }}
-          >
-            {card.category}
-          </span>
-          {card.tag && (
-            <span className="font-favorit text-2xs text-white/20 uppercase tracking-wider select-none">
-              {card.tag}
-            </span>
-          )}
-        </div>
+        {/* Decorative bottom-right vector shape */}
+        <CardCornerGraphic variant={card.graphicVariant} accent={card.accent} />
 
-        {/* Icon + title */}
-        <div className="flex items-start gap-3 mb-3">
+        {/* Top row: Icon + Category Pill */}
+        <div className="relative z-10 flex items-center gap-2.5 mb-5">
           {card.icon && (
             <span
-              className="shrink-0 mt-0.5 p-2 border border-border"
-              style={{ color: card.accent, background: card.accentSoft }}
+              className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border border-white/10"
+              style={{
+                color: card.accent,
+                backgroundColor: card.iconBg,
+              }}
             >
               {card.icon}
             </span>
           )}
-          <h3 className="font-sans text-white font-medium leading-snug tracking-tight" style={{ fontSize: 'clamp(1rem, 1.6vw, 1.2rem)' }}>
-            {card.title}
-          </h3>
+          <span className="font-sans text-[10px] font-medium uppercase tracking-[0.09em] text-white/85 bg-white/[0.08] border border-white/10 px-2.5 py-1 rounded-full leading-none truncate">
+            {card.category}
+          </span>
         </div>
 
-        {/* Body */}
-        <p className="font-sans text-sm text-white/50 leading-relaxed mb-4">
+        {/* Title */}
+        <h3 className="relative z-10 font-sans text-white font-semibold tracking-[-0.02em] leading-[1.2] text-[1.18rem] mb-2.5">
+          {card.title}
+        </h3>
+
+        {/* Short description */}
+        <p className="relative z-10 font-sans text-[13px] text-white/72 leading-[1.45]">
           {card.body}
         </p>
 
-        {/* Metric pill */}
-        {card.metric && (
-          <div className="flex items-end gap-2 border-t border-border/50 pt-3 mt-auto">
-            <span className="font-sans font-bold text-white leading-none" style={{ fontSize: 'clamp(1.4rem, 2vw, 1.8rem)', color: card.accent }}>
-              {card.metric.value}
-            </span>
-            <span className="font-favorit text-2xs text-white/30 uppercase pb-0.5">{card.metric.label}</span>
-          </div>
-        )}
+        {/* Bottom metric + Learn more */}
+        <div className="relative z-10 mt-auto pt-4 flex flex-col gap-3">
+          {card.metric && (
+            <div className="flex flex-col">
+              <span
+                className="font-sans font-semibold tabular-nums leading-none tracking-[-0.025em] text-[1.75rem]"
+                style={{ color: card.accent }}
+              >
+                {card.metric.value}
+              </span>
+              <span className="font-sans text-xs text-white/65 mt-1 leading-tight">
+                {card.metric.label}
+              </span>
+            </div>
+          )}
 
-        {/* CTA */}
-        {fanned && card.href && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.18, duration: 0.25 }}
-            className="mt-4 pt-3 border-t border-border/40"
-          >
+          {card.href && (
             <Link
               href={card.href}
-              className="inline-flex items-center gap-1 font-favorit text-xs uppercase tracking-widest transition-opacity hover:opacity-80"
-              style={{ color: card.accent }}
+              onClick={(e) => e.stopPropagation()}
+              className="group/link inline-flex items-center gap-1.5 font-sans text-xs font-medium text-white/90 hover:text-white transition-colors w-fit"
             >
-              Learn more
-              <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
+              <span>Learn more</span>
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 16 16"
+                fill="none"
+                className="transition-transform duration-200 group-hover/link:translate-x-0.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </Link>
-          </motion.div>
-        )}
+          )}
+        </div>
       </div>
     </motion.div>
   )
@@ -235,12 +378,12 @@ function SingleCard({
 
 export default function CardStack({
   cards,
-  spreadX = 390,
-  spreadY = 14,
+  spreadX = 500,
+  spreadY = 20,
   rotationScale = 1,
 }: CardStackProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const [windowWidth, setWindowWidth] = useState(1200)
+  const [windowWidth, setWindowWidth] = useState(1400)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -255,40 +398,41 @@ export default function CardStack({
   const total = cards.length
 
   const tap = useCallback((index: number) => {
-    if (window.innerWidth <= 768) return // no active expand state on mobile
-    setActiveIndex(prev => prev === index ? null : index)
+    if (window.innerWidth <= 768) return
+    setActiveIndex((prev) => (prev === index ? null : index))
   }, [])
 
   if (!mounted) {
     return null
   }
 
-  // Dynamically calculate spread to prevent horizontal cutoffs
-  // On desktop (width > 768px), cardWidth is 320px. On mobile/tablet, it's 280px.
-  const cardWidth = windowWidth <= 768 ? 280 : 320
-  const padding = windowWidth <= 768 ? 16 : 32 // tighter side margins on mobile
-  const maxSpreadX = (windowWidth - cardWidth - padding) / 2
-  const activeSpreadX = windowWidth <= 768
-    ? Math.max(10, Math.min(15, maxSpreadX))
-    : Math.max(30, Math.min(spreadX, maxSpreadX))
-  const activeRotationScale = windowWidth <= 768 ? 0.45 : rotationScale
+  // Responsive card sizing & spread so all 6 cards stay cleanly readable side-by-side
+  const containerW = Math.min(windowWidth - 40, 1380)
+  const cardWidth = windowWidth >= 1280 ? 218 : windowWidth >= 1024 ? 190 : 170
+  const cardHeight = windowWidth >= 1280 ? 330 : 308
+  const maxSpreadX = Math.max(40, (containerW - cardWidth - 32) / 2)
+  const desiredSpreadX = Math.min(spreadX, cardWidth * 2.28)
+  const activeSpreadX = fanned ? Math.min(desiredSpreadX, maxSpreadX) : 14
+  const activeRotationScale = fanned ? rotationScale : 0.45
 
   return (
     <div className="card-stack-section overflow-visible relative">
-      {/* Premium ambient holographic blur spotlight */}
-      <div 
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full pointer-events-none blur-[100px] opacity-25 z-0"
-        style={{
-          background: 'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.16) 0%, rgba(6, 182, 212, 0.12) 40%, transparent 70%)',
-        }}
-      />
-      {/* Section label */}
-      <div className="text-center mb-2 relative z-10 pointer-events-none">
-        <p className="font-favorit text-2xs text-white/30 uppercase tracking-widest mb-2">
-          Intelligence Stack — Click to focus capability
-        </p>
-        <h2 className="font-sans text-white font-light leading-tight" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.6rem)' }}>
-          Every capability, one unified platform.
+      {/* Header block matching reference */}
+      <div className="text-center mb-10 relative z-10 pointer-events-none flex flex-col items-center">
+        <div className="flex items-center justify-center gap-4 mb-4">
+          <span className="hidden sm:block w-12 h-px bg-white/12" aria-hidden="true" />
+          <p className="font-favorit text-[11px] text-white/55 uppercase tracking-[0.12em] px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.025]">
+            Intelligence Stack — Click to focus capability
+          </p>
+          <span className="hidden sm:block w-12 h-px bg-white/12" aria-hidden="true" />
+        </div>
+
+        <h2
+          className="font-sans text-white font-medium tracking-[-0.025em] leading-[1.12]"
+          style={{ fontSize: 'clamp(1.85rem, 3.3vw, 2.75rem)' }}
+        >
+          Every capability, one{' '}
+          <span className="text-[#e8544b]">unified</span> platform.
         </h2>
       </div>
 
@@ -299,8 +443,8 @@ export default function CardStack({
           position: 'relative',
           width: '100%',
           maxWidth: `${activeSpreadX * 2 + cardWidth}px`,
-          height: windowWidth <= 768 ? '320px' : '380px',
-          transition: 'max-width 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+          height: `${cardHeight + 64}px`,
+          transition: 'max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
         {cards.map((card, i) => (
@@ -313,28 +457,13 @@ export default function CardStack({
             spreadX={activeSpreadX}
             spreadY={spreadY}
             rotationScale={activeRotationScale}
-            isTop={i === total - 1}
             onTap={() => tap(i)}
             isActive={windowWidth > 768 && activeIndex === i}
             cardWidth={cardWidth}
-            windowWidth={windowWidth}
+            cardHeight={cardHeight}
           />
         ))}
       </div>
-
-      {/* Mobile hint — hidden on desktop */}
-      <p className="md:hidden text-center font-favorit text-2xs text-white/20 uppercase tracking-widest mt-6 relative z-10">
-        Tap a capability to focus
-      </p>
-
-      {/* Fan state label */}
-      <motion.p
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="hidden md:block text-center font-favorit text-2xs text-white/20 uppercase tracking-widest mt-10 relative z-10 pointer-events-none"
-      >
-        {cards.length} capabilities — Click to focus
-      </motion.p>
     </div>
   )
 }
