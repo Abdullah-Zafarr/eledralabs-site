@@ -90,7 +90,7 @@ export default function Contact() {
                 bottom: 0,
                 color: 'transparent',
               }}
-              src="/backgrounds/sprinkle-contact.svg"
+              src="/backgrounds/sprinkle-contact.webp"
             />
           </div>
           <div className="pointer-events-none absolute inset-x-0 top-0 h-87.5 bg-linear-to-b from-surface to-transparent" />
