@@ -5297,3 +5297,36 @@ a.legal-link:hover {
   }
 }
 
+/* ============================================
+   BLOG SECTION
+   ============================================ */
+#blog > div:first-child {
+  padding: 0 !important;
+}
+
+#blog .blog-hero-inner {
+  padding: 2rem 2.25rem !important;
+}
+
+#blog .grid > div,
+#blog .grid > a,
+#blog-article .grid > div,
+#blog-article .grid > a {
+  padding: 1.5rem !important;
+}
+
+#blog-article > div:first-child {
+  padding: 0 !important;
+}
+
+#blog-article .blog-toc-nav {
+  padding: 1.25rem !important;
+}
+
+@media (max-width: 767px) {
+  #blog .blog-hero-inner {
+    padding: 1.5rem !important;
+  }
+}
+
+
