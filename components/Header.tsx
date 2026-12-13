@@ -87,7 +87,7 @@ export default function Header() {
                   key={item.href}
                   className={`group flex h-9 w-40 items-center justify-between px-2.5 font-favorit text-xs text-white transition-colors duration-150 ${
                     active
-                      ? 'bg-white/15 border-b-2 border-[#3d6e4e]'
+                      ? 'bg-white/15'
                       : 'bg-white-soft hover:bg-white/20'
                   }`}
                   href={item.href}
@@ -110,7 +110,7 @@ export default function Header() {
                   key={item.href}
                   className={`px-3 py-2 font-favorit text-xs leading-none text-white uppercase backdrop-blur-md transition-colors ${
                     active
-                      ? 'bg-black/80 border-b-2 border-[#3d6e4e]'
+                      ? 'bg-black/80'
                       : 'bg-black/60 hover:bg-black/80'
                   }`}
                   href={item.href}
