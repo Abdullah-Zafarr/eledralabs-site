@@ -73,8 +73,9 @@ export default function DesignSystemShowroom() {
         <div className="pointer-events-none absolute inset-0 bg-surface mix-blend-screen" aria-hidden="true">
           <img
             alt=""
+            decoding="async"
             className="object-cover object-center absolute inset-0 w-full h-full opacity-25"
-            src="/backgrounds/sprinkle-solutions.svg"
+            src="/backgrounds/sprinkle-solutions.webp"
           />
         </div>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-surface/80" />
