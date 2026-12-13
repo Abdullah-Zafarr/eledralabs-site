@@ -138,6 +138,7 @@ export default function Footer() {
             <div className="footer-col-links flex flex-col gap-3">
               <Link href="/solutions" className="text-white/60 hover:text-white text-sm uppercase transition-colors">Solutions</Link>
               <Link href="/products" className="text-white/60 hover:text-white text-sm uppercase transition-colors">Products</Link>
+              <Link href="/blog" className="text-white/60 hover:text-white text-sm uppercase transition-colors">Blog</Link>
               <Link href="/contact" className="text-white/60 hover:text-white text-sm uppercase transition-colors">Contact</Link>
               <Link href="/faq" className="text-white/60 hover:text-white text-sm uppercase transition-colors">FAQ</Link>
             </div>
