@@ -68,8 +68,9 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
         <div className="pointer-events-none absolute inset-0 bg-surface mix-blend-screen" aria-hidden="true">
           <img
             alt=""
+            decoding="async"
             className="object-cover object-center absolute inset-0 w-full h-full"
-            src="/backgrounds/sprinkle-products.svg"
+            src="/backgrounds/sprinkle-products.webp"
           />
         </div>
         <div
