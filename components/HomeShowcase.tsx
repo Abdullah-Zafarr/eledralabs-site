@@ -303,22 +303,8 @@ function Testimonials() {
 /* ------------------------------------------------------------------ */
 
 function Pillars() {
-  const { ref, p } = useSectionProgress<HTMLDivElement>()
-  const [isCompact, setIsCompact] = useState(false)
-
-  useEffect(() => {
-    const update = () => setIsCompact(window.innerWidth < 900)
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [])
-
-  // Map [0..1] → tilt offsets — peak around middle of view
-  const lift = (Math.sin(p * Math.PI) * 18).toFixed(2)  // 0 → 18 → 0 px lift
-  const tilt = ((p - 0.5) * 6).toFixed(2)               // -3 → 0 → 3 deg
-
   return (
-    <section ref={ref} id="home-pillars" className="showcase-section showcase-pillars">
+    <section id="home-pillars" className="showcase-section showcase-pillars">
       <div className="showcase-section-head showcase-section-head-rich">
         <div className="flex flex-col gap-2">
           <p className="section-kicker">
@@ -334,21 +320,9 @@ function Pillars() {
       </div>
 
       <div className="pillar-stage">
-        {pillars.map((pl, i) => {
-          // offset per card so the middle card floats highest
-          const lifts = [Number(lift) * 0.6, Number(lift), Number(lift) * 0.6]
-          const tilts = [Number(tilt) - 1.5, Number(tilt), Number(tilt) + 1.5]
-          return (
-            <PillarCard
-              key={pl.title}
-              pl={pl}
-              i={i}
-              lift={lifts[i]}
-              tilt={tilts[i]}
-              isCompact={isCompact}
-            />
-          )
-        })}
+        {pillars.map((pl, i) => (
+          <PillarCard key={pl.title} pl={pl} i={i} />
+        ))}
       </div>
     </section>
   )
@@ -357,28 +331,14 @@ function Pillars() {
 function PillarCard({
   pl,
   i,
-  lift,
-  tilt,
-  isCompact,
 }: {
   pl: (typeof pillars)[number]
   i: number
-  lift: number
-  tilt: number
-  isCompact: boolean
 }) {
   return (
     <Link
       href={pl.href}
       className={`pillar-card pillar-card-${i + 1} group`}
-      style={{
-        ['--pillar-glow' as string]: i === 0 ? 'rgba(168, 134, 88, 0.18)' : i === 1 ? 'rgba(104, 117, 95, 0.18)' : 'rgba(129, 118, 98, 0.16)',
-        ['--pillar-line' as string]: i === 0 ? '#b79a72' : i === 1 ? '#8f9a86' : '#a79a84',
-        ['--pillar-chip' as string]: i === 0 ? 'rgba(168, 134, 88, 0.1)' : i === 1 ? 'rgba(104, 117, 95, 0.1)' : 'rgba(129, 118, 98, 0.09)',
-        transform: isCompact
-          ? undefined
-          : `perspective(1000px) translate3d(0, -${lift}px, 0) rotateX(${(-lift * 0.05).toFixed(2)}deg) rotateY(${tilt}deg)`,
-      }}
     >
       <div className="pillar-card-inner">
         <div className="pillar-card-top">
@@ -388,17 +348,10 @@ function PillarCard({
         <h3 className="pillar-title">{pl.title}</h3>
         <p className="pillar-blurb">{pl.blurb}</p>
         <span className="pillar-cta">
-          Explore
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path
-              d="M4.75 9.125L7.875 6L4.75 2.875"
-              stroke="currentColor"
-              strokeLinecap="square"
-            />
-          </svg>
+          <span>Explore</span>
+          <BentoArrowIcon className="pillar-cta-arrow" />
         </span>
       </div>
-      <div className="pillar-card-glow" aria-hidden="true" />
     </Link>
   )
 }
