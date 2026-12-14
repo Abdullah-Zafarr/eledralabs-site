@@ -14,8 +14,6 @@ export default function TiltInit() {
     if (window.matchMedia('(pointer: coarse)').matches) return
 
     const CARD_SELECTORS = [
-      '.pillar-card',
-      '.bento-card',
       '.sol-feature-card',
       '.product-detail-card',
       '.product-pricing-card',
@@ -47,18 +45,8 @@ export default function TiltInit() {
       const rotateX = -((centerY - y) / centerY) * maxRotation
       const rotateY = -((x - centerX) / centerX) * maxRotation
 
-      // Preserve vertical scroll parallax translate3d from HomeShowcase.tsx if present
-      let extraTransforms = ''
-      if (card.classList.contains('pillar-card')) {
-        const transformAttr = card.getAttribute('style') || ''
-        const match = transformAttr.match(/translate3d\([^)]+\)/)
-        if (match) {
-          extraTransforms = ' ' + match[0]
-        }
-      }
-
       // Elegant lift & tilt and bring active card to top
-      card.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale}) translateZ(${zLift}px)${extraTransforms}`
+      card.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale}) translateZ(${zLift}px)`
       card.style.zIndex = '50'
 
       // Create/Get glare element dynamically
@@ -78,16 +66,7 @@ export default function TiltInit() {
 
     const resetCard = (card: HTMLElement) => {
       // Revert elegantly to base resting state
-      let extraTransforms = ''
-      if (card.classList.contains('pillar-card')) {
-        const transformAttr = card.getAttribute('style') || ''
-        const match = transformAttr.match(/translate3d\([^)]+\)/)
-        if (match) {
-          extraTransforms = ' ' + match[0]
-        }
-      }
-
-      card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) translateZ(0px)${extraTransforms}`
+      card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) translateZ(0px)'
       card.style.zIndex = ''
 
       const glare = card.querySelector('.card-glare-overlay') as HTMLElement
