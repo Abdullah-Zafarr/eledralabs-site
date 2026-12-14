@@ -12,7 +12,7 @@ import './responsive.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://eledralabs.com'),
-  title: 'EledraLabs - Precision Automation for Your Stack',
+  title: 'EledraLabs',
   description:
     'Architectural automation. We build precision-engineered Web and AI workflows that reduce operational drag and automate critical systems.',
   openGraph: {
