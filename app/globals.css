@@ -2455,145 +2455,120 @@ header.header-scrolled .header-inner {
   animation-duration: 12s;
 }
 
-/* ---------------- Floating Pillars ---------------- */
+/* ---------------- Solid Flat Pillars ---------------- */
 .showcase-pillars .pillar-stage {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
-  padding: 3rem 2rem !important;
-  perspective: 1400px;
-  perspective-origin: 50% 30%;
-  background:
-    radial-gradient(circle at 18% 18%, rgba(145, 116, 78, 0.08), transparent 24%),
-    radial-gradient(circle at 50% 100%, rgba(89, 98, 83, 0.08), transparent 28%),
-    radial-gradient(circle at 84% 24%, rgba(119, 111, 91, 0.06), transparent 24%);
+  gap: 1.25rem;
+  padding: 2.5rem 1.5rem !important;
+  align-items: stretch;
+  background: transparent;
 }
 
 @media (min-width: 900px) {
   .showcase-pillars .pillar-stage {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
-    padding: 4rem 2.5rem !important;
+    padding: 3.5rem 2.5rem !important;
   }
 }
 
 .pillar-card {
   position: relative;
   display: block;
+  height: 100%;
+  border-radius: 22px;
   text-decoration: none;
-  transform-style: preserve-3d;
-  /* No transition on transform — scroll-driven RAF updates are already smooth;
-     a CSS transition would create a 600ms lag behind scroll position */
-  transition: box-shadow 0.4s ease;
-  will-change: transform;
+  color: #0e0e0e;
+}
+
+.pillar-card:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .pillar-card-inner {
   position: relative;
-  z-index: 2;
+  height: 100%;
   padding: 2rem 1.75rem;
-  border: 1px solid var(--color-border);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.012) 58%, rgba(255, 255, 255, 0.01) 100%),
-    radial-gradient(circle at top right, var(--pillar-chip), transparent 38%);
+  border-radius: 22px;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  min-height: 280px;
-  backdrop-filter: blur(8px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 18px 42px rgba(0, 0, 0, 0.28);
-  transition: border-color 0.35s ease, background 0.45s ease, box-shadow 0.35s ease;
+  gap: 1.125rem;
+  min-height: 290px;
   overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.pillar-card-inner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 34%),
-    linear-gradient(180deg, transparent 72%, rgba(255, 255, 255, 0.02));
-  pointer-events: none;
+.pillar-card-1 .pillar-card-inner {
+  background: #ebe8df;
+  color: #0e0e0e;
 }
 
-.pillar-card-inner::after {
-  content: '';
-  position: absolute;
-  left: 1.75rem;
-  right: 1.75rem;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--pillar-line), transparent 85%);
-  opacity: 0.7;
+.pillar-card-2 .pillar-card-inner {
+  background: var(--color-accent-lime);
+  color: #0e0e0e;
 }
 
-.pillar-card:hover .pillar-card-inner {
-  border-color: color-mix(in srgb, var(--pillar-line) 38%, rgba(255, 255, 255, 0.18));
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.024) 58%, rgba(255, 255, 255, 0.012) 100%),
-    radial-gradient(circle at top right, var(--pillar-chip), transparent 42%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 24px 64px rgba(0, 0, 0, 0.32);
-}
-
-.pillar-card-glow {
-  position: absolute;
-  inset: -1px;
-  border-radius: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--pillar-glow), transparent 70%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s ease;
-  z-index: 1;
-  mix-blend-mode: screen;
-}
-
-.pillar-card:hover .pillar-card-glow {
-  opacity: 1;
+.pillar-card-3 .pillar-card-inner {
+  background: var(--color-accent-orange);
+  color: #0e0e0e;
 }
 
 .pillar-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .pillar-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.375rem 0.75rem;
+  background: #0e0e0e;
+  color: #f4f4ef;
   font-family: var(--font-favorit);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: 0.656rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.76);
-  border: 1px solid color-mix(in srgb, var(--pillar-line) 30%, var(--color-border));
-  background: color-mix(in srgb, var(--pillar-chip) 78%, transparent);
-  padding: 0.4rem 0.7rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pillar-card-2 .pillar-tag {
+  color: var(--color-accent-lime);
+}
+
+.pillar-card-3 .pillar-tag {
+  color: var(--color-accent-orange);
 }
 
 .pillar-index {
   font-family: var(--font-favorit);
-  font-size: 0.72rem;
-  color: color-mix(in srgb, var(--pillar-line) 68%, rgba(255, 255, 255, 0.5));
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  color: rgba(14, 14, 14, 0.55);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
 }
 
 .pillar-title {
+  margin: 0.25rem 0 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  color: #ffffff;
-  line-height: 1.15;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.45rem, 2vw, 1.625rem);
+  color: #0e0e0e;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .pillar-blurb {
+  margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.63);
-  line-height: 1.7;
+  font-size: 0.9375rem;
+  color: rgba(14, 14, 14, 0.78);
+  line-height: 1.55;
 }
 
 .pillar-cta {
@@ -2601,16 +2576,38 @@ header.header-scrolled .header-inner {
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-favorit);
-  font-size: 0.7rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--pillar-line) 58%, rgba(255, 255, 255, 0.45));
+  color: #0e0e0e;
   margin-top: auto;
-  transition: color 0.2s ease;
 }
 
-.pillar-card:hover .pillar-cta {
-  color: color-mix(in srgb, var(--pillar-line) 85%, white);
+.pillar-cta-arrow {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillar-card:hover .pillar-cta-arrow {
+  transform: translateX(4px);
+}
+
+.pillar-card:active .pillar-card-inner {
+  transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar-card-inner,
+  .pillar-cta-arrow {
+    transition: none;
+  }
+
+  .pillar-card:hover .pillar-cta-arrow,
+  .pillar-card:active .pillar-card-inner {
+    transform: none;
+  }
 }
 
 /* ============================================
