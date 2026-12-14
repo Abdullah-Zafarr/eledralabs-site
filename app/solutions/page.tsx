@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Solutions — EledraLabs',
   description:
     'Industry-specific AI and web solutions for healthcare, real estate, and local businesses. Voice agents, LLM chatbots, and workflow automation tailored to your sector.',
+  alternates: {
+    canonical: '/solutions',
+  },
 }
 
 export default function SolutionsPage() {

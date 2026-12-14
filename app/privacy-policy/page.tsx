@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Privacy Policy — EledraLabs',
   description:
     'How EledraLabs collects, uses, and protects information on our website, including contact form submissions and analytics.',
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 }
 
 export default function PrivacyPolicyPage() {

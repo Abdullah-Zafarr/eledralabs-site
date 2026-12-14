@@ -65,7 +65,9 @@ export default async function BlogArticlePage({
       url: 'https://eledralabs.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://eledralabs.com/icons/eledralabs-logo-transparent.png',
+        url: 'https://eledralabs.com/icons/favicon-512x512.png',
+        width: 512,
+        height: 512,
       },
     },
   }

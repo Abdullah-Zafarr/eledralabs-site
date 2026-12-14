@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'FAQ — EledraLabs',
   description:
     'Frequently asked questions about Eledra Labs\' AI automation, voice agents, LLM chatbots, and IT service automation platforms.',
+  alternates: {
+    canonical: '/faq',
+  },
 }
 
 export default function FAQPage() {

@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Security — EledraLabs',
   description:
     'How EledraLabs protects its website: encrypted connections, minimal data collection, trusted providers, and responsible disclosure.',
+  alternates: {
+    canonical: '/security',
+  },
 }
 
 export default function SecurityPage() {

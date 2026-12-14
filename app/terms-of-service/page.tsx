@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Terms of Service — EledraLabs',
   description:
     'The terms governing your use of the EledraLabs website and its contact and informational features.',
+  alternates: {
+    canonical: '/terms-of-service',
+  },
 }
 
 export default function TermsOfServicePage() {

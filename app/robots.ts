@@ -7,8 +7,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/_next/',
+      disallow: ['/design-system', '/api/'],
     },
     sitemap: 'https://eledralabs.com/sitemap.xml',
+    host: 'https://eledralabs.com',
   }
 }

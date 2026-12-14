@@ -37,9 +37,50 @@ export const metadata: Metadata = {
     images: ['https://eledralabs.com/og-image.png'],
   },
   icons: {
-    icon: '/icons/eledralabs-logo-transparent.png',
-    apple: '/icons/eledralabs-logo-transparent.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icons/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icons/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icons/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/eledralabs-logo-black-bg.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: ['/favicon.ico'],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
+}
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://eledralabs.com/#organization',
+      name: 'EledraLabs',
+      alternateName: 'Eledra Labs',
+      url: 'https://eledralabs.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://eledralabs.com/icons/favicon-512x512.png',
+        width: 512,
+        height: 512,
+      },
+      email: 'contact@eledralabs.com',
+      sameAs: [
+        'https://www.linkedin.com/company/eledra-labs/',
+        'https://www.instagram.com/eledralabs/',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://eledralabs.com/#website',
+      url: 'https://eledralabs.com',
+      name: 'EledraLabs',
+      alternateName: ['Eledra Labs', 'eledralabs.com'],
+      publisher: {
+        '@id': 'https://eledralabs.com/#organization',
+      },
+    },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -61,6 +102,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://unpkg.com" />
       </head>
       <body className="antialiased" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         {/* Google Tag Manager (noscript fallback) */}
         <noscript>
           <iframe

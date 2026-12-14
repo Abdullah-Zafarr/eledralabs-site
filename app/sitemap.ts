@@ -3,74 +3,97 @@ import { getAllPosts } from '@/data/blog'
 
 export const dynamic = 'force-static'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://eledralabs.com'
+const BASE_URL = 'https://eledralabs.com'
 
-  const blogEntries = getAllPosts().map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+// Explicit last-modified dates so builds do not stamp unchanged pages with Date.now(),
+// which causes Google to distrust and ignore <lastmod> across the sitemap.
+const ROUTE_LAST_MODIFIED = {
+  home: '2026-12-14',
+  solutions: '2026-12-14',
+  products: '2026-12-14',
+  contact: '2026-12-14',
+  faq: '2026-12-14',
+  security: '2026-06-06',
+  privacyPolicy: '2026-06-06',
+  termsOfService: '2026-06-06',
+} as const
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getAllPosts()
+
+  const latestBlogTimestamp = posts.reduce((latest, post) => {
+    const ts = new Date(post.updatedAt).getTime()
+    return ts > latest ? ts : latest
+  }, new Date('2026-12-01').getTime())
+
+  const latestBlogDate = new Date(latestBlogTimestamp)
+
+  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.updatedAt),
-    changeFrequency: 'monthly' as const,
+    changeFrequency: 'monthly',
     priority: 0.8,
   }))
 
-  // Define all key routes for Eledra Labs
-  const routes = [
+  return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      url: BASE_URL,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.home),
+      changeFrequency: 'weekly',
       priority: 1.0,
+      images: [
+        `${BASE_URL}/og-image.png`,
+        `${BASE_URL}/icons/favicon-512x512.png`,
+      ],
     },
     {
-      url: `${baseUrl}/solutions`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      url: `${BASE_URL}/solutions`,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.solutions),
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/products`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      url: `${BASE_URL}/products`,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.products),
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      url: `${BASE_URL}/blog`,
+      lastModified: latestBlogDate,
+      changeFrequency: 'weekly',
       priority: 0.85,
     },
     ...blogEntries,
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      url: `${BASE_URL}/contact`,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.contact),
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/faq`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      url: `${BASE_URL}/faq`,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.faq),
+      changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/security`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
+      url: `${BASE_URL}/security`,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.security),
+      changeFrequency: 'yearly',
+      priority: 0.5,
     },
     {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
+      url: `${BASE_URL}/privacy-policy`,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.privacyPolicy),
+      changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/terms-of-service`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
+      url: `${BASE_URL}/terms-of-service`,
+      lastModified: new Date(ROUTE_LAST_MODIFIED.termsOfService),
+      changeFrequency: 'yearly',
       priority: 0.3,
     },
   ]
-
-  return routes
 }
