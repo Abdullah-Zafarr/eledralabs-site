@@ -707,137 +707,201 @@ function ScrollStory() {
 /* Component: Two-card Bento → /solutions, /products                   */
 /* ------------------------------------------------------------------ */
 
+const bentoSectors = [
+  { name: 'Healthcare', meta: 'HIPAA · Intake', href: '/solutions#solutions-healthcare' },
+  { name: 'Real Estate', meta: 'Lead Routing', href: '/solutions#solutions-real-estate' },
+  { name: 'Local Trades', meta: 'Dispatch Ops', href: '/solutions#solutions-local-business' },
+  { name: 'E-commerce', meta: 'Order Support', href: '/solutions#solutions-ecommerce' },
+  { name: 'Hospitality', meta: 'Concierge AI', href: '/solutions#solutions-hospitality' },
+]
+
+const bentoPlatformModules = [
+  { name: 'Voice Agents', tag: 'SUB-SECOND' },
+  { name: 'LLM Chatbots', tag: 'RAG + CRM' },
+  { name: 'Workflow Automation', tag: 'AUDITED' },
+  { name: 'IT Service Automation', tag: '24/7 SLA' },
+]
+
+function BentoArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function BentoCheckIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="bento-module-check"
+    >
+      <path
+        d="M3.5 8.5L6.5 11.5L12.5 5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function BentoSplit() {
   return (
     <section id="home-bento" className="showcase-section showcase-bento">
       <div className="bento-grid">
-        <Link
-          href="/solutions"
-          className="bento-card bento-card-solutions group"
-        >
-          <div className="bento-card-content">
-            <span className="font-favorit text-2xs text-white/40 uppercase tracking-widest">
-              Industry Solutions
-            </span>
-            <h3 className="bento-card-title">Built for your sector.</h3>
-            <p className="bento-card-sub">
-              Healthcare · Real Estate · Local Trades · E-commerce · Hospitality
-            </p>
-            <p className="bento-card-desc">
-              Sector-tuned workflows with compliance, integrations, and metrics that map to how each
-              industry actually operates.
-            </p>
-            <span className="bento-card-cta">
-              See Solutions
-              <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
-                <path
-                  d="M4.75 9.125L7.875 6L4.75 2.875"
-                  stroke="currentColor"
-                  strokeLinecap="square"
-                />
-              </svg>
-            </span>
-          </div>
-          <div className="bento-card-rail" aria-hidden="true">
-            {['Healthcare', 'Real Estate', 'Local Trades', 'E-commerce', 'Hospitality'].map(
-              (s, i) => (
-                <span key={s} className="bento-rail-item" style={{ animationDelay: `${i * 0.1}s` }}>
-                  {s}
-                </span>
-              ),
-            )}
-          </div>
-        </Link>
+        {/* Left Card: Deep Forest Emerald — Industry Solutions */}
+        <article className="bento-card bento-card-solutions">
+          <div className="bento-card-body">
+            <div className="bento-card-header">
+              <span className="bento-pill bento-pill-forest">Industry Solutions</span>
+              <span className="bento-meta bento-meta-forest">05 SECTORS</span>
+            </div>
 
-        <Link
-          href="/products"
-          className="bento-card bento-card-products group"
-        >
-          <div className="bento-card-content">
-            <span className="font-favorit text-2xs text-white/40 uppercase tracking-widest">
-              The Platform
-            </span>
-            <h3 className="bento-card-title">AI-native automation.</h3>
-            <p className="bento-card-sub">
-              Voice Agents · LLM Chatbots · Workflow Automation · IT Service Automation
-            </p>
-            <p className="bento-card-desc">
-              A typed API, observable infrastructure, and integrations to the tools your team already
-              ships in.
-            </p>
-            <span className="bento-card-cta">
-              See Products
-              <svg width="14" height="14" viewBox="0 0 12 12" fill="none">
-                <path
-                  d="M4.75 9.125L7.875 6L4.75 2.875"
-                  stroke="currentColor"
-                  strokeLinecap="square"
-                />
-              </svg>
-            </span>
+            <div className="bento-card-intro">
+              <h3 className="bento-card-title">Built for your sector.</h3>
+              <p className="bento-card-desc">
+                Sector-tuned workflows with compliance, integrations, and metrics that map to how
+                each industry actually operates.
+              </p>
+            </div>
+
+            <div className="bento-sector-grid">
+              {bentoSectors.map((sector) => (
+                <Link key={sector.name} href={sector.href} className="bento-sector-tile">
+                  <div className="bento-sector-copy">
+                    <span className="bento-sector-name">{sector.name}</span>
+                    <span className="bento-sector-meta">{sector.meta}</span>
+                  </div>
+                  <BentoArrowIcon className="bento-sector-arrow" />
+                </Link>
+              ))}
+            </div>
           </div>
-          <div className="bento-card-stack" aria-hidden="true">
-            {['Voice Agents', 'LLM Chatbots', 'Workflow', 'IT Service', 'Platform'].map((s, i) => (
-              <span key={s} className="bento-stack-item" style={{ ['--i' as string]: i }}>
-                {s}
-              </span>
-            ))}
+
+          <div className="bento-card-footer">
+            <Link href="/solutions" className="bento-cta bento-cta-light">
+              <span>See solutions</span>
+              <BentoArrowIcon className="bento-cta-arrow" />
+            </Link>
           </div>
-        </Link>
+        </article>
+
+        {/* Right Card: Electric Acid Lime — The Platform */}
+        <article className="bento-card bento-card-products">
+          <div className="bento-card-body">
+            <div className="bento-card-header">
+              <span className="bento-pill bento-pill-ink">The Platform</span>
+              <span className="bento-meta bento-meta-ink">CORE STACK</span>
+            </div>
+
+            <div className="bento-card-intro">
+              <h3 className="bento-card-title">AI-native automation.</h3>
+              <p className="bento-card-desc">
+                A typed API, observable infrastructure, and integrations to the tools your team
+                already ships in.
+              </p>
+            </div>
+
+            <ul className="bento-module-list">
+              {bentoPlatformModules.map((mod) => (
+                <li key={mod.name} className="bento-module-row">
+                  <span className="bento-module-left">
+                    <BentoCheckIcon />
+                    <span className="bento-module-name">{mod.name}</span>
+                  </span>
+                  <span className="bento-module-tag">{mod.tag}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bento-card-footer">
+            <Link href="/products" className="bento-cta bento-cta-dark">
+              <span>See products</span>
+              <BentoArrowIcon className="bento-cta-arrow" />
+            </Link>
+          </div>
+        </article>
       </div>
     </section>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/* Component: Atmospheric CTA                                          */
+/* Component: Closing Consultation CTA                                 */
 /* ------------------------------------------------------------------ */
 
-/* ------------------------------------------------------------------ */
-/* Component: Atmospheric CTA                                          */
-/* ------------------------------------------------------------------ */
+const consultationSpecs = [
+  { label: 'Session length', value: '30 MIN LIVE AUDIT', highlight: false },
+  { label: 'Deliverable', value: 'WORKFLOW MAP + ROI', highlight: false },
+  { label: 'Response time', value: 'UNDER 24 HRS', highlight: true },
+]
 
 function AtmosphericCTA() {
   return (
     <section id="home-atmos" className="showcase-section showcase-atmos">
-      <div className="atmos-grid-bg" aria-hidden="true" />
-      <div className="atmos-dust" aria-hidden="true">
-        {Array.from({ length: 64 }).map((_, i) => (
-          <span key={i} className={`dust dust-${i % 8}`} />
-        ))}
-      </div>
+      <div className="atmos-shell">
+        <div className="atmos-card">
+          <div className="atmos-grid-texture" aria-hidden="true" />
 
-      <div className="atmos-inner">
-        <div className="atmos-content">
-          <p className="font-favorit text-2xs text-white/35 uppercase tracking-widest">
-            EledraLabs — Precision AI
-          </p>
-          <h2 className="atmos-title">
-            Reduce <span className="atmos-title-accent">operational drag.</span>
-            <br />
-            Automate critical systems.
-          </h2>
-          <p className="atmos-sub">
-            Book a consultation and we&apos;ll map your highest-leverage automation opportunities — no
-            commitment required.
-          </p>
-          <div className="atmos-ctas">
-            <Link href="/contact" className="atmos-cta atmos-cta-primary">
-              Get Started
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                <path
-                  d="M4.75 9.125L7.875 6L4.75 2.875"
-                  stroke="currentColor"
-                  strokeLinecap="square"
-                />
-              </svg>
-            </Link>
-            <Link href="/solutions" className="atmos-cta atmos-cta-ghost">
-              View Solutions
-            </Link>
+          <div className="atmos-card-header">
+            <span className="bento-pill atmos-pill">Consultation</span>
+            <span className="bento-meta atmos-meta">NO COMMITMENT REQUIRED</span>
+          </div>
+
+          <div className="atmos-grid">
+            <div className="atmos-content">
+              <h2 className="atmos-title">
+                Automate the work slowing your team down.
+              </h2>
+              <p className="atmos-sub">
+                Book a 30-minute technical audit. We map your highest-leverage workflows, estimate
+                ROI, and hand you a clear build plan.
+              </p>
+              <div className="atmos-ctas">
+                <Link href="/contact" className="atmos-cta atmos-cta-primary">
+                  <span>Book a consultation</span>
+                  <BentoArrowIcon className="bento-cta-arrow" />
+                </Link>
+                <a href="mailto:contact@eledralabs.com" className="atmos-cta atmos-cta-ghost">
+                  <span>contact@eledralabs.com</span>
+                </a>
+              </div>
+            </div>
+
+            <dl className="atmos-spec-list" aria-label="Consultation details">
+              {consultationSpecs.map((spec) => (
+                <div key={spec.label} className="atmos-spec-row">
+                  <dt className="atmos-spec-label">{spec.label}</dt>
+                  <dd
+                    className={`atmos-spec-value${spec.highlight ? ' atmos-spec-value-accent' : ''}`}
+                  >
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
-
       </div>
     </section>
   )
