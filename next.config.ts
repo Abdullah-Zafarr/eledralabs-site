@@ -1,25 +1,26 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-const lifecycleEvent = process.env.npm_lifecycle_event;
-const isBuildLike = lifecycleEvent === "build" || lifecycleEvent === "start";
-const isProduction = process.env.NODE_ENV === "production";
+export default function nextConfig(phase: string): NextConfig {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
+  const isProduction = process.env.NODE_ENV === "production";
 
-const nextConfig: NextConfig = {
-  // Keep `next build` artifacts out of the live dev cache so localhost stays stable.
-  distDir: isBuildLike ? ".next-build" : ".next",
-  // Keep static export for production builds without breaking dev asset serving.
-  ...(isProduction ? { output: "export" as const } : {}),
-  // Serve static assets from public/
-  trailingSlash: false,
-  experimental: {
-    // Next 15 dev overlay intermittently crashes on app routes through the
-    // segment explorer manifest path in this project.
-    devtoolSegmentExplorer: false,
-  },
-  images: {
-    // Required for static export
-    unoptimized: true,
-  },
-};
-
-export default nextConfig;
+  return {
+    // Keep dev artifacts isolated in `.next-dev` because Next's `output: "export"`
+    // build forces `config.distDir` to `.next` when a custom distDir is configured.
+    distDir: isDev ? ".next-dev" : ".next-build",
+    // Keep static export for production builds without breaking dev asset serving.
+    ...(isProduction ? { output: "export" as const } : {}),
+    // Serve static assets from public/
+    trailingSlash: false,
+    experimental: {
+      // Next 15 dev overlay intermittently crashes on app routes through the
+      // segment explorer manifest path in this project.
+      devtoolSegmentExplorer: false,
+    },
+    images: {
+      // Required for static export
+      unoptimized: true,
+    },
+  };
+}
