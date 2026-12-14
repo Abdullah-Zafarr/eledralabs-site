@@ -14,13 +14,13 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
       href={`/blog/${post.slug}`}
       className={`blog-card group border border-border flex flex-col justify-between gap-6 p-6 md:p-8 transition-colors duration-200 hover:border-border-active ${
         featured
-          ? 'bg-[#121212] border-l-2 border-l-[#3d6e4e] hover:bg-[#161616]'
+          ? 'bg-[#121212] hover:bg-[#161616]'
           : 'bg-[#101010] hover:bg-[#151515]'
       }`}
     >
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-favorit text-2xs uppercase tracking-wider px-2 py-0.5 border border-[#3d6e4e]/35 bg-[#3d6e4e]/15 text-[#7ec296]">
+          <span className="font-favorit text-2xs uppercase tracking-wider px-2 py-0.5 border border-white/15 bg-white/[0.04] text-white/70">
             {badgeLabel}
           </span>
           <span className="font-favorit text-2xs uppercase tracking-wider text-white/40">
@@ -42,7 +42,7 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
           {post.tags.join(' · ')}
         </span>
 
-        <span className="inline-flex items-center gap-1.5 font-favorit text-xs uppercase tracking-wider text-white group-hover:text-[#7ec296] transition-colors">
+        <span className="inline-flex items-center gap-1.5 font-favorit text-xs uppercase tracking-wider text-white/80 group-hover:text-white transition-colors">
           <span>{post.ctaLabel}</span>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
             <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
@@ -105,7 +105,7 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
                   onClick={() => setActiveCategory(cat)}
                   className={`font-favorit text-xs uppercase px-3 py-2 transition-colors duration-150 cursor-pointer ${
                     active
-                      ? 'bg-[#3d6e4e]/25 border border-[#3d6e4e] text-white font-medium'
+                      ? 'bg-white/10 border border-white/25 text-white font-medium'
                       : 'border border-transparent text-white/50 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -177,31 +177,6 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
           </div>
         </div>
       )}
-
-      {/* Bottom Audit CTA */}
-      <div className="border border-border bg-[#111111] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="flex flex-col gap-2 max-w-xl">
-          <span className="font-favorit text-2xs uppercase tracking-widest text-[#7ec296]">
-            Technical Scoping
-          </span>
-          <h2 className="font-sans text-xl md:text-2xl font-medium text-white">
-            Evaluating automation partners for your stack?
-          </h2>
-          <p className="font-sans text-sm text-white/55">
-            Book a 30-minute operations call and leave with a mapped implementation blueprint.
-          </p>
-        </div>
-
-        <Link
-          href="/contact"
-          className="inline-flex w-fit shrink-0 items-center gap-2 font-favorit uppercase text-xs px-5 py-3 text-white border border-[#3d6e4e] bg-[#3d6e4e] hover:brightness-110 transition-all"
-        >
-          <span>Book an Audit</span>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
-          </svg>
-        </Link>
-      </div>
     </section>
   )
 }
