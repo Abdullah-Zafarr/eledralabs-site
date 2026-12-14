@@ -365,7 +365,7 @@ function ScrollStory() {
 
   const sectionRef = useRef<HTMLElement>(null)
   const cuboidBoxRef = useRef<HTMLDivElement>(null)
-  const rotateRef = useRef({ x: -12, y: 18 })
+  const rotateRef = useRef({ x: 0, y: 18 })
   const isVisibleRef = useRef(true)
   const dragStartRef = useRef({ x: 0, y: 0 })
   const rotateStartRef = useRef({ x: 0, y: 0 })
@@ -398,7 +398,7 @@ function ScrollStory() {
       lastTime = time
 
       const nextY = rotateRef.current.y + 0.045 * delta
-      const targetX = -10 + Math.sin(time / 3600) * 4.5 + Math.sin(time / 8200) * 1.4
+      const targetX = 0
       const nextX = rotateRef.current.x + (targetX - rotateRef.current.x) * 0.018 * delta
 
       rotateRef.current = { x: nextX, y: nextY }
@@ -533,7 +533,7 @@ function ScrollStory() {
               ref={cuboidBoxRef}
               className="cuboid-box"
               style={{
-                transform: 'rotateX(-12deg) rotateY(18deg)',
+                transform: 'rotateX(0deg) rotateY(18deg)',
               }}
             >
               {/* FACE 0: FRONT (Consult) */}
@@ -545,18 +545,21 @@ function ScrollStory() {
                   <div className="cube-card-body">
                     <h3 className="cube-card-title">Consult</h3>
                     <p className="cube-card-desc">
-                      A sharp diagnostic session that exposes where response time, follow-up, and handoffs are quietly draining revenue.
+                      Find where slow follow-ups drain revenue.
                     </p>
-                    <div className="cube-card-divider" />
-                    <ul className="cube-card-list">
-                      <li>Intake bottlenecks identified</li>
-                      <li>Response lag telemetry</li>
-                      <li>Ownership gaps highlighted</li>
-                    </ul>
+                    <div className="cube-stats-row">
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">30m</span>
+                        <span className="cube-stat-label">Audit</span>
+                      </div>
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">18h/wk</span>
+                        <span className="cube-stat-label">Saved</span>
+                      </div>
+                    </div>
                   </div>
                   <div className="cube-card-footer">
                     <div className="cube-metric-pill">30 MIN SESSION</div>
-                    <div className="cube-metric-pill">18 hrs/wk saved</div>
                   </div>
                 </div>
               </div>
@@ -570,18 +573,21 @@ function ScrollStory() {
                   <div className="cube-card-body">
                     <h3 className="cube-card-title">Design</h3>
                     <p className="cube-card-desc">
-                      We turn raw operations into a precise digital blueprint: channels, logic flows, failovers, and integrations.
+                      Map channels, logic flows, and APIs.
                     </p>
-                    <div className="cube-card-divider" />
-                    <ul className="cube-card-list">
-                      <li>Conversation flow diagram</li>
-                      <li>API & integration blueprints</li>
-                      <li>Custom fallback logic</li>
-                    </ul>
+                    <div className="cube-stats-row">
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">&lt;200ms</span>
+                        <span className="cube-stat-label">Routing</span>
+                      </div>
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">1</span>
+                        <span className="cube-stat-label">Blueprint</span>
+                      </div>
+                    </div>
                   </div>
                   <div className="cube-card-footer">
-                    <div className="cube-metric-pill">1 SOURCE OF TRUTH</div>
-                    <div className="cube-metric-pill">Zero template bloat</div>
+                    <div className="cube-metric-pill">SYSTEM SPEC</div>
                   </div>
                 </div>
               </div>
@@ -595,18 +601,21 @@ function ScrollStory() {
                   <div className="cube-card-body">
                     <h3 className="cube-card-title">Deploy</h3>
                     <p className="cube-card-desc">
-                      Controlled launch with absolute telemetry. We wire in real-time logging, kill switches, and graceful failovers.
+                      Controlled launch with rollback armed.
                     </p>
-                    <div className="cube-card-divider" />
-                    <ul className="cube-card-list">
-                      <li>Live streaming diagnostics</li>
-                      <li>Emergency kill-switch</li>
-                      <li>Silent background cutovers</li>
-                    </ul>
+                    <div className="cube-stats-row">
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">99.99%</span>
+                        <span className="cube-stat-label">Uptime</span>
+                      </div>
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">0s</span>
+                        <span className="cube-stat-label">Downtime</span>
+                      </div>
+                    </div>
                   </div>
                   <div className="cube-card-footer">
-                    <div className="cube-metric-pill">ZERO DOWNTIME</div>
-                    <div className="cube-metric-pill">Rollback armed</div>
+                    <div className="cube-metric-pill">ROLLBACK ARMED</div>
                   </div>
                 </div>
               </div>
@@ -620,18 +629,21 @@ function ScrollStory() {
                   <div className="cube-card-body">
                     <h3 className="cube-card-title">Scale</h3>
                     <p className="cube-card-desc">
-                      Grow volume and scale without increasing operations payroll. Autopilots take care of the heavy lifters.
+                      Grow volume without growing payroll.
                     </p>
-                    <div className="cube-card-divider" />
-                    <ul className="cube-card-list">
-                      <li>1,200+ parallel streams</li>
-                      <li>91.2% automated resolution</li>
-                      <li>Headcount optimization</li>
-                    </ul>
+                    <div className="cube-stats-row">
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">1,200+</span>
+                        <span className="cube-stat-label">Streams</span>
+                      </div>
+                      <div className="cube-stat">
+                        <span className="cube-stat-num">91.2%</span>
+                        <span className="cube-stat-label">Automated</span>
+                      </div>
+                    </div>
                   </div>
                   <div className="cube-card-footer">
                     <div className="cube-metric-pill">10X CAPACITY</div>
-                    <div className="cube-metric-pill">0 operator overhead</div>
                   </div>
                 </div>
               </div>
@@ -643,10 +655,7 @@ function ScrollStory() {
                     <span className="cube-phase-badge">CORE DIAGNOSTIC</span>
                   </div>
                   <div className="cube-card-body flex flex-col justify-between h-full pt-2">
-                    <div>
-                      <h3 className="cube-card-title cube-card-title-accent">Core Active</h3>
-                      <p className="text-white/40 text-2xs uppercase tracking-wider font-favorit">Eledra Autopilot Core</p>
-                    </div>
+                    <h3 className="cube-card-title cube-card-title-accent">Core Active</h3>
                     <div className="cube-diagnostic-panel font-favorit">
                       <div className="flex justify-between border-b border-white/5 py-1">
                         <span>LATENCY:</span>
@@ -656,13 +665,9 @@ function ScrollStory() {
                         <span>UPTIME:</span>
                         <span className="cube-metric-accent">99.997%</span>
                       </div>
-                      <div className="flex justify-between border-b border-white/5 py-1">
+                      <div className="flex justify-between py-1">
                         <span>PIPELINES:</span>
                         <span className="text-white">84 active</span>
-                      </div>
-                      <div className="flex justify-between py-1">
-                        <span>STABILITY:</span>
-                        <span className="cube-metric-warm">100% OK</span>
                       </div>
                     </div>
                     <div className="cube-wireframe-grid" />
@@ -680,7 +685,7 @@ function ScrollStory() {
                     <div>
                       <h3 className="cube-card-title cube-card-title-warm">Auto Launch</h3>
                       <p className="cube-card-desc">
-                        Configure your next system upgrade. Book a call to launch your operational automation pipeline.
+                        Book a call to launch your automation pipeline.
                       </p>
                     </div>
                     <Link href="/contact" className="cube-cta-button font-favorit group mt-2">
