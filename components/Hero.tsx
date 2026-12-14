@@ -1,4 +1,4 @@
-import HeroExploreButton from '@/components/HeroExploreButton'
+import Link from 'next/link'
 
 const services = [
   {
@@ -88,12 +88,12 @@ export default function Hero() {
             ))}
           </ul>
 
-          <HeroExploreButton targetId="home-manifesto" className="eledra-hero-cta">
-            Explore More
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path d="M3 9H14M10 5L14 9L10 13" stroke="currentColor" strokeLinecap="square" />
+          <Link href="/products" className="eledra-hero-cta">
+            Explore products
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3 9H14M10 5L14 9L10 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </HeroExploreButton>
+          </Link>
         </div>
       </div>
     </section>
