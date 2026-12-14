@@ -479,19 +479,20 @@ header .header-inner > nav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-width: 12rem;
-  min-height: 3.2rem;
+  gap: 0.55rem;
+  min-width: 11.5rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
   margin-top: clamp(1.8rem, 4vh, 3rem);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(0, 0, 0, 0.14);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.95rem;
-  font-weight: 300;
+  border: 1px solid rgba(244, 244, 239, 0.9);
+  border-radius: 9999px;
+  background: #f4f4ef;
+  color: #0e0e0e;
+  font-size: 0.9375rem;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  backdrop-filter: blur(8px);
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
@@ -500,9 +501,9 @@ header .header-inner > nav {
 }
 
 .eledra-hero-cta:hover {
-  border-color: rgba(255, 255, 255, 0.52);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #0e0e0e;
   transform: translateY(-1px);
 }
 
