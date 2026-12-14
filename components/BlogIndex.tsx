@@ -6,8 +6,74 @@ import type { BlogCategory, BlogPost } from '@/data/blog'
 
 const categories: Array<'All' | BlogCategory> = ['All', 'Comparisons', 'Operations', 'Engineering']
 
+const categoryStyles: Record<
+  BlogCategory,
+  {
+    label: string
+    badgeClass: string
+    tabActiveClass: string
+    ctaHoverClass: string
+  }
+> = {
+  Comparisons: {
+    label: 'COMPARISON',
+    badgeClass: 'bg-[#FF5A1F] text-[#0E0D0C] border border-[#FF5A1F]',
+    tabActiveClass: 'bg-[#FF5A1F] border border-[#FF5A1F] text-[#0E0D0C] font-medium',
+    ctaHoverClass: 'group-hover:text-[#FF7849]',
+  },
+  Operations: {
+    label: 'OPERATIONS',
+    badgeClass: 'bg-[#EBE8DF] text-[#111110] border border-[#EBE8DF]',
+    tabActiveClass: 'bg-[#EBE8DF] border border-[#EBE8DF] text-[#111110] font-medium',
+    ctaHoverClass: 'group-hover:text-[#EBE8DF]',
+  },
+  Engineering: {
+    label: 'ENGINEERING',
+    badgeClass: 'bg-[#77D4FC] text-[#091118] border border-[#77D4FC]',
+    tabActiveClass: 'bg-[#77D4FC] border border-[#77D4FC] text-[#091118] font-medium',
+    ctaHoverClass: 'group-hover:text-[#77D4FC]',
+  },
+}
+
+function CategoryIcon({ category }: { category: BlogCategory }) {
+  if (category === 'Comparisons') {
+    return (
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path
+          d="M2 3.75H10M7.75 1.5L10 3.75L7.75 6M10 8.25H2M4.25 6L2 8.25L4.25 10.5"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="square"
+        />
+      </svg>
+    )
+  }
+
+  if (category === 'Operations') {
+    return (
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="3.5" height="3.5" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="7" y="1.5" width="3.5" height="3.5" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="1.5" y="7" width="3.5" height="3.5" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M7 8.75H10.5M8.75 7V10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path
+        d="M2 7.5V4.5M4.65 9.5V2.5M7.35 8.5V3.5M10 7V5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="square"
+      />
+    </svg>
+  )
+}
+
 function PostCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
-  const badgeLabel = post.category === 'Comparisons' ? 'COMPARISON' : post.category.toUpperCase()
+  const style = categoryStyles[post.category]
 
   return (
     <Link
@@ -20,8 +86,11 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
     >
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-favorit text-2xs uppercase tracking-wider px-2 py-0.5 border border-white/15 bg-white/[0.04] text-white/70">
-            {badgeLabel}
+          <span
+            className={`inline-flex items-center gap-1.5 font-favorit text-[11px] font-medium uppercase tracking-wider leading-none px-2.5 py-1.5 ${style.badgeClass}`}
+          >
+            <CategoryIcon category={post.category} />
+            <span>{style.label}</span>
           </span>
           <span className="font-favorit text-2xs uppercase tracking-wider text-white/40">
             {post.readTime}
@@ -42,7 +111,9 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
           {post.tags.join(' · ')}
         </span>
 
-        <span className="inline-flex items-center gap-1.5 font-favorit text-xs uppercase tracking-wider text-white/80 group-hover:text-white transition-colors">
+        <span
+          className={`inline-flex items-center gap-1.5 font-favorit text-xs uppercase tracking-wider text-white/80 transition-colors ${style.ctaHoverClass}`}
+        >
           <span>{post.ctaLabel}</span>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
             <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
@@ -97,6 +168,10 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
           >
             {categories.map((cat) => {
               const active = activeCategory === cat
+              const activeClass =
+                cat === 'All'
+                  ? 'bg-white border border-white text-[#0E0D0C] font-medium'
+                  : categoryStyles[cat].tabActiveClass
               return (
                 <button
                   key={cat}
@@ -105,7 +180,7 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
                   onClick={() => setActiveCategory(cat)}
                   className={`font-favorit text-xs uppercase px-3 py-2 transition-colors duration-150 cursor-pointer ${
                     active
-                      ? 'bg-white/10 border border-white/25 text-white font-medium'
+                      ? activeClass
                       : 'border border-transparent text-white/50 hover:text-white hover:bg-white/5'
                   }`}
                 >
