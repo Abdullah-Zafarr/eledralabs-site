@@ -54,7 +54,7 @@ export default function Header() {
         scrolled || menuOpen ? ' header-scrolled' : ''
       }`}
     >
-      {/* 3-col grid: logo | nav | cta */}
+      {/* 3-col grid: logo | nav | spacer/hamburger */}
       <div className="relative z-100 grid grid-cols-[1fr_auto_1fr] px-6 md:px-12 xl:px-16 max-w-none mx-auto bg-transparent transition-all duration-500 header-inner">
 
         {/* Col 1 — Logo */}
@@ -77,72 +77,31 @@ export default function Header() {
         </div>
 
         {/* Col 2 — Nav (centered) */}
-        <div className="hidden xl:flex items-center gap-1">
-          {/* Block nav ≥ 1400px */}
-          <div className="hidden min-[1400px]:flex items-center gap-1">
-            {navItems.map((item) => {
-              const active = isActive(item.href)
-              return (
-                <Link
-                  key={item.href}
-                  className={`group flex h-9 w-40 items-center justify-between px-2.5 font-favorit text-xs text-white transition-colors duration-150 ${
-                    active
-                      ? 'bg-white/15'
-                      : 'bg-white-soft hover:bg-white/20'
-                  }`}
-                  href={item.href}
-                >
-                  <span className="uppercase">{item.label}</span>
-                  <span className="text-white/30 transition-colors group-hover:text-white/50">
-                    {item.index}
-                  </span>
-                </Link>
-              )
-            })}
-          </div>
+        <nav className="hidden xl:flex items-center gap-1" aria-label="Primary navigation">
+          {navItems.map((item) => {
+            const active = isActive(item.href)
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={`group flex h-9 w-36 min-[1400px]:w-40 items-center justify-between px-2.5 font-favorit text-xs text-white transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 ${
+                  active
+                    ? 'bg-white/15'
+                    : 'bg-white-soft hover:bg-white/20'
+                }`}
+              >
+                <span className="uppercase">{item.label}</span>
+                <span className="text-white/30 transition-colors group-hover:text-white/50">
+                  {item.index}
+                </span>
+              </Link>
+            )
+          })}
+        </nav>
 
-          {/* Pill nav 1280–1400px */}
-          <div className="flex min-[1400px]:hidden items-center gap-1">
-            {navItems.map((item) => {
-              const active = isActive(item.href)
-              return (
-                <Link
-                  key={item.href}
-                  className={`px-3 py-2 font-favorit text-xs leading-none text-white uppercase backdrop-blur-md transition-colors ${
-                    active
-                      ? 'bg-black/80'
-                      : 'bg-black/60 hover:bg-black/80'
-                  }`}
-                  href={item.href}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Col 3 — CTA + Hamburger (pinned to col 3 so the hamburger stays far-right on mobile, where the hidden nav would otherwise shift it into col 2) */}
+        {/* Col 3 — Spacer on desktop (keeps nav centered) + Hamburger on mobile/tablet */}
         <div className="col-start-3 xl:col-start-auto flex items-center justify-end gap-2">
-          <div className="hidden xl:flex">
-            <Link
-              className="group inline-flex w-fit shrink-0 items-center justify-center gap-1 whitespace-nowrap font-favorit uppercase transition-colors hover:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 bg-white text-black min-h-9 px-4 py-2.5 text-xs leading-none"
-              href="/contact"
-            >
-              Get Started
-              <div className="w-3 h-3 overflow-hidden relative">
-                <div className="flex -translate-x-full transition-transform duration-300 ease-in-out group-hover:translate-x-0">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 shrink-0">
-                    <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
-                  </svg>
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 shrink-0">
-                    <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
-                  </svg>
-                </div>
-              </div>
-            </Link>
-          </div>
-
           <button
             className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all hover:cursor-pointer size-9 xl:hidden w-12 h-12 -mr-2 bg-surface-raised text-white hover:bg-surface-hover"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -176,24 +135,21 @@ export default function Header() {
         aria-label="Mobile navigation"
       >
         <div className="header-mobile-menu-inner">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              className="header-mobile-link"
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>{item.label}</span>
-              <span>{item.index}</span>
-            </Link>
-          ))}
-          <Link
-            className="header-mobile-cta"
-            href="/contact"
-            onClick={() => setMenuOpen(false)}
-          >
-            Get Started
-          </Link>
+          {navItems.map((item) => {
+            const active = isActive(item.href)
+            return (
+              <Link
+                key={item.href}
+                className="header-mobile-link"
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>{item.label}</span>
+                <span>{item.index}</span>
+              </Link>
+            )
+          })}
         </div>
       </nav>
     </header>
