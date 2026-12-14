@@ -189,32 +189,18 @@
     grid-template-columns: 1fr;
   }
 
-  .bento-card {
-    min-height: auto;
-    overflow: hidden !important;
+  #home-bento .bento-card {
+    padding: 2rem 1.5rem !important;
+    border-radius: 18px;
   }
 
-  .bento-card-rail,
-  .bento-card-stack {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    align-items: flex-start;
-    margin-top: 1.5rem;
-    max-width: 100%;
-  }
-
-  .bento-card-solutions:hover .bento-rail-item,
-  .bento-card-products:hover .bento-stack-item {
-    transform: none;
-  }
-
-  .atmos-inner {
-    padding: 4rem 1.25rem;
+  #home-atmos .atmos-card {
+    padding: 2rem 1.5rem !important;
+    border-radius: 18px;
   }
 
   .atmos-title {
-    font-size: clamp(1.85rem, 7vw, 2.6rem);
+    font-size: clamp(1.85rem, 7vw, 2.5rem);
   }
 
   .footer-giant-brand-text {
@@ -347,12 +333,25 @@
     display: none !important;
   }
 
-  .bento-card {
+  #home-bento .bento-card {
     padding: 1.5rem 1.25rem !important;
   }
 
-  .bento-card-content {
-    max-width: 100%;
+  .bento-sector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-module-row {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .bento-cta-light {
+    width: 100%;
+  }
+
+  #home-atmos .atmos-card {
+    padding: 1.5rem 1.25rem !important;
   }
 
   .atmos-ctas {
@@ -360,7 +359,13 @@
   }
 
   .atmos-cta {
-    min-height: 2.75rem;
+    width: 100%;
+    min-height: 2.85rem;
+  }
+
+  .atmos-spec-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
   }
 
   .footer-middle-section {

@@ -1896,9 +1896,7 @@ header.header-scrolled .header-inner {
 /* Defeat the global `section > div:first-child { padding: 2rem }` for
    background layers that must remain full-bleed (absolute-positioned). */
 .showcase-section>.showcase-manifesto-grid-bg,
-.showcase-section>.showcase-particles,
-.showcase-section>.atmos-grid-bg,
-.showcase-section>.atmos-dust {
+.showcase-section>.showcase-particles {
   padding: 0 !important;
 }
 
@@ -3626,217 +3624,424 @@ header.header-scrolled .header-inner {
 .showcase-bento .bento-grid {
   display: grid !important;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
-  padding: 3rem 2rem !important;
+  gap: 1.5rem;
+  padding: 2.5rem 1.5rem !important;
   background-color: transparent;
+  align-items: stretch;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .showcase-bento .bento-grid {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
-    padding: 4rem 2.5rem !important;
+    padding: 3.5rem 2.5rem !important;
   }
 }
 
-.bento-card {
+#home-bento .bento-card {
   position: relative;
-  display: block;
-  padding: 2.5rem 2rem !important;
-  text-decoration: none;
-  min-height: 22rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.008)),
-    var(--color-surface);
-  border: 1px solid var(--color-border);
-  overflow: visible !important;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease !important;
-  will-change: transform, background-color;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.5rem !important;
+  border-radius: 22px;
+  overflow: hidden !important;
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-.bento-card:hover {
-  background-color: var(--color-surface-card);
-  transform: scale(1.03) translateY(-2px);
-  border-color: rgba(61, 110, 78, 0.2);
+#home-bento .bento-card-solutions {
+  background: var(--color-accent-orange);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
 
-.bento-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.9;
+#home-bento .bento-card-solutions:hover {
+  border-color: rgba(255, 255, 255, 0.26);
 }
 
-.bento-card-solutions::before {
-  background:
-    radial-gradient(circle at 18% 16%, rgba(148, 121, 88, 0.14), transparent 28%),
-    linear-gradient(135deg, rgba(148, 121, 88, 0.05), transparent 34%);
+#home-bento .bento-card-products {
+  background: var(--color-accent-lime);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #0e0e0e;
 }
 
-.bento-card-products::before {
-  background:
-    radial-gradient(circle at 88% 18%, rgba(101, 110, 94, 0.14), transparent 28%),
-    linear-gradient(215deg, rgba(101, 110, 94, 0.05), transparent 34%);
+.bento-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
 }
 
-.bento-card-content {
-  position: relative;
-  z-index: 2;
+.bento-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.bento-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.42rem 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.bento-pill-forest {
+  background: #0e0e0e;
+  color: var(--color-accent-orange);
+}
+
+.bento-pill-ink {
+  background: #0e0e0e;
+  color: var(--color-accent-lime);
+}
+
+.bento-meta {
+  font-family: var(--font-favorit);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-meta-forest {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.bento-meta-ink {
+  color: rgba(14, 14, 14, 0.75);
+}
+
+.bento-card-intro {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  max-width: 24rem;
 }
 
-.bento-card-title {
+#home-bento .bento-card-title {
   font-family: var(--font-sans);
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-size: clamp(1.95rem, 3.1vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin: 0;
+}
+
+#home-bento .bento-card-solutions .bento-card-title {
   color: #ffffff;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.1;
-  margin-top: 0.25rem;
 }
 
-.bento-card-solutions .bento-card-title {
-  color: #f1e7d9;
+#home-bento .bento-card-products .bento-card-title {
+  color: #0e0e0e;
 }
 
-.bento-card-products .bento-card-title {
-  color: #e7ece5;
-}
-
-.bento-card-sub {
-  font-family: var(--font-favorit);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
-  margin-top: 0.25rem;
-}
-
-.bento-card-desc {
+#home-bento .bento-card-desc {
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1.6;
-  margin-top: 0.65rem;
-  max-width: 22rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 34rem;
 }
 
-.bento-card-cta {
+#home-bento .bento-card-solutions .bento-card-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#home-bento .bento-card-products .bento-card-desc {
+  color: rgba(14, 14, 14, 0.82);
+}
+
+/* Left card: 2-column interactive sector tiles */
+.bento-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.bento-sector-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(18, 6, 2, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-decoration: none;
+  color: #ffffff;
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-sector-tile:hover {
+  background: rgba(18, 6, 2, 0.44);
+  border-color: rgba(255, 255, 255, 0.44);
+}
+
+.bento-sector-tile:focus-visible {
+  outline: 2px solid #0e0e0e;
+  outline-offset: 2px;
+}
+
+.bento-sector-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.bento-sector-name {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.bento-sector-meta {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.25;
+}
+
+.bento-sector-arrow {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.8);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-sector-tile:hover .bento-sector-arrow {
+  transform: translateX(3px);
+  color: #ffffff;
+}
+
+/* Right card: ruled capability list */
+.bento-module-list {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bento-module-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(14, 14, 14, 0.14);
+}
+
+.bento-module-left {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.bento-module-check {
+  flex-shrink: 0;
+  color: #0e0e0e;
+}
+
+.bento-module-name {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #0e0e0e;
+  line-height: 1.3;
+}
+
+.bento-module-tag {
+  flex-shrink: 0;
   font-family: var(--font-favorit);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  margin-top: 1.2rem;
-  transition: color 0.2s ease;
-}
-
-.bento-card:hover .bento-card-cta {
-  color: #ffffff;
-}
-
-.bento-card-cta svg {
-  transition: transform 0.25s ease;
-}
-
-.bento-card:hover .bento-card-cta svg {
-  transform: translateX(3px);
-}
-
-/* Solutions card: rail of industry pills floating bottom-right */
-.bento-card-rail {
-  position: absolute;
-  right: 0;
-  bottom: 1.5rem;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-end;
-  pointer-events: none;
-  font-family: var(--font-favorit);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: rgba(14, 14, 14, 0.74);
+  font-variant-numeric: tabular-nums;
 }
 
-.bento-rail-item {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--color-border);
-  color: rgba(255, 255, 255, 0.45);
-  padding: 0.35rem 0.65rem;
-  transform: translateX(0);
-  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), background 0.3s ease, color 0.3s ease;
+/* Card footer CTAs */
+.bento-card-footer {
+  margin-top: auto;
+  padding-top: 0.25rem;
 }
 
-.bento-card-solutions:hover .bento-rail-item {
-  background: rgba(148, 121, 88, 0.16);
-  color: rgba(245, 238, 227, 0.96);
-  transform: translateX(-1.2rem);
-}
-
-/* Products card: stack of product chips with subtle depth offset */
-.bento-card-stack {
-  position: absolute;
-  right: 0;
-  bottom: 1.5rem;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-end;
-  pointer-events: none;
-  font-family: var(--font-favorit);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.bento-stack-item {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--color-border);
-  color: rgba(255, 255, 255, 0.45);
-  padding: 0.35rem 0.65rem;
-  transform: translateX(0);
-  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), background 0.3s ease, color 0.3s ease;
-}
-
-.bento-card-products:hover .bento-stack-item {
-  background: rgba(101, 110, 94, 0.14);
-  color: rgba(238, 243, 235, 0.96);
-  transform: translateX(-1.2rem);
-}
-
-/* ---------------- Atmospheric CTA Layout ---------------- */
-.showcase-atmos {
-  min-height: auto;
-  display: flex;
+.bento-cta {
+  display: inline-flex;
   align-items: center;
-  overflow: hidden;
-  /* clip dust particles to section bounds */
-  background:
-    radial-gradient(circle at 10% 78%, rgba(145, 116, 78, 0.12), transparent 26%),
-    radial-gradient(circle at 82% 20%, rgba(101, 110, 94, 0.08), transparent 28%);
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  min-height: 46px;
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.atmos-inner {
-  display: grid;
-  grid-template-columns: 1fr;
+.bento-cta-light {
+  background: #ffffff;
+  color: #0e0e0e;
+  border-radius: 10px;
+  padding: 0.85rem 1.4rem;
+}
+
+.bento-cta-light:hover {
+  background: #f4f4f4;
+  transform: translateY(-1px);
+}
+
+.bento-cta-light:active {
+  transform: scale(0.985);
+}
+
+.bento-cta-light:focus-visible {
+  outline: 2px solid #0e0e0e;
+  outline-offset: 2px;
+}
+
+.bento-cta-dark {
   width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 6rem 2rem;
+  background: #0e0e0e;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 0.95rem 1.5rem;
+}
+
+.bento-cta-dark:hover {
+  background: #1b1e1a;
+  transform: translateY(-1px);
+}
+
+.bento-cta-dark:active {
+  transform: scale(0.985);
+}
+
+.bento-cta-dark:focus-visible {
+  outline: 2px solid #0e0e0e;
+  outline-offset: 2px;
+}
+
+.bento-cta-arrow {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-cta:hover .bento-cta-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-sector-arrow,
+  .bento-cta,
+  .bento-cta-arrow {
+    transition: none;
+  }
+
+  .bento-sector-tile:hover .bento-sector-arrow,
+  .bento-cta:hover,
+  .bento-cta:hover .bento-cta-arrow {
+    transform: none;
+  }
+}
+
+/* ---------------- Closing Consultation CTA ---------------- */
+.showcase-atmos {
+  background: transparent;
+}
+
+.showcase-atmos .atmos-shell {
+  padding: 2.5rem 1.5rem !important;
+  background-color: transparent;
+}
+
+@media (min-width: 960px) {
+  .showcase-atmos .atmos-shell {
+    padding: 3.5rem 2.5rem !important;
+  }
+}
+
+#home-atmos .atmos-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding: 2.75rem 2.5rem !important;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 80% at 92% 100%, rgba(61, 110, 78, 0.2), transparent 66%),
+    linear-gradient(180deg, #141715 0%, #101211 100%);
+  border: 1px solid #242e28;
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#home-atmos .atmos-card:hover {
+  border-color: #32463a;
+}
+
+.atmos-grid-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(220, 238, 226, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 238, 226, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+}
+
+.atmos-card-header {
   position: relative;
   z-index: 2;
-  gap: 3.5rem;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.atmos-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #edf3ef;
+}
+
+.atmos-meta {
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.atmos-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: end;
+}
+
+@media (min-width: 960px) {
+  .atmos-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+    gap: 3.5rem;
+  }
 }
 
 .atmos-content {
@@ -3852,858 +4057,150 @@ header.header-scrolled .header-inner {
 .atmos-title {
   font-family: var(--font-sans);
   color: #ffffff;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 500;
-  margin-top: 0.5rem;
-}
-
-.atmos-title-accent {
-  background: linear-gradient(90deg, #b49469 0%, #e8dccb 45%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 18ch;
 }
 
 .atmos-sub {
   font-family: var(--font-sans);
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 1.05rem;
-  line-height: 1.65;
-  max-width: 30rem;
-  margin-top: 0.5rem;
+  color: rgba(220, 236, 226, 0.72);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 34rem;
+  margin: 0;
 }
 
 .atmos-ctas {
   display: flex;
-  gap: 0.4rem;
-  margin-top: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
 .atmos-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 0.85rem;
-  font-family: var(--font-favorit);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
   line-height: 1;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .atmos-cta-primary {
-  background: linear-gradient(135deg, #b49469, #d1b08b);
-  color: #151515;
+  background: var(--color-accent-lime);
+  color: #0e0e0e;
+  padding: 0.85rem 1.45rem;
 }
 
 .atmos-cta-primary:hover {
-  background: linear-gradient(135deg, #c19f77, #dbc09f);
+  background: #e1fa63;
+  transform: translateY(-1px);
+}
+
+.atmos-cta-primary:hover .bento-cta-arrow {
+  transform: translateX(4px);
+}
+
+.atmos-cta-primary:active {
+  transform: scale(0.985);
+}
+
+.atmos-cta-primary:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .atmos-cta-ghost {
-  background: rgba(101, 110, 94, 0.08);
-  color: rgba(228, 234, 223, 0.9);
-  border: 1px solid rgba(101, 110, 94, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.85rem 1.3rem;
 }
 
 .atmos-cta-ghost:hover {
-  background: rgba(101, 110, 94, 0.14);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
   color: #ffffff;
 }
 
-/* ---------------- Atmospheric Visual Simulator ---------------- */
-.atmos-visual {
-  width: 100%;
-  position: relative;
-  z-index: 5;
-  perspective: 1200px;
+.atmos-cta-ghost:active {
+  transform: scale(0.985);
 }
 
-.atmos-terminal-card {
-  background: rgba(14, 14, 14, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 14px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  box-shadow:
-    0 30px 70px -25px rgba(0, 0, 0, 0.9),
-    0 0 40px -10px rgba(180, 148, 105, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+.atmos-cta-ghost:focus-visible {
+  outline: 2px solid var(--color-accent-lime);
+  outline-offset: 2px;
 }
 
-.atmos-terminal-card:hover {
-  border-color: rgba(180, 148, 105, 0.25);
-  box-shadow:
-    0 35px 80px -20px rgba(0, 0, 0, 0.95),
-    0 0 50px -5px rgba(180, 148, 105, 0.08),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-}
-
-/* Header status bar */
-.atmos-terminal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding-bottom: 0.85rem;
-  font-family: var(--font-favorit);
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.35);
-}
-
-.atmos-terminal-dots {
-  display: flex;
-  gap: 6px;
-}
-
-.atmos-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-
-.dot-red {
-  background: #ff5f56;
-  opacity: 0.7;
-}
-
-.dot-yellow {
-  background: #ffbd2e;
-  opacity: 0.7;
-}
-
-.dot-green {
-  background: #27c93f;
-  opacity: 0.7;
-}
-
-.atmos-terminal-status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.75);
-  font-weight: 500;
-}
-
-.atmos-status-glow {
-  width: 6px;
-  height: 6px;
-  background-color: #5de7ff;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #5de7ff;
-  animation: atmos-status-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes atmos-status-pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.3;
-    transform: scale(0.85);
-  }
-}
-
-/* Graph container & SVG paths */
-.atmos-graph-container {
-  position: relative;
-  min-height: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0.5rem 0;
-}
-
-.atmos-svg-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.atmos-flow-line {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.05);
-  stroke-width: 1.5;
-  transition: stroke 0.4s ease, stroke-width 0.4s ease;
-}
-
-.atmos-flow-line.is-active {
-  stroke: rgba(180, 148, 105, 0.35);
-  stroke-width: 2;
-}
-
-.atmos-pulse-dot {
-  fill: #e8dccb;
-  filter: drop-shadow(0 0 4px #b49469);
-}
-
-/* Node layout */
-.atmos-nodes-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: 100%;
-  gap: 0.5rem;
-}
-
-.atmos-node-btn {
-  background: none;
-  border: none;
-  padding: 0;
+.atmos-spec-list {
   margin: 0;
-  cursor: pointer;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  outline: none;
 }
 
-.atmos-node-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(22, 22, 22, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-}
-
-.atmos-node-icon {
-  font-size: 1.1rem;
-  z-index: 3;
-  transition: transform 0.3s ease;
-}
-
-.atmos-node-ring {
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1px dashed transparent;
-  pointer-events: none;
-  transition: all 0.4s ease;
-}
-
-/* Active and Hover Node States */
-.atmos-node-btn:hover .atmos-node-circle {
-  border-color: rgba(180, 148, 105, 0.4);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(180, 148, 105, 0.15);
-}
-
-.atmos-node-btn:hover .atmos-node-icon {
-  transform: scale(1.1);
-}
-
-.atmos-node-btn.is-active .atmos-node-circle {
-  background: rgba(180, 148, 105, 0.12);
-  border-color: #b49469;
-  box-shadow:
-    0 0 20px rgba(180, 148, 105, 0.25),
-    inset 0 0 8px rgba(180, 148, 105, 0.1);
-  transform: scale(1.05);
-}
-
-.atmos-node-btn.is-active .atmos-node-ring {
-  border-color: rgba(180, 148, 105, 0.5);
-  animation: atmos-spin 12s linear infinite;
-  inset: -5px;
-}
-
-@keyframes atmos-spin {
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* Labels below node */
-.atmos-node-label {
-  font-family: var(--font-favorit);
-  font-size: 0.55rem;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.35);
-  margin-top: 0.6rem;
-  text-transform: uppercase;
-}
-
-.atmos-node-name {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 0.15rem;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.atmos-node-btn.is-active .atmos-node-name {
-  color: #e8dccb;
-  font-weight: 600;
-}
-
-/* Card Info Box styling */
-.atmos-info-box {
-  background: rgba(255, 255, 255, 0.015);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  font-family: var(--font-sans);
-  transition: all 0.3s ease;
-}
-
-.atmos-info-title {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #b49469;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.atmos-info-desc {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.55);
-  margin-top: 0.15rem;
-  line-height: 1.45;
-}
-
-/* Scrolling Terminal */
-.atmos-log-console {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
-  overflow: hidden;
-  font-family: var(--font-favorit), monospace;
-}
-
-.atmos-console-header {
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  padding: 0.45rem 0.75rem;
+.atmos-spec-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.3);
-  letter-spacing: 0.04em;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid rgba(140, 206, 165, 0.14);
 }
 
-.atmos-console-dot {
-  width: 5px;
-  height: 5px;
-  background-color: #27c93f;
-  border-radius: 50%;
-  box-shadow: 0 0 6px #27c93f;
-  animation: atmos-status-pulse 1.5s infinite;
+.atmos-spec-row:last-child {
+  border-bottom: 1px solid rgba(140, 206, 165, 0.14);
 }
 
-.atmos-console-lines {
-  padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  min-height: 110px;
-}
-
-.atmos-log-line {
-  font-size: 0.72rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.55);
-  white-space: pre-wrap;
-  word-break: break-all;
-  animation: atmos-log-fade 0.45s ease-out both;
-}
-
-.atmos-log-line:last-child {
-  color: #e8dccb;
+.atmos-spec-label {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
   font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.3;
 }
 
-@keyframes atmos-log-fade {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
+.atmos-spec-value {
+  margin: 0;
+  font-family: var(--font-favorit);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(208, 232, 217, 0.66);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.atmos-spec-value-accent {
+  color: var(--color-accent-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmos-cta,
+  .atmos-cta .bento-cta-arrow {
+    transition: none;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .atmos-cta:hover,
+  .atmos-cta:active,
+  .atmos-cta:hover .bento-cta-arrow {
+    transform: none;
   }
-}
-
-/* Perspective grid floor + radial vignette */
-.atmos-grid-bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.atmos-grid-bg::before {
-  content: '';
-  position: absolute;
-  left: -15%;
-  right: -15%;
-  top: 30%;
-  bottom: -45%;
-  background-image:
-    linear-gradient(rgba(77, 154, 110, 0.1) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(77, 154, 110, 0.1) 2px, transparent 2px);
-  background-size: 60px 60px;
-  transform: perspective(560px) rotateX(58deg);
-  transform-origin: center top;
-  mask-image: radial-gradient(ellipse 100% 90% at 50% 30%, black 0%, transparent 88%);
-  -webkit-mask-image: radial-gradient(ellipse 100% 90% at 50% 30%, black 0%, transparent 88%);
-}
-
-.atmos-grid-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Dust particles — slower, larger drift than manifesto */
-.atmos-dust {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.dust {
-  position: absolute;
-  width: 1.5px;
-  height: 1.5px;
-  background: rgba(255, 255, 255, 0.55);
-  border-radius: 50%;
-  box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
-  opacity: 0;
-  animation: dust-drift 22s linear infinite;
-}
-
-@keyframes dust-drift {
-  0% {
-    transform: translate3d(0, 30px, 0);
-    opacity: 0;
-  }
-
-  15% {
-    opacity: 0.55;
-  }
-
-  85% {
-    opacity: 0.55;
-  }
-
-  100% {
-    transform: translate3d(20px, -260px, 0);
-    opacity: 0;
-  }
-}
-
-.dust-0 {
-  left: 5%;
-  top: 100%;
-  animation-delay: 0s;
-}
-
-.dust-1 {
-  left: 12%;
-  top: 95%;
-  animation-delay: 2s;
-}
-
-.dust-2 {
-  left: 20%;
-  top: 100%;
-  animation-delay: 4s;
-}
-
-.dust-3 {
-  left: 28%;
-  top: 92%;
-  animation-delay: 6s;
-}
-
-.dust-4 {
-  left: 36%;
-  top: 100%;
-  animation-delay: 1s;
-}
-
-.dust-5 {
-  left: 44%;
-  top: 90%;
-  animation-delay: 5s;
-}
-
-.dust-6 {
-  left: 52%;
-  top: 95%;
-  animation-delay: 8s;
-}
-
-.dust-7 {
-  left: 60%;
-  top: 88%;
-  animation-delay: 3s;
-}
-
-.atmos-dust .dust:nth-of-type(9) {
-  left: 68%;
-  top: 100%;
-  animation-delay: 7s;
-}
-
-.atmos-dust .dust:nth-of-type(10) {
-  left: 75%;
-  top: 92%;
-  animation-delay: 10s;
-}
-
-.atmos-dust .dust:nth-of-type(11) {
-  left: 82%;
-  top: 100%;
-  animation-delay: 12s;
-}
-
-.atmos-dust .dust:nth-of-type(12) {
-  left: 90%;
-  top: 90%;
-  animation-delay: 9s;
-}
-
-.atmos-dust .dust:nth-of-type(13) {
-  left: 8%;
-  top: 80%;
-  animation-delay: 14s;
-}
-
-.atmos-dust .dust:nth-of-type(14) {
-  left: 22%;
-  top: 78%;
-  animation-delay: 11s;
-}
-
-.atmos-dust .dust:nth-of-type(15) {
-  left: 38%;
-  top: 82%;
-  animation-delay: 13s;
-}
-
-.atmos-dust .dust:nth-of-type(16) {
-  left: 50%;
-  top: 78%;
-  animation-delay: 15s;
-}
-
-.atmos-dust .dust:nth-of-type(17) {
-  left: 64%;
-  top: 85%;
-  animation-delay: 16s;
-}
-
-.atmos-dust .dust:nth-of-type(18) {
-  left: 78%;
-  top: 80%;
-  animation-delay: 8.5s;
-}
-
-.atmos-dust .dust:nth-of-type(19) {
-  left: 88%;
-  top: 78%;
-  animation-delay: 18s;
-}
-
-.atmos-dust .dust:nth-of-type(20) {
-  left: 15%;
-  top: 65%;
-  animation-delay: 17s;
-}
-
-.atmos-dust .dust:nth-of-type(21) {
-  left: 30%;
-  top: 60%;
-  animation-delay: 19s;
-}
-
-.atmos-dust .dust:nth-of-type(22) {
-  left: 45%;
-  top: 65%;
-  animation-delay: 20s;
-}
-
-.atmos-dust .dust:nth-of-type(23) {
-  left: 60%;
-  top: 60%;
-  animation-delay: 6.5s;
-}
-
-.atmos-dust .dust:nth-of-type(24) {
-  left: 75%;
-  top: 68%;
-  animation-delay: 7.5s;
-}
-
-.atmos-dust .dust:nth-of-type(25) {
-  left: 88%;
-  top: 60%;
-  animation-delay: 21s;
-}
-
-.atmos-dust .dust:nth-of-type(26) {
-  left: 25%;
-  top: 48%;
-  animation-delay: 4.5s;
-}
-
-.atmos-dust .dust:nth-of-type(27) {
-  left: 48%;
-  top: 45%;
-  animation-delay: 9.5s;
-}
-
-.atmos-dust .dust:nth-of-type(28) {
-  left: 70%;
-  top: 48%;
-  animation-delay: 13.5s;
-}
-
-.atmos-dust .dust:nth-of-type(29) {
-  left: 18%;
-  top: 35%;
-  animation-delay: 5.5s;
-}
-
-.atmos-dust .dust:nth-of-type(30) {
-  left: 55%;
-  top: 30%;
-  animation-delay: 11.5s;
-}
-
-.atmos-dust .dust:nth-of-type(31) {
-  left: 82%;
-  top: 38%;
-  animation-delay: 17.5s;
-}
-
-.atmos-dust .dust:nth-of-type(32) {
-  left: 38%;
-  top: 22%;
-  animation-delay: 16.5s;
-}
-
-.atmos-dust .dust:nth-of-type(33) {
-  left: 3%;
-  top: 55%;
-  animation-delay: 1.5s;
-}
-
-.atmos-dust .dust:nth-of-type(34) {
-  left: 10%;
-  top: 42%;
-  animation-delay: 3.5s;
-}
-
-.atmos-dust .dust:nth-of-type(35) {
-  left: 18%;
-  top: 72%;
-  animation-delay: 7s;
-}
-
-.atmos-dust .dust:nth-of-type(36) {
-  left: 26%;
-  top: 55%;
-  animation-delay: 5.5s;
-}
-
-.atmos-dust .dust:nth-of-type(37) {
-  left: 33%;
-  top: 40%;
-  animation-delay: 2.5s;
-}
-
-.atmos-dust .dust:nth-of-type(38) {
-  left: 40%;
-  top: 70%;
-  animation-delay: 10s;
-}
-
-.atmos-dust .dust:nth-of-type(39) {
-  left: 48%;
-  top: 55%;
-  animation-delay: 12s;
-}
-
-.atmos-dust .dust:nth-of-type(40) {
-  left: 55%;
-  top: 42%;
-  animation-delay: 4s;
-}
-
-.atmos-dust .dust:nth-of-type(41) {
-  left: 62%;
-  top: 72%;
-  animation-delay: 8s;
-}
-
-.atmos-dust .dust:nth-of-type(42) {
-  left: 70%;
-  top: 55%;
-  animation-delay: 14s;
-}
-
-.atmos-dust .dust:nth-of-type(43) {
-  left: 78%;
-  top: 40%;
-  animation-delay: 6s;
-}
-
-.atmos-dust .dust:nth-of-type(44) {
-  left: 85%;
-  top: 68%;
-  animation-delay: 3s;
-}
-
-.atmos-dust .dust:nth-of-type(45) {
-  left: 92%;
-  top: 52%;
-  animation-delay: 16s;
-}
-
-.atmos-dust .dust:nth-of-type(46) {
-  left: 7%;
-  top: 32%;
-  animation-delay: 9.5s;
-}
-
-.atmos-dust .dust:nth-of-type(47) {
-  left: 15%;
-  top: 25%;
-  animation-delay: 11.5s;
-}
-
-.atmos-dust .dust:nth-of-type(48) {
-  left: 23%;
-  top: 35%;
-  animation-delay: 2s;
-}
-
-.atmos-dust .dust:nth-of-type(49) {
-  left: 32%;
-  top: 22%;
-  animation-delay: 14.5s;
-}
-
-.atmos-dust .dust:nth-of-type(50) {
-  left: 42%;
-  top: 32%;
-  animation-delay: 7.5s;
-}
-
-.atmos-dust .dust:nth-of-type(51) {
-  left: 50%;
-  top: 18%;
-  animation-delay: 1s;
-}
-
-.atmos-dust .dust:nth-of-type(52) {
-  left: 58%;
-  top: 28%;
-  animation-delay: 18.5s;
-}
-
-.atmos-dust .dust:nth-of-type(53) {
-  left: 67%;
-  top: 20%;
-  animation-delay: 8s;
-}
-
-.atmos-dust .dust:nth-of-type(54) {
-  left: 75%;
-  top: 32%;
-  animation-delay: 5s;
-}
-
-.atmos-dust .dust:nth-of-type(55) {
-  left: 83%;
-  top: 25%;
-  animation-delay: 15.5s;
-}
-
-.atmos-dust .dust:nth-of-type(56) {
-  left: 93%;
-  top: 35%;
-  animation-delay: 12.5s;
-}
-
-.atmos-dust .dust:nth-of-type(57) {
-  left: 3%;
-  top: 12%;
-  animation-delay: 19.5s;
-}
-
-.atmos-dust .dust:nth-of-type(58) {
-  left: 13%;
-  top: 8%;
-  animation-delay: 4.5s;
-}
-
-.atmos-dust .dust:nth-of-type(59) {
-  left: 28%;
-  top: 12%;
-  animation-delay: 10s;
-}
-
-.atmos-dust .dust:nth-of-type(60) {
-  left: 42%;
-  top: 8%;
-  animation-delay: 20s;
-}
-
-.atmos-dust .dust:nth-of-type(61) {
-  left: 56%;
-  top: 14%;
-  animation-delay: 6s;
-}
-
-.atmos-dust .dust:nth-of-type(62) {
-  left: 70%;
-  top: 8%;
-  animation-delay: 15s;
-}
-
-.atmos-dust .dust:nth-of-type(63) {
-  left: 84%;
-  top: 14%;
-  animation-delay: 3.5s;
-}
-
-.atmos-dust .dust:nth-of-type(64) {
-  left: 95%;
-  top: 10%;
-  animation-delay: 9s;
 }
 
 /* Respect reduced motion */
@@ -5444,20 +4941,12 @@ a.legal-link:hover {
   perspective: 2400px !important;
 }
 
-/* Stronger perspective on the home cards so the pointer tilt reads as a real pop */
-.showcase-pillars .pillar-stage,
-.showcase-bento .bento-grid {
-  perspective: 1200px !important;
-}
-
 #solutions-testimonials-section,
 .svc-row {
   perspective: 1200px !important;
 }
 
 /* Ensure child elements are processed with preserve-3d and transition smoothly */
-.pillar-card,
-.bento-card,
 .sol-feature-card,
 .product-detail-card,
 .product-pricing-card,
@@ -5551,5 +5040,40 @@ a.legal-link:hover {
     padding: 1.5rem !important;
   }
 }
+
+/* ============================================
+   DESKTOP CONTENT SCALE (PRESERVES HERO & SIDE MARGINS)
+   Scales non-hero content inside the unzoomed max-w-360 rail
+   so typography, cards, and 3D sections breathe without
+   widening left/right page gutters.
+   ============================================ */
+:root {
+  --site-scale: 0.85;
+  --site-scale-products: 0.93;
+  --site-scale-solutions: 0.92;
+}
+
+@media (min-width: 1280px) {
+  .max-w-360 > main > :where(:not(#hero):not(.showcase-logo-strip)) {
+    zoom: var(--site-scale);
+  }
+
+  .max-w-360 > main > :has(#products) {
+    zoom: var(--site-scale-products);
+  }
+
+  .max-w-360 > main > :has(#solutions) {
+    zoom: var(--site-scale-solutions);
+  }
+
+  .showcase-logo-strip .marquee-container,
+  .footer-marquee .marquee-container,
+  .footer-headline-section,
+  .footer-middle-section,
+  .footer-lower-section {
+    zoom: var(--site-scale);
+  }
+}
+
 
 
