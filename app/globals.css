@@ -263,6 +263,10 @@ header {
   padding: 0 1.5rem !important;
 }
 
+header .header-inner > nav {
+  padding: 0 !important;
+}
+
 /* ============================================
    ELEDRA HOMEPAGE HERO
    ============================================ */
@@ -1606,9 +1610,11 @@ header .header-inner {
 }
 
 header.header-scrolled {
-  background-color: #000000 !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
-  border-bottom: none !important;
+  background-color: rgba(14, 14, 14, 0.92) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  border-bottom: 1px solid rgba(244, 244, 239, 0.08) !important;
   animation: headerScrollPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 

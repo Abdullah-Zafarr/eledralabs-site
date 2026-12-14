@@ -53,8 +53,7 @@
     background: var(--color-border);
   }
 
-  .header-mobile-link,
-  .header-mobile-cta {
+  .header-mobile-link {
     min-height: 3.25rem;
     display: flex;
     align-items: center;
@@ -71,12 +70,6 @@
 
   .header-mobile-link span:last-child {
     color: rgba(255, 255, 255, 0.3);
-  }
-
-  .header-mobile-cta {
-    justify-content: center;
-    background: #ffffff;
-    color: #000000;
   }
 }
 
