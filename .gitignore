@@ -49,3 +49,8 @@ next-env.d.ts
 /screenshots/
 /.next-build/
 generate_svg.js
+
+# local design docs & previews
+/DESIGN_GOLDEN_NUGGETS.md
+/DESIGN_PRINCIPLES.md
+/design-preview/
