@@ -95,7 +95,9 @@ export default function FAQ() {
           >
             <img
               alt=""
-              decoding="async"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="object-cover object-center"
               style={{
                 position: 'absolute',
