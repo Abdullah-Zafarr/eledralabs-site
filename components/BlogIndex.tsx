@@ -11,27 +11,23 @@ const categoryStyles: Record<
   {
     label: string
     badgeClass: string
-    tabActiveClass: string
     ctaHoverClass: string
   }
 > = {
   Comparisons: {
     label: 'COMPARISON',
     badgeClass: 'bg-[#FF5A1F] text-[#0E0D0C] border border-[#FF5A1F]',
-    tabActiveClass: 'bg-[#FF5A1F] border border-[#FF5A1F] text-[#0E0D0C] font-medium',
     ctaHoverClass: 'group-hover:text-[#FF7849]',
   },
   Operations: {
     label: 'OPERATIONS',
     badgeClass: 'bg-[#EBE8DF] text-[#111110] border border-[#EBE8DF]',
-    tabActiveClass: 'bg-[#EBE8DF] border border-[#EBE8DF] text-[#111110] font-medium',
     ctaHoverClass: 'group-hover:text-[#EBE8DF]',
   },
   Engineering: {
     label: 'ENGINEERING',
-    badgeClass: 'bg-[#77D4FC] text-[#091118] border border-[#77D4FC]',
-    tabActiveClass: 'bg-[#77D4FC] border border-[#77D4FC] text-[#091118] font-medium',
-    ctaHoverClass: 'group-hover:text-[#77D4FC]',
+    badgeClass: 'bg-[#D4F33B] text-[#111110] border border-[#D4F33B]',
+    ctaHoverClass: 'group-hover:text-[#D4F33B]',
   },
 }
 
@@ -72,17 +68,13 @@ function CategoryIcon({ category }: { category: BlogCategory }) {
   )
 }
 
-function PostCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
+function PostCard({ post }: { post: BlogPost }) {
   const style = categoryStyles[post.category]
 
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className={`blog-card group border border-border flex flex-col justify-between gap-6 p-6 md:p-8 transition-colors duration-200 hover:border-border-active ${
-        featured
-          ? 'bg-[#121212] hover:bg-[#161616]'
-          : 'bg-[#101010] hover:bg-[#151515]'
-      }`}
+      className="blog-card group border border-border bg-surface-card flex flex-col justify-between gap-6 p-6 md:p-8 transition-colors duration-200 hover:border-white/25 hover:bg-[#151515]"
     >
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
@@ -133,64 +125,65 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
     activeCategory === 'All' ? posts : posts.filter((p) => p.category === activeCategory)
 
   return (
-    <section id="blog" className="blog-root flex flex-col gap-8 md:gap-10 pb-12">
-      {/* Page Header Banner */}
-      <div className="border border-border bg-surface relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-surface mix-blend-screen" aria-hidden="true">
-          <img
-            alt=""
-            loading="eager"
-            decoding="sync"
-            fetchPriority="high"
-            className="object-cover object-center absolute inset-0 w-full h-full"
-            src="/backgrounds/sprinkle-products.webp"
-          />
-        </div>
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-full bg-linear-to-b from-surface/70 to-transparent"
-          aria-hidden="true"
-        />
+    <section id="blog" className="blog-root flex flex-col gap-6 md:gap-10 mb-5 md:mb-8 lg:mb-17.5">
+      {/* Page Header Banner — matches Solutions, Products, Contact & FAQ */}
+      <div className="border border-border -mb-4 md:-mb-6">
+        <div className="h-80 border-b border-border flex flex-col gap-5 px-5 pt-0 pb-5 relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0 bg-surface mix-blend-screen" aria-hidden="true">
+            <img
+              alt=""
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="object-cover object-center absolute inset-0 w-full h-full"
+              style={{ filter: 'grayscale(1) sepia(0.22) brightness(1.15) contrast(1.08)' }}
+              src="/backgrounds/sprinkle-products.webp"
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-linear-to-b from-surface to-transparent" />
 
-        <div className="blog-hero-inner relative z-10 p-6 md:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="flex flex-col gap-3 max-w-2xl">
-            <h1 className="font-sans text-3xl md:text-5xl font-medium tracking-tight leading-tight text-white">
-              Blog &amp; Field Notes.
+          <div className="relative z-10">
+            <h1 className="font-sans text-7 leading-120 max-w-[95rem] font-normal">
+              <span className="text-white">Blog &amp; Field Notes.</span>
+              <span className="text-white/50">
+                {' '}How EledraLabs builds production AI systems, operates with clients, and compares
+                against traditional engineering firms.
+              </span>
             </h1>
-            <p className="font-sans text-sm md:text-base text-white/55 leading-relaxed">
-              How EledraLabs builds production AI systems, operates with clients, and compares
-              against traditional engineering firms.
-            </p>
           </div>
+        </div>
+      </div>
 
-          {/* Filter tabs */}
-          <div
-            className="flex flex-wrap gap-1 bg-[#141414]/90 p-1 border border-border w-fit"
-            role="group"
-            aria-label="Filter articles by category"
-          >
-            {categories.map((cat) => {
-              const active = activeCategory === cat
-              const activeClass =
-                cat === 'All'
-                  ? 'bg-white border border-white text-[#0E0D0C] font-medium'
-                  : categoryStyles[cat].tabActiveClass
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`font-favorit text-xs uppercase px-3 py-2 transition-colors duration-150 cursor-pointer ${
-                    active
-                      ? activeClass
-                      : 'border border-transparent text-white/50 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {cat}
-                </button>
-              )
-            })}
-          </div>
+      {/* Filter Bar — matches Products Platform Components bar */}
+      <div className="border-b border-border flex items-center justify-between flex-wrap gap-3 pb-3">
+        <h2 className="font-sans text-lg md:text-xl text-white font-medium tracking-[-0.02em]">
+          {activeCategory === 'All' ? 'All Field Notes' : activeCategory}
+        </h2>
+
+        <div
+          role="tablist"
+          aria-label="Filter articles by category"
+          className="flex flex-wrap gap-1 bg-[#141414] p-1 border border-border rounded-lg"
+        >
+          {categories.map((cat) => {
+            const active = activeCategory === cat
+            return (
+              <button
+                key={cat}
+                role="tab"
+                type="button"
+                aria-selected={active}
+                onClick={() => setActiveCategory(cat)}
+                className={`font-sans text-xs px-3 py-1.5 rounded-md transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  active
+                    ? 'bg-white text-[#0e0e0e] font-medium'
+                    : 'text-white/60 hover:text-white hover:bg-white/8'
+                }`}
+              >
+                {cat}
+              </button>
+            )
+          })}
         </div>
       </div>
 
@@ -209,7 +202,7 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {comparisons.map((post) => (
-                <PostCard key={post.slug} post={post} featured />
+                <PostCard key={post.slug} post={post} />
               ))}
             </div>
           </div>
@@ -234,22 +227,9 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
         </>
       ) : (
         <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-border pb-3">
-            <span className="font-favorit text-2xs text-white/45 uppercase tracking-widest">
-              {activeCategory}
-            </span>
-            <span className="font-favorit text-2xs text-white/30 uppercase">
-              {filteredPosts.length} {filteredPosts.length === 1 ? 'ARTICLE' : 'ARTICLES'}
-            </span>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {filteredPosts.map((post) => (
-              <PostCard
-                key={post.slug}
-                post={post}
-                featured={post.category === 'Comparisons'}
-              />
+              <PostCard key={post.slug} post={post} />
             ))}
           </div>
         </div>

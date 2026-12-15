@@ -217,6 +217,7 @@ section>div:first-child {
 }
 
 #solutions>div:first-child,
+#blog>div:first-child,
 #faq>div:first-child,
 #contact>div:first-child {
   padding: 2rem !important;
@@ -5033,14 +5034,6 @@ a.legal-link:hover {
 /* ============================================
    BLOG SECTION
    ============================================ */
-#blog > div:first-child {
-  padding: 0 !important;
-}
-
-#blog .blog-hero-inner {
-  padding: 2rem 2.25rem !important;
-}
-
 #blog .grid > div,
 #blog .grid > a,
 #blog-article .grid > div,
@@ -5054,12 +5047,6 @@ a.legal-link:hover {
 
 #blog-article .blog-toc-nav {
   padding: 1.25rem !important;
-}
-
-@media (max-width: 767px) {
-  #blog .blog-hero-inner {
-    padding: 1.5rem !important;
-  }
 }
 
 /* ============================================
