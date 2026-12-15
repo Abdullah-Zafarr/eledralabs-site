@@ -2516,7 +2516,7 @@ header.header-scrolled .header-inner {
 .pillar-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem;
 }
 

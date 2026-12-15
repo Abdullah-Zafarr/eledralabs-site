@@ -13,21 +13,18 @@ const pillars = [
     title: 'Intelligent Agents',
     blurb:
       'Conversational AI that talks to your customers in real time — voice on the phone, chat on the web.',
-    tagline: 'Voice · Chat · Realtime',
     href: '/products',
   },
   {
     title: 'Engineered Systems',
     blurb:
       'Web platforms and operational tooling built to last — typed, observable, fast at the edge.',
-    tagline: 'Web · API · Infra',
     href: '/products',
   },
   {
     title: 'Autonomous Workflows',
     blurb:
       'Background automation that runs the busywork. Triggered, branched, retried — no operator required.',
-    tagline: 'Triggers · Branches · Audit',
     href: '/products',
   },
 ]
@@ -342,7 +339,6 @@ function PillarCard({
     >
       <div className="pillar-card-inner">
         <div className="pillar-card-top">
-          <span className="pillar-tag">{pl.tagline}</span>
           <span className="pillar-index">0{i + 1}</span>
         </div>
         <h3 className="pillar-title">{pl.title}</h3>
