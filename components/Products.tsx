@@ -190,10 +190,12 @@ function ProductVisual({ id }: { id: ProductId }) {
             <path d="M0 38H14V24" stroke="currentColor" strokeWidth="1.5" />
           </svg>
 
-          <div className="flex-1 min-w-0 max-w-[195px] rounded-xl bg-[#141413] p-2.5 flex flex-col gap-2 text-white">
-            <div className="flex items-center justify-between">
-              <span className="h-1.5 w-14 rounded-full bg-white/85" />
-              <span className="w-4 h-4 rounded-full bg-[#D4F33B] text-[#111110] flex items-center justify-center">
+          <div className="flex-1 min-w-0 max-w-[215px] rounded-xl bg-[#141413] p-3 flex flex-col gap-2 text-white">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-white/50 leading-none">
+                Answer
+              </span>
+              <span className="w-4 h-4 rounded-full bg-[#D4F33B] text-[#111110] flex items-center justify-center shrink-0">
                 <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
                   <path
                     d="M3.5 8.5L6.5 11.5L12.5 4.5"
@@ -205,11 +207,18 @@ function ProductVisual({ id }: { id: ProductId }) {
                 </svg>
               </span>
             </div>
-            <span className="h-1.5 w-full rounded-full bg-white/30" />
-            <span className="h-1.5 w-4/5 rounded-full bg-white/30" />
-            <div className="pt-0.5 flex items-center">
-              <span className="px-2 py-0.5 rounded bg-white/12 font-mono text-[11px] text-white/80 leading-tight">
-                2 sources cited
+            <p className="font-sans text-xs font-medium leading-snug text-white/95">
+              Refund issued in 3–5 days.
+            </p>
+            <div className="pt-0.5 flex items-center gap-1.5">
+              <span className="px-1.5 py-0.5 rounded bg-white/12 font-mono text-[10px] text-white/80 leading-none">
+                [1]
+              </span>
+              <span className="px-1.5 py-0.5 rounded bg-white/12 font-mono text-[10px] text-white/80 leading-none">
+                [2]
+              </span>
+              <span className="font-mono text-[10px] text-white/50 leading-none">
+                2 sources
               </span>
             </div>
           </div>
