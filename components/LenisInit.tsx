@@ -1,8 +1,51 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import Script from 'next/script'
 
+function scrollWindowToTop() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const lenis = (window as any).lenis
+  if (lenis && typeof lenis.scrollTo === 'function') {
+    lenis.scrollTo(0, { immediate: true, force: true })
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+}
+
 export default function LenisInit() {
+  const pathname = usePathname()
+  const isFirstRender = useRef(true)
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+
+  useEffect(() => {
+    // Preserve initial anchor navigation on first load.
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+    if (window.location.hash) return
+
+    scrollWindowToTop()
+
+    // Re-sync after Next.js commits the new route layout and height.
+    const frameId = requestAnimationFrame(() => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const lenis = (window as any).lenis
+      if (lenis && typeof lenis.resize === 'function') {
+        lenis.resize()
+      }
+      scrollWindowToTop()
+    })
+
+    return () => cancelAnimationFrame(frameId)
+  }, [pathname])
+
   return (
     <Script
       src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"
