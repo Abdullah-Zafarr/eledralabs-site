@@ -201,6 +201,78 @@ function Pillars() {
   )
 }
 
+function PillarIcon({ index }: { index: number }) {
+  if (index === 0) {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (index === 1) {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3L4 7.5L12 12L20 7.5L12 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M4 12L12 16.5L20 12M4 16.5L12 21L20 16.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="6" cy="6" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="18" cy="6" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="12" cy="18" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8.5 6H15.5M7.5 8L10.8 15.8M16.5 8L13.2 15.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function PillarWatermark({ index }: { index: number }) {
+  if (index === 0) {
+    return (
+      <svg
+        viewBox="0 0 180 120"
+        fill="none"
+        aria-hidden="true"
+        className="pillar-watermark transition-transform duration-300 group-hover:scale-105"
+      >
+        <path d="M18 60v16M36 44v48M54 30v76M72 48v40M90 18v96M108 38v56M126 50v32M144 28v76M162 52v28" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (index === 1) {
+    return (
+      <svg
+        viewBox="0 0 180 140"
+        fill="none"
+        aria-hidden="true"
+        className="pillar-watermark transition-transform duration-300 group-hover:scale-105"
+      >
+        <rect x="26" y="18" width="128" height="32" rx="8" stroke="currentColor" strokeWidth="5" />
+        <rect x="26" y="60" width="128" height="32" rx="8" stroke="currentColor" strokeWidth="5" />
+        <rect x="26" y="102" width="128" height="32" rx="8" stroke="currentColor" strokeWidth="5" />
+        <circle cx="48" cy="34" r="5" fill="currentColor" />
+        <circle cx="48" cy="76" r="5" fill="currentColor" />
+        <circle cx="48" cy="118" r="5" fill="currentColor" />
+      </svg>
+    )
+  }
+  return (
+    <svg
+      viewBox="0 0 180 140"
+      fill="none"
+      aria-hidden="true"
+      className="pillar-watermark transition-transform duration-300 group-hover:scale-105"
+    >
+      <circle cx="34" cy="70" r="14" stroke="currentColor" strokeWidth="5" />
+      <circle cx="102" cy="32" r="14" stroke="currentColor" strokeWidth="5" />
+      <circle cx="102" cy="108" r="14" stroke="currentColor" strokeWidth="5" />
+      <circle cx="154" cy="70" r="14" stroke="currentColor" strokeWidth="5" />
+      <path d="M46 62L90 38M46 78L90 102M114 38L142 62M114 102L142 78" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 function PillarCard({
   pl,
   i,
@@ -214,12 +286,16 @@ function PillarCard({
       className={`pillar-card pillar-card-${i + 1} group`}
     >
       <div className="pillar-card-inner">
-        <div className="pillar-card-top">
+        <PillarWatermark index={i} />
+        <div className="pillar-card-top relative z-10">
+          <span className="pillar-icon-badge">
+            <PillarIcon index={i} />
+          </span>
           <span className="pillar-index">0{i + 1}</span>
         </div>
-        <h3 className="pillar-title">{pl.title}</h3>
-        <p className="pillar-blurb">{pl.blurb}</p>
-        <span className="pillar-cta">
+        <h3 className="pillar-title relative z-10">{pl.title}</h3>
+        <p className="pillar-blurb relative z-10">{pl.blurb}</p>
+        <span className="pillar-cta relative z-10">
           <span>Explore</span>
           <BentoArrowIcon className="pillar-cta-arrow" />
         </span>
