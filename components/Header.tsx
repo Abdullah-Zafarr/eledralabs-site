@@ -5,12 +5,25 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const navItems = [
-  { label: 'Solutions', href: '/solutions', index: '01' },
-  { label: 'Products', href: '/products', index: '02' },
-  { label: 'Blog', href: '/blog', index: '03' },
-  { label: 'Contact', href: '/contact', index: '04' },
-  { label: 'FAQ', href: '/faq', index: '05' },
+  { label: 'Solutions', href: '/solutions', index: '01', banner: '/backgrounds/sprinkle-solutions.webp' },
+  { label: 'Products', href: '/products', index: '02', banner: '/backgrounds/sprinkle-products.webp' },
+  { label: 'Blog', href: '/blog', index: '03', banner: '/backgrounds/sprinkle-products.webp' },
+  { label: 'Contact', href: '/contact', index: '04', banner: '/backgrounds/sprinkle-contact.webp' },
+  { label: 'FAQ', href: '/faq', index: '05', banner: '/backgrounds/sprinkle-faq.webp' },
 ]
+
+const preloadedBanners = new Map<string, HTMLImageElement>()
+
+function preloadBanner(src: string) {
+  if (typeof window === 'undefined' || preloadedBanners.has(src)) return
+  const img = new window.Image()
+  img.decoding = 'async'
+  img.src = src
+  if (typeof img.decode === 'function') {
+    img.decode().catch(() => {})
+  }
+  preloadedBanners.set(src, img)
+}
 
 export default function Header() {
   const pathname = usePathname()
@@ -27,6 +40,21 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const uniqueBanners = Array.from(new Set(navItems.map((item) => item.banner)))
+    const warmAll = () => uniqueBanners.forEach(preloadBanner)
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(warmAll, { timeout: 2000 })
+      return () => w.cancelIdleCallback?.(id)
+    }
+    const timer = window.setTimeout(warmAll, 800)
+    return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
@@ -85,6 +113,8 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
+                onPointerEnter={() => preloadBanner(item.banner)}
+                onFocus={() => preloadBanner(item.banner)}
                 className={`group flex h-9 w-36 min-[1400px]:w-40 items-center justify-between px-2.5 font-favorit text-xs text-white transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 ${
                   active
                     ? 'bg-white/15'
@@ -143,6 +173,8 @@ export default function Header() {
                 className="header-mobile-link"
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
+                onPointerEnter={() => preloadBanner(item.banner)}
+                onFocus={() => preloadBanner(item.banner)}
                 onClick={() => setMenuOpen(false)}
               >
                 <span>{item.label}</span>
