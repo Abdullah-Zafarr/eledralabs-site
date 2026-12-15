@@ -436,7 +436,9 @@ export default function Products() {
           <div className="pointer-events-none absolute inset-0 bg-surface mix-blend-screen" aria-hidden="true">
             <img
               alt=""
-              decoding="async"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="object-cover object-center absolute inset-0 w-full h-full"
               src="/backgrounds/sprinkle-products.webp"
             />
