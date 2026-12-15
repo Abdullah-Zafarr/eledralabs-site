@@ -227,52 +227,6 @@ function PillarIcon({ index }: { index: number }) {
   )
 }
 
-function PillarWatermark({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <svg
-        viewBox="0 0 180 120"
-        fill="none"
-        aria-hidden="true"
-        className="pillar-watermark transition-transform duration-300 group-hover:scale-105"
-      >
-        <path d="M18 60v16M36 44v48M54 30v76M72 48v40M90 18v96M108 38v56M126 50v32M144 28v76M162 52v28" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-      </svg>
-    )
-  }
-  if (index === 1) {
-    return (
-      <svg
-        viewBox="0 0 180 140"
-        fill="none"
-        aria-hidden="true"
-        className="pillar-watermark transition-transform duration-300 group-hover:scale-105"
-      >
-        <rect x="26" y="18" width="128" height="32" rx="8" stroke="currentColor" strokeWidth="5" />
-        <rect x="26" y="60" width="128" height="32" rx="8" stroke="currentColor" strokeWidth="5" />
-        <rect x="26" y="102" width="128" height="32" rx="8" stroke="currentColor" strokeWidth="5" />
-        <circle cx="48" cy="34" r="5" fill="currentColor" />
-        <circle cx="48" cy="76" r="5" fill="currentColor" />
-        <circle cx="48" cy="118" r="5" fill="currentColor" />
-      </svg>
-    )
-  }
-  return (
-    <svg
-      viewBox="0 0 180 140"
-      fill="none"
-      aria-hidden="true"
-      className="pillar-watermark transition-transform duration-300 group-hover:scale-105"
-    >
-      <circle cx="34" cy="70" r="14" stroke="currentColor" strokeWidth="5" />
-      <circle cx="102" cy="32" r="14" stroke="currentColor" strokeWidth="5" />
-      <circle cx="102" cy="108" r="14" stroke="currentColor" strokeWidth="5" />
-      <circle cx="154" cy="70" r="14" stroke="currentColor" strokeWidth="5" />
-      <path d="M46 62L90 38M46 78L90 102M114 38L142 62M114 102L142 78" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 function PillarCard({
   pl,
   i,
@@ -286,7 +240,6 @@ function PillarCard({
       className={`pillar-card pillar-card-${i + 1} group`}
     >
       <div className="pillar-card-inner">
-        <PillarWatermark index={i} />
         <div className="pillar-card-top relative z-10">
           <span className="pillar-icon-badge">
             <PillarIcon index={i} />
