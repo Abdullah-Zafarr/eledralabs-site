@@ -809,6 +809,188 @@ function AtmosphericCTA() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Component: Scoping Plans                                           */
+/* ------------------------------------------------------------------ */
+
+const scopingPlans = [
+  {
+    name: 'Starter',
+    volume: '2,000',
+    unit: '/mo interactions',
+    tagline: 'Single product, single workflow',
+    badge: null as string | null,
+    points: [
+      'One core product (voice, chat, or workflow)',
+      'Up to 2,000 monthly interactions',
+      'Standard integrations & email support',
+      'Shared multi-tenant infrastructure',
+    ],
+    cta: { label: 'Start small', href: '/contact' },
+    plate: {
+      bg: '#161616',
+      border: '1px solid #262626',
+      ink: '#FFFFFF',
+      muted: 'rgba(255, 255, 255, 0.56)',
+      listInk: 'rgba(255, 255, 255, 0.82)',
+      divider: 'rgba(255, 255, 255, 0.08)',
+      ctaBg: '#242424',
+      ctaHoverBg: '#2F2F2F',
+      ctaInk: '#FFFFFF',
+      ctaBorder: '1px solid rgba(255, 255, 255, 0.08)',
+    },
+  },
+  {
+    name: 'Growth',
+    volume: '25,000',
+    unit: '/mo interactions',
+    tagline: 'Multi-product, full stack',
+    badge: 'Most picked',
+    points: [
+      'Any 3 core products bundled',
+      'Up to 25,000 monthly interactions',
+      'Priority Slack channel + SLA',
+      'Custom integrations included',
+    ],
+    cta: { label: 'Talk to sales', href: '/contact' },
+    plate: {
+      bg: '#EBE8DF',
+      border: '1px solid transparent',
+      ink: '#111110',
+      muted: 'rgba(17, 17, 16, 0.62)',
+      listInk: 'rgba(17, 17, 16, 0.86)',
+      divider: 'rgba(17, 17, 16, 0.12)',
+      ctaBg: '#111110',
+      ctaHoverBg: '#232321',
+      ctaInk: '#FFFFFF',
+      ctaBorder: '1px solid transparent',
+    },
+  },
+]
+
+function ScopingPlans() {
+  return (
+    <section id="scoping-plans" className="showcase-section showcase-plans scroll-mt-24">
+      <div className="scoping-plans-section">
+        <div className="scoping-plans-header">
+          <div className="scoping-plans-heading">
+            <span className="font-sans text-sm text-white/50">Scoping Plans</span>
+            <h2
+              className="font-sans font-semibold text-white tracking-[-0.03em] leading-[1.1]"
+              style={{ fontSize: 'clamp(1.85rem, 3.1vw, 2.75rem)' }}
+            >
+              Volume- and Footprint-based.
+            </h2>
+          </div>
+
+          <p className="font-sans text-sm text-white/55 leading-[1.55] max-w-[32ch] md:text-right">
+            Every production build starts with a technical scoping blueprint.
+          </p>
+        </div>
+
+        <div className="scoping-plans-grid">
+          {scopingPlans.map((p) => (
+            <div
+              key={p.name}
+              className="scoping-plan-card"
+              style={{
+                backgroundColor: p.plate.bg,
+                border: p.plate.border,
+                color: p.plate.ink,
+              }}
+            >
+              <div className="scoping-plan-top">
+                <div className="scoping-plan-title-row">
+                  <h3
+                    className="font-sans text-[1.25rem] font-medium tracking-[-0.02em] leading-none"
+                    style={{ color: p.plate.ink }}
+                  >
+                    {p.name}
+                  </h3>
+
+                  {p.badge && (
+                    <span className="inline-flex items-center rounded-full bg-[#111110] px-3 py-1 font-sans text-xs font-medium text-[#EBE8DF] leading-none">
+                      {p.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div className="scoping-plan-metric">
+                  <span
+                    className="font-sans font-semibold tabular-nums tracking-[-0.03em] leading-none"
+                    style={{ fontSize: 'clamp(2rem, 2.6vw, 2.45rem)', color: p.plate.ink }}
+                  >
+                    {p.volume}
+                  </span>
+                  <span
+                    className="font-sans text-[0.8125rem] leading-tight"
+                    style={{ color: p.plate.muted }}
+                  >
+                    {p.unit}
+                  </span>
+                </div>
+
+                <p className="font-sans text-sm leading-snug" style={{ color: p.plate.muted }}>
+                  {p.tagline}
+                </p>
+              </div>
+
+              <div className="scoping-plan-divider" style={{ backgroundColor: p.plate.divider }} />
+
+              <ul className="scoping-plan-list">
+                {p.points.map((pt) => (
+                  <li
+                    key={pt}
+                    className="scoping-plan-item font-sans text-[0.9rem] leading-[1.45]"
+                    style={{ color: p.plate.listInk }}
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="shrink-0 mt-[3px]"
+                      style={{ color: p.plate.ink }}
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3.25 8.5L6.25 11.5L12.75 4.75"
+                        stroke="currentColor"
+                        strokeWidth="1.65"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="scoping-plan-footer">
+                <Link
+                  href={p.cta.href}
+                  className="scoping-plan-cta"
+                  style={
+                    {
+                      backgroundColor: p.plate.ctaBg,
+                      color: p.plate.ctaInk,
+                      border: p.plate.ctaBorder,
+                      ['--cta-hover-bg' as string]: p.plate.ctaHoverBg,
+                    }
+                  }
+                >
+                  <span>{p.cta.label}</span>
+                  <BentoArrowIcon />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Root                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -820,6 +1002,7 @@ export default function HomeShowcase() {
       <Pillars />
       <ScrollStory />
       <BentoSplit />
+      <ScopingPlans />
       <AtmosphericCTA />
     </>
   )
