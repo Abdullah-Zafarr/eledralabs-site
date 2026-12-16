@@ -12,12 +12,12 @@ import './responsive.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://eledralabs.com'),
-  title: 'EledraLabs',
+  title: 'EledraLabs — AI Voice Agents, Chatbots & Workflow Automation',
   description:
-    'Architectural automation. We build precision-engineered Web and AI workflows that reduce operational drag and automate critical systems.',
+    'Answer every call, qualify every lead, and cut 18+ hours of weekly busywork without hiring. Done-for-you AI voice agents, custom chatbots, and automation—live in 2 to 3 weeks.',
   openGraph: {
-    title: 'EledraLabs',
-    description: 'AI Automation & Software Solutions',
+    title: 'EledraLabs — Scale Output Without Adding Payroll',
+    description: 'Done-for-you AI voice agents, custom chatbots, and workflow automation live in 2–3 weeks.',
     url: 'https://eledralabs.com',
     siteName: 'EledraLabs',
     images: [
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
         url: 'https://eledralabs.com/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'EledraLabs - AI Automation & Software Solutions',
+        alt: 'EledraLabs - AI Voice Agents, Chatbots & Workflow Automation',
       },
     ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EledraLabs',
-    description: 'AI Automation & Software Solutions',
+    title: 'EledraLabs — Scale Output Without Adding Payroll',
+    description: 'Done-for-you AI voice agents, custom chatbots, and workflow automation live in 2–3 weeks.',
     images: ['https://eledralabs.com/og-image.png'],
   },
   icons: {
