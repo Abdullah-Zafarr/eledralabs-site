@@ -97,10 +97,9 @@ export default function Contact() {
           </div>
           <div className="pointer-events-none absolute inset-x-0 top-0 h-87.5 bg-linear-to-b from-surface to-transparent" />
           <p className="relative z-10 font-sans text-7 leading-120">
-            <span className="text-white">Contact Us.</span>
+            <span className="text-white">Book Your Free Audit.</span>
             <span className="text-white/50">
-              {' '}Connect with Eledra Labs&apos; systems automation experts to custom-engineer your AI
-              stacks.
+              {' '}Tell us where your team loses time or misses leads. Reply within 24 hours—zero pitch deck, zero obligation.
             </span>
           </p>
         </div>
@@ -129,9 +128,9 @@ export default function Contact() {
                 <path d="M5 13L9 17L19 7" stroke="white" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" />
               </svg>
             </div>
-            <h3 className="text-white text-xl font-sans font-medium">Message Sent</h3>
+            <h3 className="text-white text-xl font-sans font-medium">Audit Request Received</h3>
             <p className="text-white/50 text-sm max-w-xs leading-relaxed">
-              Thank you! The Eledra Labs team will contact you shortly.
+              We&apos;ll reply within 24 hours with times for your free 30-minute workflow audit.
             </p>
             <button
               onClick={reset}
@@ -216,7 +215,7 @@ export default function Contact() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
               <div className="flex flex-col gap-1">
                 <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  Area of Interest
+                  What Do You Want To Automate First?
                 </label>
                 <select
                   required
@@ -225,18 +224,18 @@ export default function Contact() {
                   onChange={set('interest')}
                   className="contact-select bg-black/40 border border-white/10 rounded-none px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 transition-colors appearance-none cursor-pointer w-full"
                 >
-                  <option value="" disabled hidden>Select project type...</option>
-                  <option value="AI Workflow Automation">AI Workflow Automation</option>
-                  <option value="Conversational Voice Agents">Conversational Voice Agents</option>
-                  <option value="Custom LLM Chatbots">Custom LLM Chatbots</option>
-                  <option value="GPU Compute Orchestration">GPU Compute Orchestration</option>
-                  <option value="Reinforcement Learning Stack">Reinforcement Learning Stack</option>
-                  <option value="Other Custom Architectures">Other Custom Architectures</option>
+                  <option value="" disabled hidden>Select primary system...</option>
+                  <option value="AI Voice Agent (24/7 Calls & Booking)">AI Voice Agent (24/7 Calls &amp; Booking)</option>
+                  <option value="Custom LLM Chatbot (Support & FAQs)">Custom LLM Chatbot (Support &amp; FAQs)</option>
+                  <option value="Workflow & CRM Automation">Workflow &amp; CRM Automation</option>
+                  <option value="IT Service Automation (Tier-1 Desk)">IT Service Automation (Tier-1 Desk)</option>
+                  <option value="High-Converting Web Platform">High-Converting Web Platform</option>
+                  <option value="Full Automation Stack (Multi-System)">Full Automation Stack (Multi-System)</option>
                 </select>
               </div>
               <div className="flex flex-col gap-1">
                 <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  Estimated Budget Range
+                  Target Tier
                 </label>
                 <select
                   required
@@ -245,12 +244,12 @@ export default function Contact() {
                   onChange={set('budget')}
                   className="contact-select bg-black/40 border border-white/10 rounded-none px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 transition-colors appearance-none cursor-pointer w-full"
                 >
-                  <option value="" disabled hidden>Select budget range...</option>
-                  <option value="Exploratory / Not Sure">Exploratory / Not Sure</option>
-                  <option value="Under $10,000 / month">Under $10,000 / month</option>
-                  <option value="$10,000 - $30,000 / month">$10,000 – $30,000 / month</option>
-                  <option value="$30,000 - $100,000 / month">$30,000 – $100,000 / month</option>
-                  <option value="$100,000+ / month (Enterprise)">$100,000+ / month (Enterprise)</option>
+                  <option value="" disabled hidden>Select scope tier...</option>
+                  <option value="Not Sure — Help Me Scope It">Not Sure — Help Me Scope It</option>
+                  <option value="Starter (1 Core System)">Starter (1 Core System)</option>
+                  <option value="Growth (Up to 3 Connected Systems)">Growth (Up to 3 Connected Systems)</option>
+                  <option value="Enterprise (Unlimited / Private VPC)">Enterprise (Unlimited / Private VPC)</option>
+                  <option value="Custom Project Scope">Custom Project Scope</option>
                 </select>
               </div>
             </div>
@@ -258,11 +257,11 @@ export default function Contact() {
             {/* Row 4: Message textarea */}
             <div className="flex flex-col gap-1">
               <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                Detailed Project Scope &amp; Custom Requirements
+                Where Are You Losing Time Or Leads Right Now?
               </label>
               <textarea
                 name="message"
-                placeholder="Tell us about your systems automation goals, custom integration pipelines, or specific compute needs..."
+                placeholder="Example: We miss 15+ after-hours calls a week and spend 2 hours a day copying leads into HubSpot..."
                 rows={4}
                 value={fields.message}
                 onChange={set('message')}
@@ -302,7 +301,7 @@ export default function Contact() {
                 </>
               ) : (
                 <>
-                  {status === 'error' ? 'Try Again' : 'Submit Message'}
+                  {status === 'error' ? 'Try Again' : 'Request My Free Audit'}
                   <div className="w-3 h-3 overflow-hidden relative ml-1">
                     <div className="flex -translate-x-full transition-transform duration-300 ease-in-out group-hover:translate-x-0">
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="w-3 h-3 shrink-0">

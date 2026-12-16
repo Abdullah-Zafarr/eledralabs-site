@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import Contact from '@/components/Contact'
 
 export const metadata: Metadata = {
-  title: 'Contact — EledraLabs',
+  title: 'Book a Free Audit — EledraLabs',
   description:
-    'Get in touch with the Eledra Labs team. Tell us about your automation goals and we\'ll build a precision-engineered solution for your stack.',
+    'Book a free 30-minute workflow audit with EledraLabs. Get a reply within 24 hours and leave with your bottleneck map, ROI math, and fixed-scope build plan.',
   alternates: {
     canonical: '/contact',
   },
