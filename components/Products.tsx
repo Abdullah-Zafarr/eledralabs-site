@@ -238,66 +238,29 @@ function ProductVisual({ id }: { id: ProductId }) {
 
   return (
     <div className="product-visual-stage" aria-hidden="true">
-      <div className="flex flex-col gap-1.5 w-full max-w-[320px]">
-        <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/10 border border-white/12">
-          <div className="flex items-center gap-2">
-            <span className="w-4 h-4 rounded bg-[#D4F33B] text-[#1D4230] flex items-center justify-center shrink-0">
-              <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="font-sans text-xs font-medium text-[#F4F7F5]/90">
-              Ticket triage &amp; routing
-            </span>
-          </div>
-          <span className="font-mono text-[11px] tabular-nums text-[#F4F7F5]/60">0.4s</span>
-        </div>
+      <div className="w-full max-w-[340px] rounded-xl bg-[#143022] border border-[#F4F7F5]/14 p-1.5 flex items-center justify-between gap-1.5">
+        <span className="px-2.5 py-1.5 rounded-lg bg-[#1D4230] font-mono text-[11px] tabular-nums text-[#F4F7F5]/85 leading-none whitespace-nowrap">
+          14 muted
+        </span>
 
-        <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/10 border border-white/12 sm:translate-x-3">
-          <div className="flex items-center gap-2">
-            <span className="w-4 h-4 rounded bg-[#D4F33B] text-[#1D4230] flex items-center justify-center shrink-0">
-              <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="font-sans text-xs font-medium text-[#F4F7F5]/90">
-              Duplicate alerts suppressed
-            </span>
-          </div>
-          <span className="font-mono text-[11px] tabular-nums text-[#F4F7F5]/60">14 muted</span>
-        </div>
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" className="text-[#F4F7F5]/40 shrink-0">
+          <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
 
-        <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#F4F7F5] text-[#1D4230] sm:translate-x-1.5">
-          <div className="flex items-center gap-2">
-            <span className="w-4 h-4 rounded bg-[#1D4230] text-[#D4F33B] flex items-center justify-center shrink-0">
-              <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="font-sans text-xs font-medium">Runbook executed</span>
-          </div>
-          <span className="font-mono text-[11px] font-medium tabular-nums text-[#1D4230]/75">
-            0 paged
-          </span>
-        </div>
+        <span className="px-2.5 py-1.5 rounded-lg bg-[#1D4230] font-mono text-[11px] tabular-nums text-[#F4F7F5]/85 leading-none whitespace-nowrap">
+          0.4s triage
+        </span>
+
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" className="text-[#F4F7F5]/40 shrink-0">
+          <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+
+        <span className="px-2.5 py-1.5 rounded-lg bg-[#D4F33B] text-[#1D4230] font-mono text-[11px] font-medium tabular-nums leading-none flex items-center gap-1 whitespace-nowrap">
+          <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          0 paged
+        </span>
       </div>
     </div>
   )
