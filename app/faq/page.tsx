@@ -5,7 +5,7 @@ import { faqItems } from '@/data/faq'
 export const metadata: Metadata = {
   title: 'FAQ — EledraLabs',
   description:
-    'Frequently asked questions about Eledra Labs\' AI automation, voice agents, LLM chatbots, and IT service automation platforms.',
+    'Straight answers on EledraLabs launch timelines, data security, HIPAA compliance, fixed-scope pricing, and 90-day post-launch warranty.',
   alternates: {
     canonical: '/faq',
   },

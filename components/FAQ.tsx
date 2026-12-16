@@ -62,8 +62,7 @@ export default function FAQ() {
           <p className="relative z-10 font-sans text-7 leading-120">
             <span className="text-white">FAQ.</span>
             <span className="text-white/50">
-              {' '}Find answers to common questions about our intelligence platforms and systems
-              architecture.
+              {' '}Straight answers on speed to launch, data security, pricing, and what happens after we go live.
             </span>
           </p>
         </div>
@@ -83,10 +82,10 @@ export default function FAQ() {
         <div className="max-w-200 mx-auto w-full flex flex-col gap-6">
           <div className="flex flex-col gap-2 mb-6">
             <span className="inline-flex w-fit text-2xs text-white/40 uppercase font-favorit tracking-widest leading-none bg-white/5 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
-              04 / Intelligence
+              Straight Answers
             </span>
             <h3 className="text-2xl md:text-3xl text-white font-favorit uppercase tracking-wider leading-none mt-2">
-              Frequently Asked Questions
+              Questions Before You Book
             </h3>
           </div>
 
