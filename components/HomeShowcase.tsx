@@ -10,21 +10,21 @@ import MarqueeStrip from './MarqueeStrip'
 
 const pillars = [
   {
-    title: 'Intelligent Agents',
+    title: '24/7 Voice & Chat Agents',
     blurb:
-      'Conversational AI that talks to your customers in real time — voice on the phone, chat on the web.',
+      'Answer every phone call and web inquiry in under 1.2 seconds—qualify leads and book appointments while your team sleeps.',
     href: '/products',
   },
   {
-    title: 'Engineered Systems',
+    title: 'Done-For-You Workflows',
     blurb:
-      'Web platforms and operational tooling built to last — typed, observable, fast at the edge.',
+      'Kill manual CRM entry, follow-up chasing, and copy-paste ops. Runs 24/7 with automatic retries and zero babysitting.',
     href: '/products',
   },
   {
-    title: 'Autonomous Workflows',
+    title: 'Fast Web & IT Systems',
     blurb:
-      'Background automation that runs the busywork. Triggered, branched, retried — no operator required.',
+      'Websites built to convert traffic and IT automation that clears Tier-1 tickets before your engineers ever get paged.',
     href: '/products',
   },
 ]
@@ -184,9 +184,9 @@ function Pillars() {
             What we build
           </p>
           <p className="section-headline">
-            <span className="section-headline-strong">How we build.</span>
+            <span className="section-headline-strong">Three systems. One goal:</span>
             <span className="section-headline-soft">
-              {' '}Every engagement sits on one of these foundations.
+              {' '}more revenue without adding payroll.
             </span>
           </p>
         </div>
@@ -393,11 +393,11 @@ function ScrollStory() {
       <div className="showcase-section-head showcase-section-head-rich">
         <div className="flex flex-col gap-2">
           <p className="section-kicker">
-            Interactive Showcase
+            How We Deliver
           </p>
           <p className="section-headline">
-            <span className="section-headline-strong">3D Operations Engine.</span>
-            <span className="section-headline-soft"> Drag the cuboid freely to inspect the system core.</span>
+            <span className="section-headline-strong">Audit to live in 2–3 weeks.</span>
+            <span className="section-headline-soft"> Drag the cube to inspect all four phases.</span>
           </p>
         </div>
       </div>
@@ -407,16 +407,16 @@ function ScrollStory() {
         <div className="cuboid-hologram-grid" aria-hidden="true" />
 
         <div className="cuboid-context-panel" aria-label="Operations engine context">
-          <span className="cuboid-context-kicker">Operations Engine</span>
+          <span className="cuboid-context-kicker">4-Phase Delivery</span>
           <p>
-            A six-sided model of how Eledra maps, designs, deploys, and scales automated systems.
+            No 40-slide pitch decks. No 6-month retainers. Fixed milestones from first audit to live ROI.
           </p>
         </div>
 
         <div className="cuboid-context-panel cuboid-context-panel-right" aria-label="Cube interaction context">
-          <span className="cuboid-context-kicker">Live System Model</span>
+          <span className="cuboid-context-kicker">Built For Production</span>
           <p>
-            Drag to inspect the six linked faces while the engine drifts in idle motion.
+            Drag to inspect every phase—each build ships with instant rollback switches and a 90-day warranty.
           </p>
         </div>
 
@@ -444,23 +444,23 @@ function ScrollStory() {
                     <span className="cube-phase-badge">01 / AUDIT</span>
                   </div>
                   <div className="cube-card-body">
-                    <h3 className="cube-card-title">Consult</h3>
+                    <h3 className="cube-card-title">Audit</h3>
                     <p className="cube-card-desc">
-                      Find where slow follow-ups drain revenue.
+                      Pinpoint where slow replies and manual work leak cash.
                     </p>
                     <div className="cube-stats-row">
                       <div className="cube-stat">
                         <span className="cube-stat-num">30m</span>
-                        <span className="cube-stat-label">Audit</span>
+                        <span className="cube-stat-label">Free Call</span>
                       </div>
                       <div className="cube-stat">
                         <span className="cube-stat-num">18h/wk</span>
-                        <span className="cube-stat-label">Saved</span>
+                        <span className="cube-stat-label">Reclaimed</span>
                       </div>
                     </div>
                   </div>
                   <div className="cube-card-footer">
-                    <div className="cube-metric-pill">30 MIN SESSION</div>
+                    <div className="cube-metric-pill">FREE 30-MIN AUDIT</div>
                   </div>
                 </div>
               </div>
@@ -472,23 +472,23 @@ function ScrollStory() {
                     <span className="cube-phase-badge">02 / BLUEPRINT</span>
                   </div>
                   <div className="cube-card-body">
-                    <h3 className="cube-card-title">Design</h3>
+                    <h3 className="cube-card-title">Blueprint</h3>
                     <p className="cube-card-desc">
-                      Map channels, logic flows, and APIs.
+                      Lock your workflow map, tools, and ROI targets.
                     </p>
                     <div className="cube-stats-row">
                       <div className="cube-stat">
-                        <span className="cube-stat-num">&lt;200ms</span>
-                        <span className="cube-stat-label">Routing</span>
+                        <span className="cube-stat-num">&lt;1.2s</span>
+                        <span className="cube-stat-label">Reply Target</span>
                       </div>
                       <div className="cube-stat">
-                        <span className="cube-stat-num">1</span>
-                        <span className="cube-stat-label">Blueprint</span>
+                        <span className="cube-stat-num">Fixed</span>
+                        <span className="cube-stat-label">Scope</span>
                       </div>
                     </div>
                   </div>
                   <div className="cube-card-footer">
-                    <div className="cube-metric-pill">SYSTEM SPEC</div>
+                    <div className="cube-metric-pill">FIXED MILESTONES</div>
                   </div>
                 </div>
               </div>
@@ -497,17 +497,17 @@ function ScrollStory() {
               <div className="cube-face face-back">
                 <div className="cube-face-content cube-face-content-back">
                   <div className="cube-card-header">
-                    <span className="cube-phase-badge">03 / CUTOVER</span>
+                    <span className="cube-phase-badge">03 / LAUNCH</span>
                   </div>
                   <div className="cube-card-body">
-                    <h3 className="cube-card-title">Deploy</h3>
+                    <h3 className="cube-card-title">Launch</h3>
                     <p className="cube-card-desc">
-                      Controlled launch with rollback armed.
+                      Go live in 2–3 weeks with rollback armed.
                     </p>
                     <div className="cube-stats-row">
                       <div className="cube-stat">
-                        <span className="cube-stat-num">99.99%</span>
-                        <span className="cube-stat-label">Uptime</span>
+                        <span className="cube-stat-num">2–3wk</span>
+                        <span className="cube-stat-label">To Live</span>
                       </div>
                       <div className="cube-stat">
                         <span className="cube-stat-num">0s</span>
@@ -516,7 +516,7 @@ function ScrollStory() {
                     </div>
                   </div>
                   <div className="cube-card-footer">
-                    <div className="cube-metric-pill">ROLLBACK ARMED</div>
+                    <div className="cube-metric-pill">90-DAY WARRANTY</div>
                   </div>
                 </div>
               </div>
@@ -525,26 +525,26 @@ function ScrollStory() {
               <div className="cube-face face-left">
                 <div className="cube-face-content cube-face-content-left">
                   <div className="cube-card-header">
-                    <span className="cube-phase-badge">04 / CAPACITY</span>
+                    <span className="cube-phase-badge">04 / SCALE</span>
                   </div>
                   <div className="cube-card-body">
                     <h3 className="cube-card-title">Scale</h3>
                     <p className="cube-card-desc">
-                      Grow volume without growing payroll.
+                      Handle 10× volume without growing payroll.
                     </p>
                     <div className="cube-stats-row">
                       <div className="cube-stat">
                         <span className="cube-stat-num">1,200+</span>
-                        <span className="cube-stat-label">Streams</span>
+                        <span className="cube-stat-label">Parallel</span>
                       </div>
                       <div className="cube-stat">
                         <span className="cube-stat-num">91.2%</span>
-                        <span className="cube-stat-label">Automated</span>
+                        <span className="cube-stat-label">Resolved</span>
                       </div>
                     </div>
                   </div>
                   <div className="cube-card-footer">
-                    <div className="cube-metric-pill">10X CAPACITY</div>
+                    <div className="cube-metric-pill">ZERO NEW HIRES</div>
                   </div>
                 </div>
               </div>
@@ -553,22 +553,22 @@ function ScrollStory() {
               <div className="cube-face face-top">
                 <div className="cube-face-content cube-face-content-top">
                   <div className="cube-card-header">
-                    <span className="cube-phase-badge">CORE DIAGNOSTIC</span>
+                    <span className="cube-phase-badge">LIVE METRICS</span>
                   </div>
                   <div className="cube-card-body flex flex-col justify-between h-full pt-2">
-                    <h3 className="cube-card-title cube-card-title-accent">Core Active</h3>
+                    <h3 className="cube-card-title cube-card-title-accent">Proven Stack</h3>
                     <div className="cube-diagnostic-panel font-favorit">
                       <div className="flex justify-between border-b border-white/5 py-1">
-                        <span>LATENCY:</span>
-                        <span className="text-cyan-bright">42ms</span>
+                        <span>VOICE SPEED:</span>
+                        <span className="text-cyan-bright">&lt;1.2s</span>
                       </div>
                       <div className="flex justify-between border-b border-white/5 py-1">
-                        <span>UPTIME:</span>
-                        <span className="cube-metric-accent">99.997%</span>
+                        <span>SUCCESS RATE:</span>
+                        <span className="cube-metric-accent">99.3%</span>
                       </div>
                       <div className="flex justify-between py-1">
-                        <span>PIPELINES:</span>
-                        <span className="text-white">84 active</span>
+                        <span>WARRANTY:</span>
+                        <span className="text-white">90 days</span>
                       </div>
                     </div>
                     <div className="cube-wireframe-grid" />
@@ -580,17 +580,17 @@ function ScrollStory() {
               <div className="cube-face face-bottom">
                 <div className="cube-face-content cube-face-content-bottom">
                   <div className="cube-card-header">
-                    <span className="cube-phase-badge">ELEDRA PIPELINE</span>
+                    <span className="cube-phase-badge">START FREE</span>
                   </div>
                   <div className="cube-card-body flex flex-col justify-between h-full pt-2">
                     <div>
-                      <h3 className="cube-card-title cube-card-title-warm">Auto Launch</h3>
+                      <h3 className="cube-card-title cube-card-title-warm">Free Audit</h3>
                       <p className="cube-card-desc">
-                        Book a call to launch your automation pipeline.
+                        Get your bottleneck map and ROI math in 30 minutes.
                       </p>
                     </div>
                     <Link href="/contact" className="cube-cta-button font-favorit group mt-2">
-                      <span>&gt; CONNECT_NOW</span>
+                      <span>&gt; BOOK_AUDIT</span>
                       <span className="group-hover:translate-x-1 transition-transform inline-block ml-1">→</span>
                     </Link>
                   </div>
@@ -609,18 +609,18 @@ function ScrollStory() {
 /* ------------------------------------------------------------------ */
 
 const bentoSectors = [
-  { name: 'Healthcare', meta: 'HIPAA · Intake', href: '/solutions#solutions-healthcare' },
-  { name: 'Real Estate', meta: 'Lead Routing', href: '/solutions#solutions-real-estate' },
-  { name: 'Local Trades', meta: 'Dispatch Ops', href: '/solutions#solutions-local-business' },
-  { name: 'E-commerce', meta: 'Order Support', href: '/solutions#solutions-ecommerce' },
-  { name: 'Hospitality', meta: 'Concierge AI', href: '/solutions#solutions-hospitality' },
+  { name: 'Healthcare', meta: '300+ Calls/Day · HIPAA', href: '/solutions#solutions-healthcare' },
+  { name: 'Real Estate', meta: '3× Faster Lead Speed', href: '/solutions#solutions-real-estate' },
+  { name: 'Local Trades', meta: '0 Missed Calls 24/7', href: '/solutions#solutions-local-business' },
+  { name: 'E-commerce', meta: '62% Fewer Tickets', href: '/solutions#solutions-ecommerce' },
+  { name: 'Hospitality', meta: '100% Booking Pickup', href: '/solutions#solutions-hospitality' },
 ]
 
 const bentoPlatformModules = [
-  { name: 'Voice Agents', tag: 'SUB-SECOND' },
-  { name: 'LLM Chatbots', tag: 'RAG + CRM' },
-  { name: 'Workflow Automation', tag: 'AUDITED' },
-  { name: 'IT Service Automation', tag: '24/7 SLA' },
+  { name: 'AI Voice Agents', tag: '<1.2S REPLY' },
+  { name: 'Custom LLM Chatbots', tag: '91.2% RESOLVED' },
+  { name: 'Workflow Automation', tag: '99.3% SUCCESS' },
+  { name: 'IT Service Automation', tag: '62% FASTER MTTR' },
 ]
 
 function BentoArrowIcon({ className }: { className?: string }) {
@@ -673,14 +673,14 @@ function BentoSplit() {
         <article className="bento-card bento-card-solutions">
           <div className="bento-card-body">
             <div className="bento-card-header">
-              <span className="bento-meta bento-meta-forest">05 SECTORS</span>
+              <span className="bento-meta bento-meta-forest">05 INDUSTRIES</span>
             </div>
 
             <div className="bento-card-intro">
-              <h3 className="bento-card-title">Built for your sector.</h3>
+              <h3 className="bento-card-title">Built for how you make money.</h3>
               <p className="bento-card-desc">
-                Sector-tuned workflows with compliance, integrations, and metrics that map to how
-                each industry actually operates.
+                Industry-specific voice, chat, and workflow builds tuned to your tools, compliance
+                rules, and margins—never generic templates.
               </p>
             </div>
 
@@ -699,7 +699,7 @@ function BentoSplit() {
 
           <div className="bento-card-footer">
             <Link href="/solutions" className="bento-cta bento-cta-light">
-              <span>See solutions</span>
+              <span>See industry results</span>
               <BentoArrowIcon className="bento-cta-arrow" />
             </Link>
           </div>
@@ -709,14 +709,14 @@ function BentoSplit() {
         <article className="bento-card bento-card-products">
           <div className="bento-card-body">
             <div className="bento-card-header">
-              <span className="bento-meta bento-meta-ink">CORE STACK</span>
+              <span className="bento-meta bento-meta-ink">4 CORE SYSTEMS</span>
             </div>
 
             <div className="bento-card-intro">
-              <h3 className="bento-card-title">AI-native automation.</h3>
+              <h3 className="bento-card-title">Systems that pay for themselves.</h3>
               <p className="bento-card-desc">
-                A typed API, observable infrastructure, and integrations to the tools your team
-                already ships in.
+                We plug straight into your CRM, calendar, and helpdesk. Fixed deliverables—live in
+                weeks, not quarters.
               </p>
             </div>
 
@@ -735,7 +735,7 @@ function BentoSplit() {
 
           <div className="bento-card-footer">
             <Link href="/products" className="bento-cta bento-cta-dark">
-              <span>See products</span>
+              <span>Explore the stack</span>
               <BentoArrowIcon className="bento-cta-arrow" />
             </Link>
           </div>
@@ -750,9 +750,9 @@ function BentoSplit() {
 /* ------------------------------------------------------------------ */
 
 const consultationSpecs = [
-  { label: 'Session length', value: '30 MIN LIVE AUDIT', highlight: false },
-  { label: 'Deliverable', value: 'WORKFLOW MAP + ROI', highlight: false },
-  { label: 'Response time', value: 'UNDER 24 HRS', highlight: true },
+  { label: 'Audit call', value: '30 MIN · $0', highlight: false },
+  { label: 'What you keep', value: 'BOTTLENECK MAP + ROI', highlight: false },
+  { label: 'Reply time', value: 'UNDER 24 HOURS', highlight: true },
 ]
 
 function AtmosphericCTA() {
@@ -763,22 +763,22 @@ function AtmosphericCTA() {
           <div className="atmos-grid-texture" aria-hidden="true" />
 
           <div className="atmos-card-header">
-            <span className="bento-pill atmos-pill">Consultation</span>
-            <span className="bento-meta atmos-meta">NO COMMITMENT REQUIRED</span>
+            <span className="bento-pill atmos-pill">Free 30-Min Audit</span>
+            <span className="bento-meta atmos-meta">NO PITCH DECK · NO OBLIGATION</span>
           </div>
 
           <div className="atmos-grid">
             <div className="atmos-content">
               <h2 className="atmos-title">
-                Automate the work slowing your team down.
+                Find out how many hours and leads you&apos;re losing every week.
               </h2>
               <p className="atmos-sub">
-                Book a 30-minute technical audit. We map your highest-leverage workflows, estimate
-                ROI, and hand you a clear build plan.
+                Book a free 30-minute audit. We map your 5–7 biggest bottlenecks, calculate the ROI,
+                and hand you a build plan you can keep—whether you hire us or not.
               </p>
               <div className="atmos-ctas">
                 <Link href="/contact" className="atmos-cta atmos-cta-primary">
-                  <span>Book a consultation</span>
+                  <span>Book my free audit</span>
                   <BentoArrowIcon className="bento-cta-arrow" />
                 </Link>
                 <a href="mailto:contact@eledralabs.com" className="atmos-cta atmos-cta-ghost">
@@ -815,15 +815,15 @@ const scopingPlans = [
     name: 'Starter',
     volume: '2,000',
     unit: '/mo interactions',
-    tagline: 'Single product, single workflow',
+    tagline: 'Fix your #1 bottleneck fast',
     badge: null as string | null,
     points: [
-      'One core product (voice, chat, or workflow)',
-      'Up to 2,000 monthly interactions',
-      'Standard integrations & email support',
-      'Shared multi-tenant infrastructure',
+      '1 core system (voice, chat, or workflow)',
+      'Up to 2,000 automated interactions/mo',
+      'Live in 2–5 business days on your stack',
+      '90-day post-launch engineering warranty',
     ],
-    cta: { label: 'Start small', href: '/contact' },
+    cta: { label: 'Scope Starter', href: '/contact' },
     plate: {
       bg: '#161616',
       border: '1px solid #262626',
@@ -841,15 +841,15 @@ const scopingPlans = [
     name: 'Growth',
     volume: '25,000',
     unit: '/mo interactions',
-    tagline: 'Multi-product, full stack',
-    badge: 'Most picked',
+    tagline: 'Automate lead-to-close end to end',
+    badge: 'Best ROI',
     points: [
-      'Any 3 core products bundled',
-      'Up to 25,000 monthly interactions',
-      'Priority Slack channel + SLA',
-      'Custom integrations included',
+      'Any 3 core systems built and connected',
+      'Up to 25,000 automated interactions/mo',
+      'Custom CRM, EHR, or calendar integrations',
+      'Direct Slack channel + priority SLA',
     ],
-    cta: { label: 'Talk to sales', href: '/contact' },
+    cta: { label: 'Book a free audit', href: '/contact' },
     plate: {
       bg: '#EBE8DF',
       border: '1px solid transparent',
@@ -866,16 +866,16 @@ const scopingPlans = [
   {
     name: 'Enterprise',
     volume: 'Unlimited',
-    unit: 'dedicated workloads',
-    tagline: 'Dedicated & compliant',
+    unit: 'dedicated capacity',
+    tagline: 'Private, compliant, zero headcount limits',
     badge: null as string | null,
     points: [
-      'All products, unlimited workloads',
-      'Dedicated single-tenant deployment',
-      'BAA, DPA, custom DPIA, SOC 2 letter',
+      'Full stack with unlimited parallel volume',
+      'Dedicated single-tenant or private VPC',
+      'HIPAA BAA, zero-data-retention, SOC 2 letter',
       'Named engineer + 24/7 incident response',
     ],
-    cta: { label: 'Request review', href: '/contact' },
+    cta: { label: 'Request architecture review', href: '/contact' },
     plate: {
       bg: '#1D4230',
       border: '1px solid transparent',
@@ -897,12 +897,12 @@ function ScopingPlans() {
       <div className="scoping-plans-section">
         <div className="scoping-plans-header">
           <div className="scoping-plans-heading">
-            <span className="font-sans text-sm text-white/50">Scoping Plans</span>
+            <span className="font-sans text-sm text-white/50">Engagement Tiers</span>
             <h2
               className="font-sans font-semibold text-white tracking-[-0.03em] leading-[1.1]"
               style={{ fontSize: 'clamp(1.85rem, 3.1vw, 2.75rem)' }}
             >
-              Volume- and Footprint-based.
+              Fixed scope. Zero hourly billing.
             </h2>
           </div>
         </div>
