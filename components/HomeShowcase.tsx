@@ -905,10 +905,6 @@ function ScopingPlans() {
               Volume- and Footprint-based.
             </h2>
           </div>
-
-          <p className="font-sans text-sm text-white/55 leading-[1.55] max-w-[32ch] md:text-right">
-            Every production build starts with a technical scoping blueprint.
-          </p>
         </div>
 
         <div className="scoping-plans-grid">
