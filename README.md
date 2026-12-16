@@ -1,194 +1,165 @@
 <p align="center">
-  <img src="public/icons/eledralabs-logo.svg" width="72" height="72" alt="Eledralabs Logo" />
+  <img src="public/icons/eledralabs-logo.svg" width="180" alt="EledraLabs" />
 </p>
 
-<h1 align="center">Eledralabs</h1>
+# EledraLabs Website
 
-<p align="center">
-  <strong>Precision-engineered Web & AI workflow automation — built to move at the speed of thought.</strong>
-</p>
+Marketing site and content hub for **[EledraLabs](https://eledralabs.com)**—done-for-you AI voice agents, custom LLM chatbots, workflow automation, IT service automation, and web platforms.
 
-<p align="center">
-  <a href="https://eledralabs.com"><img src="https://img.shields.io/badge/Live%20Site-eledralabs.com-0ea5e9?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Site" /></a>
-  &nbsp;
-  <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 15" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Framer%20Motion-12-ff0055?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/TailwindCSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Vercel%20Analytics-enabled-00C7B7?style=for-the-badge&logo=vercel&logoColor=white" alt="Analytics" />
-</p>
+Built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS 4, exported statically to Vercel.
 
 ---
 
-## ✦ Overview
+## Stack
 
-**Eledralabs** is a bespoke, production-grade landing platform for a next-generation AI & web automation studio. Built from scratch on **Next.js 15 App Router** with **React 19**, the site delivers ultra-high-contrast dark aesthetics, GPU-accelerated micro-animations, and a fully responsive layout — from 320 px mobile up to 4K widescreen.
-
-Every component is handcrafted for performance: there are no bloated UI libraries, no cookie-cutter templates. Just sharp design, clean architecture, and precision engineering.
-
----
-
-## 🗂 Project Structure
-
-```
-eledralabs/
-├── app/                        # Next.js App Router
-│   ├── page.tsx                # Homepage entry
-│   ├── layout.tsx              # Root layout, fonts & metadata
-│   ├── globals.css             # Master design system (~3 500 lines)
-│   ├── responsive.css          # Breakpoint overrides
-│   ├── sitemap.ts              # Auto-generated XML sitemap
-│   ├── robots.ts               # robots.txt generation
-│   ├── contact/                # /contact page
-│   ├── faq/                    # /faq page
-│   ├── products/               # /products page
-│   ├── solutions/              # /solutions page
-│   ├── privacy-policy/         # /privacy-policy page
-│   ├── terms-of-service/       # /terms-of-service page
-│   └── security/               # /security page
-│
-├── components/                 # All React components
-│   ├── Header.tsx              # Shrinking glass-morphism navigation
-│   ├── Hero.tsx                # Animated hero section
-│   ├── HomeShowcase.tsx        # Homepage bento showcase grid
-│   ├── Solutions.tsx           # Solutions bento grid
-│   ├── Services.tsx            # Services section
-│   ├── Products.tsx            # Products & CardStack showcase
-│   ├── CardStack.tsx           # 3-D stacking card animation
-│   ├── MarqueeStrip.tsx        # Infinite marquee ticker
-│   ├── Contact.tsx             # Contact form
-│   ├── FAQ.tsx                 # Accordion FAQ
-│   ├── Footer.tsx              # Full-bleed footer
-│   ├── CursorFollower.tsx      # Custom cursor glow
-│   ├── RepelText.tsx           # Magnetic repel text effect
-│   ├── LenisInit.tsx           # Smooth-scroll initialiser (Lenis)
-│   └── TiltInit.tsx            # VanillaTilt card initialiser
-│
-├── public/
-│   ├── backgrounds/            # All page & section imagery / videos
-│   ├── fonts/                  # Self-hosted ABCFavorit & OCRX fonts
-│   └── icons/                  # Eledralabs SVG / PNG logo variants
-│
-├── next.config.ts              # Next.js config (dual .next / .next-build)
-├── vercel.json                 # Vercel deployment config
-└── package.json
-```
+- **Framework:** Next.js 15 App Router (`output: "export"` in production)
+- **UI & Styling:** React 19, Tailwind CSS 4, custom CSS design tokens in `app/globals.css` and `app/responsive.css`
+- **Motion & Interaction:** Framer Motion 12 (`CardStack`), `requestAnimationFrame` marquee (`MarqueeStrip`), 3D interactive operations cube (`HomeShowcase`), Lenis smooth scroll (`LenisInit`), pointer tilt (`TiltInit`)
+- **Typography:** Geist Sans (`geist/font/sans`) + self-hosted `ABCFavoritMono` and `OCRX` (`public/fonts/`)
+- **Forms:** EmailJS (`@emailjs/browser`) on `/contact`
+- **Telemetry & SEO:** Vercel Analytics, Vercel Speed Insights, Google Analytics, structured JSON-LD (`Organization`, `WebSite`, `FAQPage`, `CollectionPage`, `BlogPosting`), dynamic `sitemap.ts` and `robots.ts`
 
 ---
 
-## ⚡ Pages & Routes
+## Routes
 
-| Route | Description |
-|---|---|
-| `/` | Homepage — Hero, Showcase grid, Marquee |
-| `/solutions` | Full solutions bento grid |
-| `/products` | Interactive 3-D CardStack product showcase |
-| `/contact` | Animated contact form |
-| `/faq` | Accordion FAQ |
+| Route | Purpose |
+| --- | --- |
+| `/` | Homepage: video hero, Hormozi manifesto, 3 core pillars, interactive 3D delivery cube, industry & stack bento, fixed-scope tiers, and 30-minute audit CTA |
+| `/solutions` | Industry playbooks and metrics for Healthcare, Real Estate, Local Trades, E-commerce, and Hospitality |
+| `/products` | Interactive 6-card capability stack (`CardStack`) and filterable core system plates |
+| `/blog` | Category-filtered field notes and agency comparisons |
+| `/blog/[slug]` | Statically generated long-form articles with sticky table of contents and comparison tables |
+| `/contact` | Low-friction 4-field audit request form wired to EmailJS |
+| `/faq` | Searchable/expandable FAQ covering timelines, escalation, data security, pricing, and integrations |
+| `/design-system` | Internal visual reference for typography, surfaces, and UI primitives |
 | `/privacy-policy` | Privacy policy |
 | `/terms-of-service` | Terms of service |
-| `/security` | Security disclosure |
+| `/security` | Security practices and data-handling overview |
+
+Auto-generated metadata routes: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`.
 
 ---
 
-## 🎨 Design System
-
-The entire visual language lives in [`app/globals.css`](app/globals.css) — a single design-system file that drives every page consistently.
-
-| Feature | Implementation |
-|---|---|
-| **Dark glass-morphism nav** | `backdrop-filter: blur` + scroll-driven height shrink |
-| **Custom cursor glow** | `CursorFollower.tsx` — radial gradient tracks pointer |
-| **Magnetic text repel** | `RepelText.tsx` — JS-powered DOM repulsion |
-| **3-D card stack** | `CardStack.tsx` — Framer Motion staggered transforms |
-| **Smooth scroll** | Lenis smooth-scroll via `LenisInit.tsx` |
-| **Tilt on hover** | VanillaTilt initialised in `TiltInit.tsx` |
-| **Infinite marquee** | CSS `@keyframes` marquee in `MarqueeStrip.tsx` |
-| **Self-hosted fonts** | ABCFavorit Mono + OCRX — zero layout shift |
-
----
-
-## 🚀 Getting Started
+## Local Development
 
 ### Prerequisites
 
-- **Node.js** ≥ 18
-- **npm** ≥ 9
+- Node.js 18+
+- npm 9+
 
-### 1 — Install dependencies
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2 — Start the dev server
+### 2. Configure environment variables
+
+Create `.env.local` in the repository root so the `/contact` form can send submissions through EmailJS:
+
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+### 3. Run the dev server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-### 3 — Build for production
+### Scripts
 
-```bash
-npm run build
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Starts Next.js dev server using `.next-dev/` |
+| `npm run build` | Builds and statically exports all routes (`output: "export"`) |
+| `npm run lint` | Runs Next.js ESLint checks |
+| `npx tsc --noEmit` | Runs TypeScript type checking without emitting files |
+
+> `next.config.ts` separates dev artifacts (`.next-dev`) from production builds (`.next-build`) and enables `output: "export"` only when `NODE_ENV === "production"`.
+
+---
+
+## Project Structure
+
+```text
+.
+├── app/                        # Next.js App Router pages, layouts, and CSS
+│   ├── layout.tsx              # Root layout, fonts, analytics, and JSON-LD
+│   ├── page.tsx                # Homepage entry (Hero + HomeShowcase)
+│   ├── globals.css             # Core styles, color tokens, and section layouts
+│   ├── responsive.css          # Breakpoint and touch-device overrides
+│   ├── sitemap.ts              # Generated sitemap.xml
+│   ├── robots.ts               # Generated robots.txt
+│   ├── manifest.ts             # Web app manifest
+│   ├── blog/                   # /blog index and /blog/[slug] articles
+│   ├── contact/                # /contact page
+│   ├── design-system/          # /design-system reference page
+│   ├── faq/                    # /faq page with FAQPage JSON-LD
+│   ├── products/               # /products page
+│   ├── solutions/              # /solutions page
+│   ├── privacy-policy/         # /privacy-policy page
+│   ├── security/               # /security page
+│   └── terms-of-service/       # /terms-of-service page
+├── components/                 # Page sections, animations, and UI primitives
+│   ├── Header.tsx              # Fixed desktop + mobile navigation with banner preloading
+│   ├── Hero.tsx                # Full-bleed video hero
+│   ├── HomeShowcase.tsx        # Manifesto, pillars, 3D cube, bento, plans, audit CTA
+│   ├── Solutions.tsx           # 5 industry sections, off-sector CTA, testimonials
+│   ├── Products.tsx            # CardStack host, filter tabs, 4 product plates
+│   ├── CardStack.tsx           # Framer Motion fanned 6-card deck
+│   ├── Contact.tsx             # 4-field EmailJS form (Name, Email, optional Phone & Note)
+│   ├── FAQ.tsx                 # Paginated accordion FAQ
+│   ├── BlogIndex.tsx           # Category filter and article cards
+│   ├── BlogArticle.tsx         # Article layout, comparison tables, sticky TOC
+│   ├── Footer.tsx              # Marquee, CTA headline, links, brand banner
+│   ├── MarqueeStrip.tsx        # Intersection-aware rAF logo marquee
+│   ├── LenisInit.tsx           # Smooth scroll setup
+│   ├── TiltInit.tsx            # Hover tilt initialization
+│   └── ui/                     # Shared primitives (Accordion, Badge, Button, Card, Input, Textarea)
+├── data/
+│   ├── blog.ts                 # Blog posts, comparison tables, and article FAQs
+│   └── faq.ts                  # Site-wide FAQ items
+├── public/
+│   ├── backgrounds/            # Hero video (.mp4/.webm), page banners, industry visuals (.webp)
+│   ├── fonts/                  # Self-hosted ABCFavoritMono and OCRX woff2 files
+│   └── icons/                  # Brand logos, favicons, and tech marks
+├── .agents/skills/             # Workspace AI skills (Hormozi offer/copywriting library)
+├── next.config.ts              # Build config and static export toggle
+├── vercel.json                 # Vercel framework configuration
+└── package.json
 ```
 
-> The production build outputs to **`.next-build/`** (kept separate from the dev `.next/` cache so local development stays fast).
+---
+
+## Where to Edit Content
+
+- **Homepage copy & tiers:** `components/Hero.tsx` and `components/HomeShowcase.tsx`
+- **Industry pages & metrics:** `components/Solutions.tsx`
+- **Products & interactive cards:** `components/Products.tsx` and `components/CardStack.tsx`
+- **Contact form & EmailJS fields:** `components/Contact.tsx`
+- **FAQs:** `data/faq.ts` (rendered in `components/FAQ.tsx` and `app/faq/page.tsx` JSON-LD)
+- **Blog articles & comparisons:** `data/blog.ts`
+- **Global styles & breakpoints:** `app/globals.css` and `app/responsive.css`
+- **Media assets:** `public/backgrounds/` (hero video uses `pi-glass-loop-prod.webm` + `.mp4` with `pi-glass-loop-poster.webp`)
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
-The site is deployed on **[Vercel](https://vercel.com)** with zero-config CI/CD — every push to `main` triggers an automatic production deployment.
+Pushes to `main` deploy automatically on **Vercel** to [eledralabs.com](https://eledralabs.com).
 
-| Setting | Value |
-|---|---|
-| Framework | Next.js |
-| Output mode | Static export (`output: "export"`) |
-| Analytics | Vercel Analytics + Speed Insights |
-| Domain | `eledralabs.com` |
-| Sitemap | `https://eledralabs.com/sitemap.xml` |
-| Robots | `https://eledralabs.com/robots.txt` |
+- **Build command:** `npm run build`
+- **Output:** Static export (`images.unoptimized: true`)
+- **Required Vercel env vars:** `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`
 
 ---
 
-## 🖼 Customising Assets
+## License
 
-All page imagery lives in `public/backgrounds/`. Filenames follow a clear convention:
-
-| File pattern | Used in |
-|---|---|
-| `solutions-1.png … solutions-4.png` | Solutions bento grid |
-| `products-*.png` | Products page cards |
-| `lab.png`, `booking.png` | Homepage showcase panels |
-| `pi-glass-loop-prod.mp4` / `.webm` | Hero background video (dual format for browser compat) |
-| `spring-*.png / .webm` | Spring animation panels |
-| `story-*.png` | Story / about panels |
-| `zapier-*.png` | Integration showcase |
-
-Replace any file with the same filename and the site will pick it up automatically on the next build.
-
----
-
-## 🧾 License
-
-This project is licensed under the terms of the **GNU General Public License v3.0**.  
-See the [`LICENSE`](LICENSE) file for full details.
-
----
-
-<p align="center">
-  Built with ♥ by the <a href="https://eledralabs.com">Eledralabs</a> team
-</p>
+Licensed under the [GNU General Public License v3.0](LICENSE).
