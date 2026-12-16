@@ -18,17 +18,14 @@ export default function Contact() {
 
   // ─── Controlled field state ─────────────────────────────────────────────────
   const [fields, setFields] = useState({
-    from_name:    '',
-    from_email:   '',
-    phone:        '',
-    organization: '',
-    interest:     '',
-    budget:       '',
-    message:      '',
+    from_name:  '',
+    from_email: '',
+    phone:      '',
+    message:    '',
   })
 
   const set = (key: keyof typeof fields) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setFields(prev => ({ ...prev, [key]: e.target.value }))
 
   // ─── Submit ─────────────────────────────────────────────────────────────────
@@ -45,8 +42,7 @@ export default function Contact() {
       })
       setStatus('success')
       setFields({
-        from_name: '', from_email: '', phone: '',
-        organization: '', interest: '', budget: '', message: '',
+        from_name: '', from_email: '', phone: '', message: '',
       })
     } catch (err: unknown) {
       console.error('EmailJS error:', err)
@@ -99,7 +95,7 @@ export default function Contact() {
           <p className="relative z-10 font-sans text-7 leading-120">
             <span className="text-white">Book Your Free Audit.</span>
             <span className="text-white/50">
-              {' '}Tell us where your team loses time or misses leads. Reply within 24 hours—zero pitch deck, zero obligation.
+              {' '}Tell us where your team loses time or misses leads. Reply within 12 hours—zero pitch deck, zero obligation.
             </span>
           </p>
         </div>
@@ -130,7 +126,7 @@ export default function Contact() {
             </div>
             <h3 className="text-white text-xl font-sans font-medium">Audit Request Received</h3>
             <p className="text-white/50 text-sm max-w-xs leading-relaxed">
-              We&apos;ll reply within 24 hours with times for your free 30-minute workflow audit.
+              We&apos;ll reply within 12 hours with times for your free 30-minute workflow audit.
             </p>
             <button
               onClick={reset}
@@ -144,14 +140,19 @@ export default function Contact() {
           /* ── FORM (idle / loading / error) ─────────────────────────────── */
           <form
             ref={formRef}
-            className="flex flex-col gap-2.5 max-w-200 mx-auto w-full"
+            className="flex flex-col gap-4 max-w-200 mx-auto w-full"
             onSubmit={handleSubmit}
           >
+            {/* Hidden fallbacks to keep existing EmailJS template variables intact */}
+            <input type="hidden" name="organization" value="Not provided" />
+            <input type="hidden" name="interest" value="Free 30-Min Audit" />
+            <input type="hidden" name="budget" value="Scoped on audit call" />
+
             {/* Row 1: Name + Email */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
               <div className="flex flex-col gap-1">
                 <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  Full Name
+                  Name
                 </label>
                 <input
                   required
@@ -165,7 +166,7 @@ export default function Contact() {
               </div>
               <div className="flex flex-col gap-1">
                 <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  Email Address
+                  Email
                 </label>
                 <input
                   required
@@ -179,90 +180,30 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Row 2: Phone + Organization */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  Phone Number
-                </label>
-                <input
-                  required
-                  name="phone"
-                  type="tel"
-                  placeholder="+1 (555) 019-2834"
-                  value={fields.phone}
-                  onChange={set('phone')}
-                  className={inputCls}
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  Organization
-                </label>
-                <input
-                  required
-                  name="organization"
-                  type="text"
-                  placeholder="Eledra Labs Inc."
-                  value={fields.organization}
-                  onChange={set('organization')}
-                  className={inputCls}
-                />
-              </div>
-            </div>
-
-            {/* Row 3: Interest + Budget */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  What Do You Want To Automate First?
-                </label>
-                <select
-                  required
-                  name="interest"
-                  value={fields.interest}
-                  onChange={set('interest')}
-                  className="contact-select bg-black/40 border border-white/10 rounded-none px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 transition-colors appearance-none cursor-pointer w-full"
-                >
-                  <option value="" disabled hidden>Select primary system...</option>
-                  <option value="AI Voice Agent (24/7 Calls & Booking)">AI Voice Agent (24/7 Calls &amp; Booking)</option>
-                  <option value="Custom LLM Chatbot (Support & FAQs)">Custom LLM Chatbot (Support &amp; FAQs)</option>
-                  <option value="Workflow & CRM Automation">Workflow &amp; CRM Automation</option>
-                  <option value="IT Service Automation (Tier-1 Desk)">IT Service Automation (Tier-1 Desk)</option>
-                  <option value="High-Converting Web Platform">High-Converting Web Platform</option>
-                  <option value="Full Automation Stack (Multi-System)">Full Automation Stack (Multi-System)</option>
-                </select>
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                  Target Tier
-                </label>
-                <select
-                  required
-                  name="budget"
-                  value={fields.budget}
-                  onChange={set('budget')}
-                  className="contact-select bg-black/40 border border-white/10 rounded-none px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 transition-colors appearance-none cursor-pointer w-full"
-                >
-                  <option value="" disabled hidden>Select scope tier...</option>
-                  <option value="Not Sure — Help Me Scope It">Not Sure — Help Me Scope It</option>
-                  <option value="Starter (1 Core System)">Starter (1 Core System)</option>
-                  <option value="Growth (Up to 3 Connected Systems)">Growth (Up to 3 Connected Systems)</option>
-                  <option value="Enterprise (Unlimited / Private VPC)">Enterprise (Unlimited / Private VPC)</option>
-                  <option value="Custom Project Scope">Custom Project Scope</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Row 4: Message textarea */}
+            {/* Row 2: Optional Phone */}
             <div className="flex flex-col gap-1">
               <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                Where Are You Losing Time Or Leads Right Now?
+                Phone <span className="text-white/30">(Optional)</span>
+              </label>
+              <input
+                name="phone"
+                type="tel"
+                placeholder="+1 (555) 019-2834"
+                value={fields.phone}
+                onChange={set('phone')}
+                className={inputCls}
+              />
+            </div>
+
+            {/* Row 2: Short optional message */}
+            <div className="flex flex-col gap-1">
+              <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
+                What Do You Want To Automate? <span className="text-white/30">(Optional)</span>
               </label>
               <textarea
                 name="message"
-                placeholder="Example: We miss 15+ after-hours calls a week and spend 2 hours a day copying leads into HubSpot..."
-                rows={4}
+                placeholder="One sentence is plenty—e.g. missed after-hours calls, slow lead follow-ups, or support tickets."
+                rows={3}
                 value={fields.message}
                 onChange={set('message')}
                 className="bg-black/40 border border-white/10 rounded-none px-4 py-3 text-sm text-white focus:outline-none focus:border-white/40 transition-colors resize-none w-full"
@@ -318,16 +259,21 @@ export default function Contact() {
           </form>
         )}
 
-        {/* Direct email — for users who prefer to reach us without the form */}
-        <p className="text-center font-favorit text-xs uppercase tracking-wider text-white/40">
-          Prefer email? Reach us directly at{' '}
-          <a
-            href="mailto:contact@eledralabs.com"
-            className="text-white/70 underline underline-offset-4 transition-colors hover:text-white"
-          >
-            contact@eledralabs.com
-          </a>
-        </p>
+        {/* Direct email + response SLA */}
+        <div className="flex flex-col items-center gap-2 text-center">
+          <p className="font-favorit text-xs uppercase tracking-wider text-white/40">
+            Prefer email? Reach us directly at{' '}
+            <a
+              href="mailto:contact@eledralabs.com"
+              className="text-white/70 underline underline-offset-4 transition-colors hover:text-white"
+            >
+              contact@eledralabs.com
+            </a>
+          </p>
+          <p className="font-favorit text-2xs uppercase tracking-wider text-white/30">
+            Reply in under 12 hours &middot; Zero obligation
+          </p>
+        </div>
       </div>
     </section>
   )
