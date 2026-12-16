@@ -349,7 +349,7 @@ function SingleCard({
               onClick={(e) => e.stopPropagation()}
               className="group/link inline-flex items-center gap-1.5 font-sans text-xs font-medium text-white/90 hover:text-white transition-colors w-fit"
             >
-              <span>Learn more</span>
+              <span>Book an audit</span>
               <svg
                 width="13"
                 height="13"
@@ -422,7 +422,7 @@ export default function CardStack({
         <div className="flex items-center justify-center gap-4 mb-4">
           <span className="hidden sm:block w-12 h-px bg-white/12" aria-hidden="true" />
           <p className="font-favorit text-[11px] text-white/55 uppercase tracking-[0.12em] px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.025]">
-            Intelligence Stack — Click to focus capability
+            Core Capabilities — Click any card to inspect
           </p>
           <span className="hidden sm:block w-12 h-px bg-white/12" aria-hidden="true" />
         </div>
@@ -431,8 +431,8 @@ export default function CardStack({
           className="font-sans text-white font-medium tracking-[-0.025em] leading-[1.12]"
           style={{ fontSize: 'clamp(1.85rem, 3.3vw, 2.75rem)' }}
         >
-          Every capability, one{' '}
-          <span className="text-[#e8544b]">unified</span> platform.
+          Six systems. One{' '}
+          <span className="text-[#e8544b]">done-for-you</span> stack.
         </h2>
       </div>
 
