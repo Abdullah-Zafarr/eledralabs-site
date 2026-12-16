@@ -673,7 +673,6 @@ function BentoSplit() {
         <article className="bento-card bento-card-solutions">
           <div className="bento-card-body">
             <div className="bento-card-header">
-              <span className="bento-pill bento-pill-forest">Industry Solutions</span>
               <span className="bento-meta bento-meta-forest">05 SECTORS</span>
             </div>
 
@@ -710,7 +709,6 @@ function BentoSplit() {
         <article className="bento-card bento-card-products">
           <div className="bento-card-body">
             <div className="bento-card-header">
-              <span className="bento-pill bento-pill-ink">The Platform</span>
               <span className="bento-meta bento-meta-ink">CORE STACK</span>
             </div>
 
