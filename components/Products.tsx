@@ -580,6 +580,49 @@ export default function Products() {
             </Link>
           ))}
         </div>
+
+        {/* Integrated Scoping & Consultation Plate */}
+        <div className="mt-3 rounded-[1.25rem] border border-white/12 bg-[#141414] px-6 py-7 sm:px-8 sm:py-8 md:px-9 md:py-9 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="flex flex-col gap-2 max-w-[52ch]">
+            <h3 className="font-sans text-xl md:text-2xl font-medium tracking-[-0.025em] leading-[1.2] text-white">
+              Ready to scope a production build?
+            </h3>
+            <p className="font-sans text-sm md:text-[0.9375rem] text-white/60 leading-[1.5]">
+              Compare Starter, Growth, and Enterprise footprints or request a technical audit.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/#scoping-plans"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/16 bg-[#0e0e0e] text-sm font-sans font-medium text-white/85 hover:text-white hover:border-white/35 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>View scoping plans</span>
+            </Link>
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D4F33B] text-[#0B0D09] text-sm font-sans font-medium hover:brightness-105 transition-[filter] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>Book consultation</span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              >
+                <path
+                  d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          </div>
+        </div>
       </div>
 
     </section>
