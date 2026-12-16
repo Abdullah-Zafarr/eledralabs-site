@@ -263,16 +263,16 @@ export default function BlogArticle({
 
           <div className="border border-border bg-[#111111] p-5 flex flex-col gap-4">
             <span className="font-favorit text-2xs uppercase tracking-widest text-[#7ec296]">
-              {post.competitorName ? 'Compare For Your Stack' : 'Discuss Your Stack'}
+              {post.competitorName ? 'Compare For Your Business' : 'Free 30-Min Audit'}
             </span>
             <p className="font-sans text-sm text-white/65 leading-relaxed">
-              Book a 30-minute technical scoping call to map high-ROI AI workflows for your team.
+              Book a free 30-minute audit. Leave with your bottleneck map, ROI math, and a fixed-scope build plan.
             </p>
             <Link
               href="/contact"
               className="inline-flex w-full items-center justify-center gap-2 font-favorit uppercase text-xs px-4 py-3 text-white border border-[#3d6e4e] bg-[#3d6e4e] hover:brightness-110 transition-all"
             >
-              <span>Book an Audit</span>
+              <span>Book My Free Audit</span>
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
               </svg>

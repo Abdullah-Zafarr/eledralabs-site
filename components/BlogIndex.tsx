@@ -144,10 +144,9 @@ export default function BlogIndex({ posts }: { posts: BlogPost[] }) {
 
           <div className="relative z-10">
             <h1 className="font-sans text-7 leading-120 max-w-[95rem] font-normal">
-              <span className="text-white">Blog &amp; Field Notes.</span>
+              <span className="text-white">Field Notes &amp; Comparisons.</span>
               <span className="text-white/50">
-                {' '}How EledraLabs builds production AI systems, operates with clients, and compares
-                against traditional engineering firms.
+                {' '}Exact playbooks on how we ship production AI in 2–3 weeks—and how we stack up against traditional hourly agencies.
               </span>
             </h1>
           </div>

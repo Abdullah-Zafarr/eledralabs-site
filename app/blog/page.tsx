@@ -3,9 +3,9 @@ import BlogIndex from '@/components/BlogIndex'
 import { getAllPosts } from '@/data/blog'
 
 export const metadata: Metadata = {
-  title: 'Blog & Comparisons — EledraLabs',
+  title: 'Field Notes & Comparisons — EledraLabs',
   description:
-    'Field notes on how EledraLabs builds AI voice agents and automation workflows, plus direct comparisons against traditional engineering firms like NetSol and Devsinc.',
+    'Playbooks on shipping production AI voice agents and automation in 2–3 weeks, plus side-by-side comparisons against traditional hourly agencies.',
   alternates: {
     canonical: 'https://eledralabs.com/blog',
   },
