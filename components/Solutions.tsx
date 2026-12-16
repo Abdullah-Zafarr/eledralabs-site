@@ -333,26 +333,22 @@ export default function Solutions() {
             or after-hours — there is almost certainly a workflow worth automating.
           </p>
         </div>
+
         <Link
           href="/contact"
-          className="group inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full bg-[#ebe8df] text-[#0e0e0e] hover:bg-white px-6 py-3 font-sans text-sm font-medium leading-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ebe8df]"
+          className="group inline-flex w-fit shrink-0 items-center gap-2 font-favorit uppercase text-black font-medium min-h-11 px-6 py-3.5 text-sm leading-none transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4dff68]"
+          style={{ backgroundColor: '#4dff68' }}
         >
           <span>Map my workflows</span>
           <svg
             width="14"
             height="14"
-            viewBox="0 0 16 16"
+            viewBox="0 0 12 12"
             fill="none"
             aria-hidden="true"
-            className="transition-transform duration-200 group-hover:translate-x-1"
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
           >
-            <path
-              d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
           </svg>
         </Link>
       </div>
