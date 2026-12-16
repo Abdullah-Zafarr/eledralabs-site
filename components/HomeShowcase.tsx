@@ -865,6 +865,32 @@ const scopingPlans = [
       ctaBorder: '1px solid transparent',
     },
   },
+  {
+    name: 'Enterprise',
+    volume: 'Unlimited',
+    unit: 'dedicated workloads',
+    tagline: 'Dedicated & compliant',
+    badge: null as string | null,
+    points: [
+      'All products, unlimited workloads',
+      'Dedicated single-tenant deployment',
+      'BAA, DPA, custom DPIA, SOC 2 letter',
+      'Named engineer + 24/7 incident response',
+    ],
+    cta: { label: 'Request review', href: '/contact' },
+    plate: {
+      bg: '#1D4230',
+      border: '1px solid transparent',
+      ink: '#F4F7F5',
+      muted: 'rgba(244, 247, 245, 0.68)',
+      listInk: 'rgba(244, 247, 245, 0.88)',
+      divider: 'rgba(244, 247, 245, 0.14)',
+      ctaBg: '#F4F7F5',
+      ctaHoverBg: '#FFFFFF',
+      ctaInk: '#1D4230',
+      ctaBorder: '1px solid transparent',
+    },
+  },
 ]
 
 function ScopingPlans() {
