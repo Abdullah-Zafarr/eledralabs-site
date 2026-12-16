@@ -1,85 +1,31 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import { faqItems } from '@/data/faq'
 
-const faqItems = [
-  {
-    num: '01',
-    question: 'What frameworks and architecture does EledraLabs utilize for web engineering?',
-    answer:
-      'We design bespoke client-side web platforms and modular architectures using raw vanilla assets, high-performance edge execution pipelines, and zero-compile dynamic loading to ensure sub-millisecond initial content paints and absolute resilience under high operational traffic.',
-  },
-  {
-    num: '02',
-    question: 'How do EledraLabs\' custom AI voice agents operate over telephony nodes?',
-    answer:
-      'Our AI Voice Agents are deployed on highly resilient communication platforms coupled with sub-100ms ultra-low latency text-to-speech models and advanced call routing trees to perform telephony diagnostics, appointment bookings, and hot-triage call forwarding.',
-  },
-  {
-    num: '03',
-    question: 'What proprietary security standards are implemented for custom LLM deployments?',
-    answer:
-      'Every custom LLM chatbot we engineer is isolated within its own dedicated sandbox running inside strict Docker containers. We implement end-to-end TLS encryption, stateful evaluation layers, and rigorous prompt injection filters to prevent any data leaks or context escape.',
-  },
-  {
-    num: '04',
-    question: 'How do you optimize GPU compute costs for large-scale training and inference?',
-    answer:
-      'We utilize distributed orchestration templates and liquid spot reservation algorithms to automatically scale up container resources when compute rates drop, and selectively offload non-critical workloads to secondary clusters, reducing raw infrastructure expenditures by up to 45%.',
-  },
-  {
-    num: '05',
-    question: 'How long does it take to integrate EledraLabs automations into an existing stack?',
-    answer:
-      'Minor pipeline customisation and server hooks take between 2 to 5 business days. Enterprise-grade database synchronisation, fully custom LLM training integrations, and automated telecommunication routing models typically take 2 to 3 weeks from kickoff to deployment.',
-  },
-  {
-    num: '06',
-    question: 'Can EledraLabs agents interface with proprietary enterprise databases?',
-    answer:
-      'Yes, we write tailored interface layers and connection wrappers for Postgres, MongoDB, Oracle, and SAP databases. All queries are executed through parameterized schema interfaces with multi-region backup systems and real-time observability logs.',
-    hidden: true,
-  },
-  {
-    num: '07',
-    question: 'What is the operational maintenance policy after project delivery?',
-    answer:
-      'Every bespoke architecture is backed by our standard 90-day comprehensive engineering warranty. We provide dedicated systems health dashboards, real-time error telemetry alerts, and prompt support responses to guarantee seamless operations.',
-    hidden: true,
-  },
-  {
-    num: '08',
-    question: 'Do you support reinforcement learning workflow setups?',
-    answer:
-      'Absolutely. We specialize in designing high-throughput RLHF (Reinforcement Learning from Human Feedback) loop nodes, reward model parameterization pipelines, and parallel rollout tracking systems using dedicated Slurm and Kubernetes compute environments.',
-    hidden: true,
-  },
-  {
-    num: '09',
-    question: 'How does client-side dynamic loading compare to traditional frameworks?',
-    answer:
-      'By bypassing heavy precompilation stacks and loading lightweight modular HTML partitions asynchronously, we eliminate the runtime drag associated with massive JavaScript bundles, resulting in near-perfect Lighthouse scores and superior crawlability.',
-    hidden: true,
-  },
-  {
-    num: '10',
-    question: 'Can we migrate existing legacy workflows to your automated platform?',
-    answer:
-      'Yes. We analyze your current manual workflows, document the logic gates and data flows, and build robust API adapters or custom scripts to execute those tasks in the background with zero manual intervention or downtime.',
-    hidden: true,
-  },
-]
+const PAGE_SIZE = 5
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-  const [showMore, setShowMore] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const contentRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const toggle = (index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index))
   }
 
-  const visibleItems = showMore ? faqItems : faqItems.filter((item) => !item.hidden)
+  const allVisible = visibleCount >= faqItems.length
+
+  const handleToggleMore = () => {
+    if (allVisible) {
+      setVisibleCount(PAGE_SIZE)
+      if (openIndex !== null && openIndex >= PAGE_SIZE) {
+        setOpenIndex(null)
+      }
+      return
+    }
+    setVisibleCount((prev) => Math.min(prev + PAGE_SIZE, faqItems.length))
+  }
 
   return (
     <section
@@ -124,7 +70,16 @@ export default function FAQ() {
       </div>
 
       {/* FAQ Content */}
-      <div className="border border-border p-8 bg-surface flex flex-col justify-center gap-8 font-sans">
+      <div
+        className="border border-border p-8 faq-grid-bg flex flex-col justify-center gap-8 font-sans"
+        style={{
+          backgroundColor: 'var(--color-surface)',
+          backgroundImage:
+            'linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+          backgroundPosition: 'center top',
+        }}
+      >
         <div className="max-w-200 mx-auto w-full flex flex-col gap-6">
           <div className="flex flex-col gap-2 mb-6">
             <span className="inline-flex w-fit text-2xs text-white/40 uppercase font-favorit tracking-widest leading-none bg-white/5 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
@@ -136,12 +91,13 @@ export default function FAQ() {
           </div>
 
           <div className="flex flex-col border-t border-white/10 faq-container">
-            {visibleItems.map((item, index) => {
+            {faqItems.map((item, index) => {
               const isOpen = openIndex === index
+              const isCollapsedHidden = index >= visibleCount
               return (
                 <div
                   key={item.num}
-                  className={`border-b border-white/10 faq-item${item.hidden ? ' faq-animate-fade' : ''}`}
+                  className={`border-b border-white/10 faq-item${index >= PAGE_SIZE ? ' faq-animate-fade' : ''}${isCollapsedHidden ? ' hidden' : ''}`}
                 >
                   <button
                     className="w-full flex items-center justify-between py-4.5 text-left font-favorit text-xs md:text-sm uppercase tracking-wider text-white focus:outline-none hover:text-white/80 transition-colors faq-trigger"
@@ -185,10 +141,10 @@ export default function FAQ() {
 
           {/* View More / Show Less */}
           <button
-            onClick={() => setShowMore((prev) => !prev)}
+            onClick={handleToggleMore}
             className="group inline-flex items-center justify-center gap-2 font-favorit text-2xs uppercase tracking-widest text-white/70 border border-white/10 px-4 py-3 hover:bg-white/5 hover:text-white transition-colors duration-150 cursor-pointer self-center mt-4"
           >
-            {showMore ? (
+            {allVisible ? (
               <>
                 Show Less
                 <svg
