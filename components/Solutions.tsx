@@ -314,15 +314,21 @@ export default function Solutions() {
       ))}
 
       {/* Sector not listed? band */}
-      <div className="mb-5 md:mb-8 rounded-[22px] bg-[#141413] border border-white/10 text-[#f4f4ef] p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div
+        className="relative border border-border mb-5 md:mb-8 p-6 md:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6 overflow-hidden"
+        style={{
+          background:
+            'radial-gradient(circle at 88% 18%, rgba(77, 255, 104, 0.14), transparent 48%), radial-gradient(circle at 12% 88%, rgba(0, 240, 200, 0.10), transparent 45%), #0b0e0d',
+        }}
+      >
         <div className="flex flex-col gap-3 max-w-2xl">
-          <span className="inline-flex w-fit items-center rounded-full bg-white/[0.06] border border-white/12 px-3 py-1 font-favorit text-[0.656rem] uppercase tracking-[0.08em] text-white/70 leading-none">
-            Not listed?
-          </span>
-          <p className="font-sans text-[#f4f4ef] text-xl md:text-2xl leading-[1.2] tracking-[-0.02em] font-semibold">
-            We also build for legal, education, logistics, and financial-services teams.
-          </p>
-          <p className="font-sans text-sm md:text-[15px] text-white/60 leading-relaxed max-w-xl">
+          <h2
+            className="font-sans text-white leading-110"
+            style={{ fontSize: 'clamp(1.4rem, 2.2vw, 1.95rem)' }}
+          >
+            We also build for teams outside these five sectors.
+          </h2>
+          <p className="font-sans text-sm md:text-base text-white/65 leading-relaxed max-w-2xl">
             Every engagement starts with a 30-minute operations map. If it&apos;s repetitive, customer-facing,
             or after-hours — there is almost certainly a workflow worth automating.
           </p>
