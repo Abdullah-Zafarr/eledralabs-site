@@ -16,21 +16,21 @@ const industries: Industry[] = [
   {
     id: 'healthcare',
     sector: 'Healthcare',
-    tagline: 'HIPAA-compliant AI for patient-facing operations',
+    tagline: 'HIPAA-ready AI that cuts front-desk admin by 40%',
     problem:
-      'Clinical staff spend 30–40% of their day on administrative work — scheduling calls, answering repetitive patient questions, chasing insurance approvals. Every hour spent on logistics is an hour not spent on care.',
+      'Your clinical staff burns 30–40% of every shift on phone tag, rescheduling, and chasing insurance approvals. Every hour stuck on phones is an hour not spent on patients—and every missed call goes to another clinic.',
     solutions: [
       {
-        title: 'AI Voice Agent for Scheduling',
-        body: 'Handles inbound appointment requests, rescheduling, and cancellations around the clock. Integrates directly with your EHR calendar and sends automated reminders that meaningfully reduce no-shows.',
+        title: '24/7 Patient Scheduling Agent',
+        body: 'Answers every inbound call on the first ring, books or reschedules directly into your EHR calendar, and sends reminders that cut no-shows—with zero hold music.',
       },
       {
-        title: 'Patient FAQ Chatbot',
-        body: 'Answers insurance questions, pre-intake requirements, and general clinic FAQs without staff involvement. Trained on your specific protocols and escalates to a human agent on complex queries.',
+        title: 'Clinic FAQ & Intake Chatbot',
+        body: 'Resolves insurance, pre-visit, and clinic questions instantly on your site using your exact protocols. Escalates complex clinical queries to staff with full context.',
       },
       {
-        title: 'Automated Follow-up Workflows',
-        body: 'Post-visit check-ins, prescription reminders, and billing follow-ups trigger automatically based on visit type and patient data — zero manual effort, full audit trail.',
+        title: 'Automated Patient Follow-Ups',
+        body: 'Triggers post-visit check-ins, prescription reminders, and billing nudges automatically from visit data—zero manual chasing, full audit trail.',
       },
     ],
     metrics: [
@@ -44,21 +44,21 @@ const industries: Industry[] = [
   {
     id: 'real-estate',
     sector: 'Real Estate',
-    tagline: 'AI that qualifies leads while you show properties',
+    tagline: "Qualify and book leads in seconds—while you're in showings",
     problem:
-      'The average lead goes cold in under 5 minutes. Agents in showings miss calls, lose leads, and spend hours on manual CRM data entry. Speed-to-lead determines who wins in real estate — and humans cannot always be first.',
+      "Leads go cold in under 5 minutes. Every call you miss during a showing hands a commission to the agent who answered first. You shouldn't lose deals just because you can't answer the phone and update your CRM at the same time.",
     solutions: [
       {
-        title: 'Lead Qualification Agent',
-        body: 'Answers inbound property inquiries, qualifies buyers on budget, timeline, and intent, then routes hot leads to agents immediately via SMS. Cold leads enter automated nurture sequences.',
+        title: 'Instant Lead Qualification Agent',
+        body: 'Picks up every property inquiry in seconds, qualifies budget, timeline, and intent, and texts hot buyers straight to your phone. Cold leads enter automated nurture.',
       },
       {
-        title: 'Automated Showing Scheduler',
-        body: 'Books property tours 24/7, syncs with agent calendars, and sends confirmation and reminder sequences automatically — without agent involvement until the showing itself.',
+        title: '24/7 Showing Scheduler',
+        body: 'Books property tours straight onto agent calendars around the clock and fires confirmation and reminder texts—so you only show up for qualified prospects.',
       },
       {
-        title: 'CRM Sync & Follow-up Engine',
-        body: 'Every call and interaction logs directly to your CRM. Automated follow-up sequences nurture leads that are not ready today, surfacing them again when intent signals increase.',
+        title: 'Zero-Entry CRM & Follow-Up',
+        body: 'Logs every call, transcript, and note directly into your CRM. Follows up with long-term leads automatically and alerts you the moment buying intent spikes.',
       },
     ],
     metrics: [
@@ -72,21 +72,21 @@ const industries: Industry[] = [
   {
     id: 'local-business',
     sector: 'Local Trades & Services',
-    tagline: 'Never miss a job — 24/7 dispatch and booking',
+    tagline: 'Zero missed calls—24/7 booking and dispatch',
     problem:
-      'Plumbers, HVAC technicians, and electricians lose thousands per month to missed calls during jobs. After-hours calls go to voicemail. Scheduling is done manually via text. Dispatch is chaos — and every missed call is a competitor opportunity.',
+      "Plumbers, HVAC crews, and electricians lose thousands every month to missed calls on the job. Callers don't leave voicemails—they call the next number on Google. Every unanswered ring is a paid job handed to a competitor.",
     solutions: [
       {
-        title: '24/7 Service Call Handler',
-        body: 'An AI voice agent answers every inbound call, captures job details and customer information, and books appointments — including emergency calls at 2am when your team is unavailable.',
+        title: '24/7 Emergency & Job Call Handler',
+        body: 'Answers every inbound call on the first ring, captures job details and address, and books the slot—even at 2 AM while your crew sleeps.',
       },
       {
-        title: 'Automated Dispatch & Scheduling',
-        body: 'Routes jobs to the right technician based on availability, service area, and specialty. Sends automated SMS confirmations to customers and structured job briefs to technicians.',
+        title: 'Smart Dispatch & Tech Routing',
+        body: 'Assigns jobs by trade, service area, and open slots. Texts customers instant confirmations and sends clean job briefs straight to the technician.',
       },
       {
-        title: 'Estimate & Follow-up Automation',
-        body: 'After a visit, automated sequences send estimates, collect digital approvals, follow up on open quotes, and trigger job-start notifications — closing the loop without admin effort.',
+        title: 'Quote & Follow-Up Engine',
+        body: 'Sends estimates right after the visit, collects digital approvals, and follows up on open quotes automatically until the job closes.',
       },
     ],
     metrics: [
@@ -101,21 +101,21 @@ const industries: Industry[] = [
   {
     id: 'ecommerce',
     sector: 'E-commerce & Retail',
-    tagline: 'Recover carts, deflect tickets, scale support',
+    tagline: 'Recover lost carts and deflect 62% of support tickets',
     problem:
-      'Cart abandonment runs 70%+, and support volume scales with every new SKU and channel. Tier-1 questions — order status, returns, sizing, restocks — devour the queue while real escalations wait. Hiring linearly is not a strategy.',
+      'Over 70% of carts get abandoned, and every new SKU piles up repetitive "where\'s my order?" tickets. Hiring more support reps eats your margin while real escalations sit in the queue.',
     solutions: [
       {
-        title: 'Support Deflection Chatbot',
-        body: 'Trained on your product catalogue, returns policy, and shipping rules. Resolves order-status, sizing, and returns queries instantly across web, mobile, and email — and escalates with full context when needed.',
+        title: 'Instant Order & Returns Chatbot',
+        body: 'Connects to your catalog, shipping rules, and helpdesk to resolve tracking, sizing, and returns across web and email—escalating edge cases with full order context.',
       },
       {
-        title: 'Cart-Recovery Workflow',
-        body: 'Multi-channel sequences (email, SMS, WhatsApp) triggered by abandonment, browse-recovery, and back-in-stock events. Personalised by segment and inventory state.',
+        title: 'Multi-Channel Cart Recovery',
+        body: 'Fires timed email, SMS, and WhatsApp follow-ups on abandoned carts, browse drops, and restocks—tailored to what the shopper actually viewed.',
       },
       {
-        title: 'Voice Agent for Phone Orders',
-        body: 'For categories where customers still call — kitchen, furniture, configured goods — voice agents take orders, answer product questions, and write directly to your OMS.',
+        title: 'Phone Order Voice Agent',
+        body: 'Answers buyer questions on high-ticket or configured goods, takes orders by phone 24/7, and writes them straight into your OMS.',
       },
     ],
     metrics: [
@@ -129,21 +129,21 @@ const industries: Industry[] = [
   {
     id: 'hospitality',
     sector: 'Hospitality & Restaurants',
-    tagline: 'Bookings, queries, and reviews — fully automated',
+    tagline: 'Capture 100% of bookings—even during Friday rush',
     problem:
-      'Hosts and front-of-house teams field reservation calls, dietary questions, and review responses in the middle of service. Bookings get lost. Tables sit empty. A 4-star review goes unanswered for a week — and rankings drop.',
+      "Your hosts shouldn't juggle reservation calls, allergy questions, and review replies mid-service. Missed calls mean empty tables, and unanswered 4-star reviews drag down your local ranking.",
     solutions: [
       {
-        title: 'AI Reservation Agent',
-        body: 'Takes phone and web bookings 24/7, checks live availability, applies your seating rules, and confirms via SMS. Handles modifications and cancellations end-to-end.',
+        title: '24/7 Reservation Voice Agent',
+        body: 'Takes phone and web bookings around the clock, checks live availability, applies seating rules, and confirms by SMS—including changes and cancellations.',
       },
       {
         title: 'Guest FAQ & Concierge Bot',
-        body: 'Menu, allergens, hours, parking, dress code, gift cards — answered instantly on every channel. Hotel concierge variant handles room service, amenities, and local recommendations.',
+        body: 'Answers menu, allergen, hours, parking, and amenity questions instantly on every channel—plus room service and local recommendations for hotels.',
       },
       {
-        title: 'Review & Reputation Automation',
-        body: 'Detects new reviews across Google, Yelp, and OTAs and drafts on-brand responses for human approval. Flags negative reviews for immediate manager attention.',
+        title: 'Instant Review & Reputation Engine',
+        body: 'Catches new Google, Yelp, and OTA reviews in under a minute, drafts on-brand replies for approval, and flags negative reviews straight to a manager.',
       },
     ],
     metrics: [
@@ -197,7 +197,7 @@ export default function Solutions() {
             <p className="font-sans text-7 leading-120">
               <span className="text-white">Solutions.</span>
               <span className="text-white/50">
-                {' '}AI and web systems engineered to the specific workflows of each sector — not generic templates.
+                {' '}Pick your industry. See the exact leaks we plug—and the hours and revenue you get back in 2–3 weeks.
               </span>
             </p>
           </div>
@@ -207,7 +207,7 @@ export default function Solutions() {
               className="group inline-flex w-fit items-center gap-1 font-favorit uppercase text-white min-h-7 px-2 py-2 text-xs leading-none"
               style={{ backgroundColor: 'var(--color-accent-green)' }}
             >
-              Get Started
+              Book a free audit
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
               </svg>
@@ -216,7 +216,7 @@ export default function Solutions() {
               href="/products"
               className="group inline-flex w-fit items-center gap-1 font-favorit uppercase bg-button-container text-text-mute hover:bg-surface-hover hover:text-white min-h-7 px-2 py-2 text-xs leading-none transition-colors"
             >
-              View Products
+              Explore Systems
             </Link>
           </div>
         </div>
@@ -304,7 +304,7 @@ export default function Solutions() {
               className="inline-flex items-center gap-1 font-favorit uppercase text-xs hover:text-white transition-colors shrink-0"
               style={{ color: 'rgba(61, 110, 78, 0.8)' }}
             >
-              Get a custom quote
+              Book a free audit
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M4.75 9.125L7.875 6L4.75 2.875" stroke="currentColor" strokeLinecap="square" />
               </svg>
@@ -326,11 +326,12 @@ export default function Solutions() {
             className="font-sans text-white leading-110"
             style={{ fontSize: 'clamp(1.4rem, 2.2vw, 1.95rem)' }}
           >
-            We also build for teams outside these five sectors.
+            Not in these five industries? We still build for you.
           </h2>
           <p className="font-sans text-sm md:text-base text-white/65 leading-relaxed max-w-2xl">
-            Every engagement starts with a 30-minute operations map. If it&apos;s repetitive, customer-facing,
-            or after-hours — there is almost certainly a workflow worth automating.
+            Book a free 30-minute audit. If your team handles repetitive calls, slow lead
+            follow-ups, or manual data entry, we&apos;ll map the bottlenecks and show you the ROI
+            before you spend a dollar.
           </p>
         </div>
 
@@ -339,7 +340,7 @@ export default function Solutions() {
           className="group inline-flex w-fit shrink-0 items-center gap-2 font-favorit uppercase text-black font-medium min-h-11 px-6 py-3.5 text-sm leading-none transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4dff68]"
           style={{ backgroundColor: '#4dff68' }}
         >
-          <span>Map my workflows</span>
+          <span>Get my free workflow map</span>
           <svg
             width="14"
             height="14"
