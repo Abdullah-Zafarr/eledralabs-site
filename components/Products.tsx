@@ -158,69 +158,38 @@ function ProductVisual({ id }: { id: ProductId }) {
   if (id === 'chat') {
     return (
       <div className="product-visual-stage" aria-hidden="true">
-        <div className="flex items-center justify-center gap-2 sm:gap-3.5 w-full max-w-[340px]">
-          <div className="flex flex-col gap-2 shrink-0">
-            <div className="px-2.5 py-1.5 rounded-lg bg-white text-[#111110] flex items-center gap-1.5 border border-[#111110]/10">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+        <div className="w-full max-w-[360px] rounded-2xl bg-[#141413] px-3.5 py-3 text-white flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#EBE8DF] text-[#111110] flex items-center justify-center shrink-0">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                 <path
-                  d="M6 3h8l4 4v14H6V3z"
+                  d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 014 13.5v-7z"
                   stroke="currentColor"
-                  strokeWidth="1.75"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <path d="M9 12h6M9 16h4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                <path d="M8.5 8.75h7M8.5 11.75h4.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
               </svg>
-              <span className="font-sans text-xs font-medium leading-none">Docs</span>
             </div>
-            <div className="px-2.5 py-1.5 rounded-lg bg-white text-[#111110] flex items-center gap-1.5 border border-[#111110]/10">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                <ellipse cx="12" cy="6" rx="7" ry="2.5" stroke="currentColor" strokeWidth="1.75" />
-                <path
-                  d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                />
-              </svg>
-              <span className="font-sans text-xs font-medium leading-none">Data</span>
+
+            <div className="min-w-0 flex flex-col gap-1">
+              <span className="font-sans text-[13px] font-medium text-white leading-none truncate">
+                Refund in 3–5 days
+              </span>
+              <span className="font-mono text-[11px] tabular-nums text-white/55 leading-none">
+                2 cited sources · 0.3s
+              </span>
             </div>
           </div>
 
-          <svg viewBox="0 0 34 48" fill="none" className="w-6 sm:w-[30px] h-[48px] shrink-0 text-[#111110]/35">
-            <path d="M0 10H14V24H34" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M0 38H14V24" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-
-          <div className="flex-1 min-w-0 max-w-[215px] rounded-xl bg-[#141413] p-3 flex flex-col gap-2 text-white">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-white/50 leading-none">
-                Answer
-              </span>
-              <span className="w-4 h-4 rounded-full bg-[#D4F33B] text-[#111110] flex items-center justify-center shrink-0">
-                <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </div>
-            <p className="font-sans text-xs font-medium leading-snug text-white/95">
-              Refund issued in 3–5 days.
-            </p>
-            <div className="pt-0.5 flex items-center gap-1.5">
-              <span className="px-1.5 py-0.5 rounded bg-white/12 font-mono text-[10px] text-white/80 leading-none">
-                [1]
-              </span>
-              <span className="px-1.5 py-0.5 rounded bg-white/12 font-mono text-[10px] text-white/80 leading-none">
-                [2]
-              </span>
-              <span className="font-mono text-[10px] text-white/50 leading-none">
-                2 sources
-              </span>
-            </div>
+          <div className="pl-3 border-l border-white/12 flex items-center gap-1.5 shrink-0">
+            <span className="px-2 py-1.5 rounded-lg bg-white/10 font-mono text-[11px] font-medium text-white/90 leading-none">
+              Docs
+            </span>
+            <span className="px-2 py-1.5 rounded-lg bg-white/10 font-mono text-[11px] font-medium text-white/90 leading-none">
+              SQL
+            </span>
           </div>
         </div>
       </div>
