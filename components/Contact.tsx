@@ -107,7 +107,16 @@ export default function Contact() {
       </div>
 
       {/* ── Form Area ─────────────────────────────────────────────────────── */}
-      <div className="border border-border p-8 bg-surface-card flex flex-col justify-center gap-8 font-sans">
+      <div
+        className="border border-border p-8 flex flex-col justify-center gap-8 font-sans"
+        style={{
+          backgroundColor: 'var(--color-surface)',
+          backgroundImage:
+            'linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+          backgroundPosition: 'center top',
+        }}
+      >
 
         {/* ── SUCCESS state ──────────────────────────────────────────────── */}
         {status === 'success' ? (
