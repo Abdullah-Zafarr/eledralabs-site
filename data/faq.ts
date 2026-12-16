@@ -8,172 +8,123 @@ export interface FAQItem {
 export const faqItems: FAQItem[] = [
   {
     num: '01',
-    question: 'What frameworks and architecture does EledraLabs utilize for web engineering?',
+    question: 'How fast can EledraLabs get an automation system live?',
     answer:
-      'We design bespoke client-side web platforms and modular architectures using raw vanilla assets, high-performance edge execution pipelines, and zero-compile dynamic loading to ensure sub-millisecond initial content paints and absolute resilience under high operational traffic.',
+      'Targeted workflow automations and CRM hooks go live in 2 to 5 business days. Full custom AI voice agents, RAG chatbots, and multi-system builds launch in 2 to 3 weeks from kickoff—not 6-month agency retainers.',
   },
   {
     num: '02',
-    question: "How do EledraLabs' custom AI voice agents operate over telephony nodes?",
+    question: 'What happens if the AI cannot answer a question or a customer wants a human?',
     answer:
-      'Our AI Voice Agents are deployed on highly resilient communication platforms coupled with sub-100ms ultra-low latency text-to-speech models and advanced call routing trees to perform telephony diagnostics, appointment bookings, and hot-triage call forwarding.',
+      'Every agent runs with strict confidence thresholds and instant escalation rules. Voice calls warm-transfer to your staff with a clear summary, chat threads drop into Slack, Zendesk, or your CRM with full transcript context, and every deployment includes a live kill switch.',
   },
   {
     num: '03',
-    question: 'What proprietary security standards are implemented for custom LLM deployments?',
+    question: 'Is our customer or patient data safe—and is it used to train public AI models?',
     answer:
-      'Every custom LLM chatbot we engineer is isolated within its own dedicated sandbox running inside strict Docker containers. We implement end-to-end TLS encryption, stateful evaluation layers, and rigorous prompt injection filters to prevent any data leaks or context escape.',
+      'Never. We enforce zero-data-retention (ZDR) API agreements so your prompts and documents never train external models. Every custom LLM runs inside isolated Docker sandboxes with end-to-end TLS encryption, prompt-injection filters, and optional HIPAA BAA or private AWS/GCP VPC hosting.',
   },
   {
     num: '04',
-    question: 'How do you optimize GPU compute costs for large-scale training and inference?',
+    question: 'How is pricing structured—do you bill by the hour?',
     answer:
-      'We utilize distributed orchestration templates and liquid spot reservation algorithms to automatically scale up container resources when compute rates drop, and selectively offload non-critical workloads to secondary clusters, reducing raw infrastructure expenditures by up to 45%.',
+      'No hourly staff augmentation and no padded timesheets. We scope every build into Starter, Growth, or Enterprise tiers against fixed deliverables and measurable milestones—so you know exact scope, timeline, and ROI before you commit.',
   },
   {
     num: '05',
-    question: 'How long does it take to integrate EledraLabs automations into an existing stack?',
+    question: 'What happens after launch—are we stuck maintaining it ourselves?',
     answer:
-      'Minor pipeline customisation and server hooks take between 2 to 5 business days. Enterprise-grade database synchronisation, fully custom LLM training integrations, and automated telecommunication routing models typically take 2 to 3 weeks from kickoff to deployment.',
+      'Every system ships with a 90-day post-launch engineering warranty, live latency and error alerts, and fast support. Growth and Enterprise tiers include a direct Slack channel, priority SLA, and continuous tuning as your volume scales.',
   },
   {
     num: '06',
-    question: 'Can EledraLabs agents interface with proprietary enterprise databases?',
+    question: 'What do I actually get from the free 30-minute audit?',
     answer:
-      'Yes, we write tailored interface layers and connection wrappers for Postgres, MongoDB, Oracle, and SAP databases. All queries are executed through parameterized schema interfaces with multi-region backup systems and real-time observability logs.',
+      'No 40-slide sales deck. We trace how calls, leads, support tickets, and internal handoffs flow through your business, pinpoint 5 to 7 concrete bottlenecks, estimate recoverable weekly hours, and hand you a scoped build plan you can keep—whether you hire us or not.',
     hidden: true,
   },
   {
     num: '07',
-    question: 'What is the operational maintenance policy after project delivery?',
+    question: 'How does EledraLabs deliver projects from audit to production?',
     answer:
-      'Every bespoke architecture is backed by our standard 90-day comprehensive engineering warranty. We provide dedicated systems health dashboards, real-time error telemetry alerts, and prompt support responses to guarantee seamless operations.',
+      'Every build follows four fixed phases: Audit (30-minute diagnostic to map revenue leaks), Blueprint (locked workflows, API contracts, and escalation rules), Launch (zero-downtime rollout with rollback armed), and Scale (expanding capacity across channels without adding headcount).',
     hidden: true,
   },
   {
     num: '08',
-    question: 'Do you support reinforcement learning workflow setups?',
+    question: 'Will your AI voice agents sound robotic or lag on the phone?',
     answer:
-      'Absolutely. We specialize in designing high-throughput RLHF (Reinforcement Learning from Human Feedback) loop nodes, reward model parameterization pipelines, and parallel rollout tracking systems using dedicated Slurm and Kubernetes compute environments.',
+      'No. We build streaming voice agents on LiveKit WebRTC, Twilio SIP trunks, Deepgram speech-to-text, and ElevenLabs voice synthesis. Callers get natural barge-in handling, sub-1.2-second replies, and coverage across 40+ languages.',
     hidden: true,
   },
   {
     num: '09',
-    question: 'How does client-side dynamic loading compare to traditional frameworks?',
+    question: 'How do custom RAG chatbots avoid making things up?',
     answer:
-      'By bypassing heavy precompilation stacks and loading lightweight modular HTML partitions asynchronously, we eliminate the runtime drag associated with massive JavaScript bundles, resulting in near-perfect Lighthouse scores and superior crawlability.',
+      'We index your private PDFs, help docs, URLs, and SQL tables into vector stores like pgvector or Pinecone, orchestrated with LangGraph. Every answer is grounded strictly in your internal sources with citations—if the answer is not in your data, it escalates instead of guessing.',
     hidden: true,
   },
   {
     num: '10',
-    question: 'Can we migrate existing legacy workflows to your automated platform?',
+    question: 'Can you plug into our existing CRM, EHR, helpdesk, or database?',
     answer:
-      'Yes. We analyze your current manual workflows, document the logic gates and data flows, and build robust API adapters or custom scripts to execute those tasks in the background with zero manual intervention or downtime.',
+      'Yes. We build native integrations for HubSpot, Salesforce, Pipedrive, Zendesk, Jira, Linear, Slack, Microsoft Teams, Shopify, WooCommerce, Stripe, Google Workspace, EHR calendars, and Postgres, MongoDB, Oracle, or SAP databases—plus custom REST and GraphQL APIs.',
     hidden: true,
   },
   {
     num: '11',
-    question: 'What telephony and speech stack powers your sub-second AI voice agents?',
+    question: 'How do you keep automated workflows from silently breaking like Zapier chains?',
     answer:
-      'We build streaming voice AI agents on LiveKit WebRTC, Twilio SIP trunks, Deepgram speech-to-text, and ElevenLabs text-to-speech. This pipeline achieves sub-1.2-second conversational turn latency, supports barge-in interruption handling, and operates across more than 40 languages.',
+      'Instead of brittle webhook chains, we engineer deterministic event-driven pipelines on Temporal, BullMQ, and Postgres. Every job has exponential retries, dead-letter queues, idempotency keys, and full audit logs—delivering a 99.3% execution success rate.',
     hidden: true,
   },
   {
     num: '12',
-    question: 'Are EledraLabs voice AI and chatbot systems HIPAA-ready for healthcare clinics?',
+    question: 'Are your voice and chat systems HIPAA-ready for clinics and healthcare providers?',
     answer:
-      'Yes. For healthcare providers, clinics, and dental practices, we configure HIPAA-ready handling with encrypted media streams, strict access controls, audit logging, and Business Associate Agreement (BAA) compatible providers for patient intake, appointment scheduling, and triage routing.',
+      'Yes. For clinics, practices, and healthcare operators, we configure HIPAA-ready pipelines with encrypted media streams, strict role-based access, audit trails, no external PHI storage, and Business Associate Agreement (BAA) compatible infrastructure.',
     hidden: true,
   },
   {
     num: '13',
-    question: 'How do your custom RAG chatbots index private documents, PDFs, and databases?',
+    question: 'How do real estate teams use EledraLabs to stop losing leads during showings?',
     answer:
-      'Our Retrieval-Augmented Generation (RAG) chatbots ingest PDFs, help centers, URLs, and SQL tables into vector stores such as pgvector and Pinecone. Orchestrated with LangGraph, each response cites grounded internal sources rather than guessing from public model weights.',
+      'Our 24/7 voice and SMS agents answer property inquiries in seconds, qualify budget, timeline, and buyer intent, book tours straight onto agent calendars, log every call to your CRM, and text hot prospects straight to your phone.',
     hidden: true,
   },
   {
     num: '14',
-    question: 'Can AI chatbots and voice receptionists escalate complex cases to human staff?',
+    question: 'How do plumbers, HVAC, and local trades use your AI phone agents?',
     answer:
-      'Yes. Every conversational agent includes deterministic confidence thresholds and intent triggers for live human handoff. Voice calls warm-transfer with a spoken or written summary, while chat threads pass full transcript context into Slack, Zendesk, or your CRM.',
+      'Our voice agents answer every job and emergency call on the first ring—including at 2 AM—capture address and urgency, route the job to the right technician, send SMS confirmations, and follow up on open estimates automatically.',
     hidden: true,
   },
   {
     num: '15',
-    question: 'How do you guarantee reliability in automated business workflows?',
+    question: 'How do e-commerce stores deflect support tickets and recover lost carts?',
     answer:
-      'Instead of brittle webhook chains, we engineer deterministic event-driven workflows on Temporal, BullMQ, and Postgres. Every job includes automatic exponential retries, dead-letter queues, idempotency keys, and full execution audit trails.',
+      'We connect custom LLM agents to Shopify, WooCommerce, and shipping carriers so order status, sizing, and return questions resolve instantly across web and email—while multi-channel email, SMS, and WhatsApp flows recover abandoned carts.',
     hidden: true,
   },
   {
     num: '16',
-    question: 'What does EledraLabs IT service automation cover for operations teams?',
+    question: 'What do you automate for hotels and restaurants?',
     answer:
-      'Our IT service automation handles Tier-1 ticket deflection, automated runbook execution, alert deduplication, and infrastructure remediation. We instrument every pipeline with OpenTelemetry traces and metrics so engineering teams spot anomalies before they cause outages.',
+      'Multilingual AI voice and chat agents take table and room bookings 24/7 directly against OpenTable, Resy, or your PMS, answer menu and allergen questions instantly, and draft on-brand replies to Google, Yelp, and OTA reviews in under a minute.',
     hidden: true,
   },
   {
     num: '17',
-    question: 'How do real estate teams use EledraLabs AI voice and lead qualification agents?',
+    question: 'What does IT service automation cover for technical teams?',
     answer:
-      'Real estate brokerages and property managers deploy our 24/7 AI voice receptionists and SMS/web agents to qualify inbound buyer and renter leads, answer listing questions, sync prospect records to CRMs, and book property tours directly onto agent calendars.',
+      'Our IT automation handles Tier-1 ticket triage, password resets, automated runbook execution, alert deduplication, and OpenTelemetry tracing—cutting mean time to recovery by 62% so senior engineers stop getting paged for routine noise.',
     hidden: true,
   },
   {
     num: '18',
-    question: 'Do you build AI receptionists for local trades, HVAC, plumbing, and home services?',
+    question: 'How do you monitor accuracy, latency, and AI token costs in production?',
     answer:
-      'Yes. Local trades and field-service businesses use our AI phone agents to answer every after-hours or overflow call, capture job urgency and service addresses, dispatch emergency technicians, and trigger instant missed-call text-back sequences.',
-    hidden: true,
-  },
-  {
-    num: '19',
-    question: 'How can e-commerce and retail brands automate support with EledraLabs?',
-    answer:
-      'We connect custom LLM support agents to Shopify, WooCommerce, shipping carriers, and helpdesks so customers get instant answers on order tracking, returns, exchanges, and product sizing without waiting in a support queue.',
-    hidden: true,
-  },
-  {
-    num: '20',
-    question: 'What AI automation solutions do you offer for hospitality and restaurants?',
-    answer:
-      'Hotels, resorts, and multi-location restaurants use our multilingual AI voice concierge to handle room bookings, table reservations, menu or amenity questions, and PMS/POS updates around the clock without adding front-desk headcount.',
-    hidden: true,
-  },
-  {
-    num: '21',
-    question: 'How does EledraLabs structure pricing and project scoping?',
-    answer:
-      'We scope engagements into three outcome-focused tiers—Starter, Growth, and Enterprise—based on system complexity, integration count, and throughput requirements. Unlike hourly staff augmentation, every build ships against fixed deliverables and measurable operational milestones.',
-    hidden: true,
-  },
-  {
-    num: '22',
-    question: 'What is the EledraLabs four-phase delivery model from audit to production?',
-    answer:
-      'Every project follows four phases: Consult (a 30-minute operational audit to map bottlenecks), Design (system architecture, data contracts, and latency targets), Deploy (production rollout with observability and guardrails), and Scale (continuous tuning and expansion).',
-    hidden: true,
-  },
-  {
-    num: '23',
-    question: 'Does EledraLabs support zero-data-retention LLMs and private VPC deployments?',
-    answer:
-      'Yes. We configure zero-data-retention (ZDR) API agreements so your prompts and documents are never used to train external foundation models, and we can deploy open-weight LLMs and vector databases inside your private AWS, GCP, or on-premise VPC.',
-    hidden: true,
-  },
-  {
-    num: '24',
-    question: 'Which CRMs, helpdesks, and SaaS tools can EledraLabs integrate with?',
-    answer:
-      'We build production integrations for HubSpot, Salesforce, Pipedrive, Zendesk, Jira, Linear, Slack, Microsoft Teams, Stripe, Google Workspace, and custom REST or GraphQL APIs with signed webhook verification.',
-    hidden: true,
-  },
-  {
-    num: '25',
-    question: 'How do you monitor hallucination rates, latency, and token costs in production?',
-    answer:
-      'Every deployed AI system includes automated evaluation suites, structured output validation, per-tenant token and latency telemetry, and regression testing on real edge-case transcripts to keep accuracy high and inference costs predictable.',
+      'Every live system includes automated evaluation suites, structured output checks, per-tenant latency and token telemetry, and regression tests on real edge-case transcripts—so accuracy stays high and monthly inference costs stay predictable.',
     hidden: true,
   },
 ]
