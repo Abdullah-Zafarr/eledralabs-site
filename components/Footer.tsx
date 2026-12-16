@@ -107,7 +107,7 @@ export default function Footer() {
         {/* Giant Headline CTA */}
         <div className="footer-headline-section border-b border-border/40 pt-2 md:pt-4 pb-6 mb-8">
           <h2 className="footer-headline-text text-center mx-auto">
-            Designing <span className="text-accent-lime font-medium">systems</span> that drive business <span className="text-accent-lime font-medium">outcomes</span>.
+            Stop paying <span className="text-accent-lime font-medium">payroll</span> for work <span className="text-accent-lime font-medium">AI</span> does in seconds.
           </h2>
         </div>
 
@@ -128,7 +128,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-white/50 text-sm leading-relaxed max-w-xs">
-              We build precision-engineered Web and AI workflows that reduce operational drag, optimize key pathways, and automate critical business infrastructure.
+              Done-for-you AI voice agents, custom chatbots, and workflow automations. Live in 2–3 weeks against fixed deliverables—not hourly retainers.
             </p>
           </div>
 
@@ -196,7 +196,7 @@ export default function Footer() {
         <div className="footer-lower-section flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pt-6 pb-2 border-t border-border/30">
           <span className="footer-copyright">&copy; 2026 Eledra Labs, Inc. All rights reserved.</span>
           <span className="text-[11px] font-favorit text-white/20 uppercase tracking-wider">
-            Meticulously Crafted &bull; AI &amp; Automation Systems
+            Fixed Scope &bull; Live in 2–3 Weeks &bull; 90-Day Warranty
           </span>
         </div>
 
