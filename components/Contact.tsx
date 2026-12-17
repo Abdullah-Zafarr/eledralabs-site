@@ -195,14 +195,15 @@ export default function Contact() {
               />
             </div>
 
-            {/* Row 2: Short optional message */}
+            {/* Row 3: Required message */}
             <div className="flex flex-col gap-1">
               <label className="text-xs uppercase font-favorit tracking-wider text-white/50">
-                What Do You Want To Automate? <span className="text-white/30">(Optional)</span>
+                What Do You Want Us To Build or Automate?
               </label>
               <textarea
+                required
                 name="message"
-                placeholder="One sentence is plenty—e.g. missed after-hours calls, slow lead follow-ups, or support tickets."
+                placeholder="e.g. a custom web app, AI workflow, or automating lead follow-ups."
                 rows={3}
                 value={fields.message}
                 onChange={set('message')}
