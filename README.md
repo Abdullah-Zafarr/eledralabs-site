@@ -8,6 +8,38 @@ Marketing site and content hub for **[EledraLabs](https://eledralabs.com)**—do
 
 Built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS 4, exported statically to Vercel.
 
+<p align="center">
+  <img src="docs/screenshots/hero.png" alt="EledraLabs homepage hero" width="100%" />
+</p>
+
+---
+
+## Preview
+
+### Capability Stack (`/products`)
+
+<p align="center">
+  <img src="docs/screenshots/products-stack.png" alt="Interactive 6-card capability stack" width="100%" />
+</p>
+
+### Showcase & Core Systems
+
+| Industry & Stack Bento (`/`) | Core Systems Grid (`/products`) |
+| :---: | :---: |
+| <img src="docs/screenshots/bento-showcase.png" alt="Industry and core stack bento showcase" width="100%" /> | <img src="docs/screenshots/products-grid.png" alt="Core systems product cards" width="100%" /> |
+
+### Delivery Model & Engagement Tiers
+
+| Interactive 3D Delivery Cube (`/`) | Fixed-Scope Engagement Tiers (`/`) |
+| :---: | :---: |
+| <img src="docs/screenshots/operations-cube.png" alt="Interactive 3D operations cube" width="100%" /> | <img src="docs/screenshots/scoping-plans.png" alt="Fixed-scope engagement tiers" width="100%" /> |
+
+### Industry Playbooks (`/solutions`)
+
+<p align="center">
+  <img src="docs/screenshots/solutions.png" alt="Healthcare industry playbook on /solutions" width="100%" />
+</p>
+
 ---
 
 ## Stack
@@ -129,6 +161,8 @@ Open [http://localhost:3000](http://localhost:3000).
 │   ├── backgrounds/            # Hero video (.mp4/.webm), page banners, industry visuals (.webp)
 │   ├── fonts/                  # Self-hosted ABCFavoritMono and OCRX woff2 files
 │   └── icons/                  # Brand logos, favicons, and tech marks
+├── docs/
+│   └── screenshots/            # Production screenshots embedded in README.md
 ├── .agents/skills/             # Workspace AI skills (Hormozi offer/copywriting library)
 ├── next.config.ts              # Build config and static export toggle
 ├── vercel.json                 # Vercel framework configuration
