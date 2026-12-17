@@ -3,7 +3,7 @@ import BlogIndex from '@/components/BlogIndex'
 import { getAllPosts } from '@/data/blog'
 
 export const metadata: Metadata = {
-  title: 'Field Notes & Comparisons — EledraLabs',
+  title: 'Blog — EledraLabs',
   description:
     'Playbooks on shipping production AI voice agents and automation in 2–3 weeks, plus side-by-side comparisons against traditional hourly agencies.',
   alternates: {
