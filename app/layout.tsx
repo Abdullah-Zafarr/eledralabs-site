@@ -12,7 +12,7 @@ import './responsive.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://eledralabs.com'),
-  title: 'EledraLabs — AI Voice Agents, Chatbots & Workflow Automation',
+  title: 'EledraLabs',
   description:
     'Answer every call, qualify every lead, and cut 18+ hours of weekly busywork without hiring. Done-for-you AI voice agents, custom chatbots, and automation—live in 2 to 3 weeks.',
   openGraph: {
