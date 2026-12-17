@@ -9,7 +9,7 @@ Marketing site and content hub for **[EledraLabs](https://eledralabs.com)**—do
 Built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS 4, exported statically to Vercel.
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="EledraLabs homepage hero" width="100%" />
+  <img src="docs/screenshots/hero.webp" alt="EledraLabs homepage hero" width="100%" />
 </p>
 
 ---
@@ -19,25 +19,25 @@ Built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS 4, ex
 ### Capability Stack (`/products`)
 
 <p align="center">
-  <img src="docs/screenshots/products-stack.png" alt="Interactive 6-card capability stack" width="100%" />
+  <img src="docs/screenshots/products-stack.webp" alt="Interactive 6-card capability stack" width="100%" />
 </p>
 
 ### Showcase & Core Systems
 
 | Industry & Stack Bento (`/`) | Core Systems Grid (`/products`) |
 | :---: | :---: |
-| <img src="docs/screenshots/bento-showcase.png" alt="Industry and core stack bento showcase" width="100%" /> | <img src="docs/screenshots/products-grid.png" alt="Core systems product cards" width="100%" /> |
+| <img src="docs/screenshots/bento-showcase.webp" alt="Industry and core stack bento showcase" width="100%" /> | <img src="docs/screenshots/products-grid.webp" alt="Core systems product cards" width="100%" /> |
 
 ### Delivery Model & Engagement Tiers
 
 | Interactive 3D Delivery Cube (`/`) | Fixed-Scope Engagement Tiers (`/`) |
 | :---: | :---: |
-| <img src="docs/screenshots/operations-cube.png" alt="Interactive 3D operations cube" width="100%" /> | <img src="docs/screenshots/scoping-plans.png" alt="Fixed-scope engagement tiers" width="100%" /> |
+| <img src="docs/screenshots/operations-cube.webp" alt="Interactive 3D operations cube" width="100%" /> | <img src="docs/screenshots/scoping-plans.webp" alt="Fixed-scope engagement tiers" width="100%" /> |
 
 ### Industry Playbooks (`/solutions`)
 
 <p align="center">
-  <img src="docs/screenshots/solutions.png" alt="Healthcare industry playbook on /solutions" width="100%" />
+  <img src="docs/screenshots/solutions.webp" alt="Healthcare industry playbook on /solutions" width="100%" />
 </p>
 
 ---
